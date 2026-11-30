@@ -20,7 +20,7 @@ Nenhuma das alternativas foi testada na prática; a comparação usou o registro
 - Build e checagem de tipos passam.
 - Com `?smoke=1`: SQL executa, o Plot gera um SVG, um **Parquet é gerado e lido de volta** (5 linhas, soma 10), um **CSV é lido** (soma 8) e **exportado** (cabeçalho e 2 linhas), sem erros.
 - A página normal não baixa os motores do DuckDB.
-- A mesma verificação passou no site publicado no GitHub Pages (`.wasm` servido como `application/wasm`).
+- No site publicado no GitHub Pages (2026-11-30), SQL e gráfico passaram, com o `.wasm` servido como `application/wasm`. A parte de Parquet e CSV foi validada só localmente; falta repetir no site publicado depois do próximo deploy.
 
 **Riscos e consequências**
 - **Peso do DuckDB-WASM:** cada motor tem de 36 a 41 MB (cerca de 8 a 9 MB comprimidos). Carregar só sob demanda, nas telas que consultam dados. O `dist/` inclui dois motores (compatibilidade e desempenho), cerca de 77 MB no total, o que cabe nos limites de arquivo do GitHub Pages.
