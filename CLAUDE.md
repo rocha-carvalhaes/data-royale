@@ -1,0 +1,55 @@
+# CLAUDE.md
+
+**Data Royale**: página pública de análise de batalhas de Clash Royale, publicada no GitHub Pages.
+Faz parte de um projeto com três repositórios:
+
+| Repositório | Papel | Situação |
+|---|---|---|
+| `clash-royale-ingestion` | ingestão do `battlelog` (cron → GCS bronze + Neon), infra, custos e monitoramento; guarda a issue guarda-chuva (#14) | existe |
+| `data-royale-warehouse` | warehouse com dbt (bronze → silver → gold) | ainda não criado |
+| `data-royale` (este) | a página: análises, exportação do histórico e cadastro de tag | kit inicial, sem código da página ainda |
+
+## Estado atual
+
+Este repositório acabou de nascer: só tem o kit de trabalho (este arquivo, a skill de registro, templates de issue e README). A stack da página ainda não foi escolhida; a decisão entra como issue antes de qualquer código. O que precisa existir e as decisões de desenho estão em `rocha-carvalhaes/clash-royale-ingestion#24`.
+
+## Princípios de produto (decisão do usuário, 2026-11-30)
+
+- Pragmático e 100% focado em batalhas. A página analisa e entrega o que o dado tem, **sem prometer análises**.
+- Dados reais desde a primeira versão, sem protótipo com dados de exemplo.
+- Fora de escopo: badges, temporadas, torneios, perfil e clãs.
+- Público geral, aprovação automática do cadastro e qualquer pessoa pode pedir qualquer tag.
+- Primeira oferta: exportar o histórico guardado (CSV, Parquet e JSON), depois análises sobre combinações de cartas, vazamento de elixir e confrontos, conforme o dado permitir.
+- Não condicionar etapas a "confirmar campos" nem alertar sobre prometer análises: o usuário já decidiu.
+- O usuário é analista de dados. Mostrar sempre o tamanho da amostra nas análises. O nome do produto pode mudar na identidade visual, então não espalhar o nome em código e domínios sem necessidade.
+
+## Restrições da plataforma
+
+- **GitHub Pages é estático e público:** sem segredos, sem backend. Repositório público.
+- **A página nunca chama a API do Clash Royale.** A chave é presa a IP e o portal exige um servidor. Os dados vêm de arquivos gerados a partir do bronze (job descrito em `clash-royale-ingestion#24`), lidos de um bucket público separado do bronze.
+- **Cadastro de tag:** a página chama um endpoint serverless que só enfileira o pedido (valida o formato, limita pedidos, usa captcha). A validação de que o jogador existe acontece na ingestão, do IP cadastrado (`clash-royale-ingestion#18`).
+
+## Regras de marca e de política (Fan Content Policy do Supercell, `clash-royale-ingestion#15`)
+
+- **Aviso obrigatório e legível no rodapé:** "This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy: www.supercell.com/fan-content-policy."
+- Não usar "Clash Royale" nem "Supercell" em domínios, contas sociais ou nomes públicos. O nome "Data Royale" contém "Royale"; o risco está registrado em `clash-royale-ingestion#22`.
+- Não criar a impressão de patrocínio. Não modificar ativos do jogo; se usar imagens, só as oficiais do fan kit, sem alterações.
+- Sem cobrança de qualquer tipo, salvo anúncios ou doações puras. Plano pago exige aprovação escrita do Supercell.
+- A permissão do Supercell é revogável a qualquer momento, sem aviso.
+
+## Segredos
+
+Nada de segredos neste repositório: ele é público e vira site estático. Chaves, tokens e URLs de serviços ficam fora do git.
+
+## Convenções
+
+- Código, comentários e commits em português; identificadores em inglês.
+- Commits citam a issue: `Refs #n` no corpo (issues deste repositório) ou `Refs rocha-carvalhaes/clash-royale-ingestion#n` (issues do repositório de ingestão).
+
+## Registro de trabalho
+
+Todo trabalho novo é registrado no GitHub Issues deste repositório (https://github.com/rocha-carvalhaes/data-royale/issues). **O agente é o responsável por esse registro**, usando a skill `registrar-trabalho` (`.claude/skills/registrar-trabalho/SKILL.md`). Tipos nativos: `Feature`, `Bug`, `Task`. Labels de área: `area:app` (a página), `area:ai` (agentes e harness) e `data` (mudança em dados ou contratos de dados). Trabalho de ingestão, infra, custos e monitoramento vai para `clash-royale-ingestion`; modelos dbt, para `data-royale-warehouse` quando existir. A iniciativa guarda-chuva é `rocha-carvalhaes/clash-royale-ingestion#14`.
+
+## Pendências
+
+A fonte da verdade é a lista de issues abertas, não este arquivo. Ao retomar o trabalho, comece listando as issues abertas (comandos `gh api` na skill `registrar-trabalho`).
