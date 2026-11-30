@@ -19,7 +19,8 @@ Esqueleto da página sem funcionalidades (só o título, o aviso de "não oficia
 - Instalar: `npm ci`. Desenvolver: `npm run dev`. Tipos: `npm run typecheck`. Build: `npm run build` (gera `dist/`).
 - Base de caminhos `/data-royale/` em `vite.config.ts`; trocar para `/` se houver domínio próprio.
 - **O DuckDB-WASM pesa de 36 a 41 MB por motor (cerca de 8 a 9 MB comprimidos).** Carregar só sob demanda, nas telas que consultam dados, nunca na entrada da página.
-- Verificação da stack: abrir a página com `?smoke=1` carrega o DuckDB-WASM e o Plot, roda um SQL e gera um gráfico, marcando `data-sql="42"` e `data-plot="svg"` no `<html>`. Não faz parte do produto.
+- Verificação da stack: abrir a página com `?smoke=1` carrega o DuckDB-WASM e o Plot, roda um SQL, gera e lê um Parquet, lê e exporta um CSV e gera um gráfico, marcando `data-sql`, `data-parquet`, `data-csv`, `data-csv-saida` e `data-plot` no `<html>` (esperado: `42`, `5:10:bytes`, `8`, `3`, `svg`). Não faz parte do produto.
+- **Parquet baixa uma extensão de `extensions.duckdb.org` em tempo de execução** (dependência externa, ver `docs/decisoes.md`). Em testes no ambiente do agente, esse host precisa estar liberado na rede.
 - Publicação: GitHub Actions (`.github/workflows/pages.yml`) a cada push na `main`. Depende de Settings → Pages → Source = GitHub Actions, que o usuário configura na interface do GitHub.
 
 ## Princípios de produto (decisão do usuário, 2026-11-30)
