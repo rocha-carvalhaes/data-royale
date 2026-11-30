@@ -15,12 +15,12 @@ Esqueleto da página sem funcionalidades (só o título, o aviso de "não oficia
 
 ## Stack e comandos
 
-- **Vite 8 + TypeScript, sem framework de interface.** DuckDB-WASM (SQL e Parquet no navegador) e Observable Plot (gráficos). Versões fixadas em `package.json`.
+- **Vite 8 + TypeScript, sem framework de interface.** DuckDB-WASM (SQL no navegador, versão **estável** 1.32.0) e Observable Plot (gráficos). Versões fixadas em `package.json`; só atualizar para versões estáveis (sem `-dev`).
 - Instalar: `npm ci`. Desenvolver: `npm run dev`. Tipos: `npm run typecheck`. Build: `npm run build` (gera `dist/`).
 - Base de caminhos `/data-royale/` em `vite.config.ts`; trocar para `/` se houver domínio próprio.
 - **O DuckDB-WASM pesa de 36 a 41 MB por motor (cerca de 8 a 9 MB comprimidos).** Carregar só sob demanda, nas telas que consultam dados, nunca na entrada da página.
-- Verificação da stack: abrir a página com `?smoke=1` carrega o DuckDB-WASM e o Plot, roda um SQL, gera e lê um Parquet, lê e exporta um CSV e gera um gráfico, marcando `data-sql`, `data-parquet`, `data-csv`, `data-csv-saida` e `data-plot` no `<html>` (esperado: `42`, `5:10:bytes`, `8`, `3`, `svg`). Não faz parte do produto.
-- **Parquet baixa uma extensão de `extensions.duckdb.org` em tempo de execução** (dependência externa, ver `docs/decisoes.md`). Em testes no ambiente do agente, esse host precisa estar liberado na rede.
+- Verificação da stack: abrir a página com `?smoke=1` carrega o DuckDB-WASM e o Plot, roda um SQL, lê e exporta um CSV, gera um JSON em JavaScript e gera um gráfico, marcando `data-sql`, `data-csv`, `data-csv-saida`, `data-json-saida` e `data-plot` no `<html>` (esperado: `42`, `8`, `3`, `2`, `svg`). Não faz parte do produto.
+- **Regra do DuckDB-WASM:** só CSV roda sem dependência externa. `read_json`, `COPY ... TO JSON` e todo o Parquet baixam extensões de `extensions.duckdb.org` em tempo de execução, então **não usar**. Dados para análise em CSV; o JSON de exportação é gerado em JavaScript (ver `docs/decisoes.md`, decisão 002).
 - Publicação: GitHub Actions (`.github/workflows/pages.yml`) a cada push na `main`. Depende de Settings → Pages → Source = GitHub Actions, que o usuário configura na interface do GitHub.
 
 ## Princípios de produto (decisão do usuário, 2026-11-30)
@@ -29,7 +29,7 @@ Esqueleto da página sem funcionalidades (só o título, o aviso de "não oficia
 - Dados reais desde a primeira versão, sem protótipo com dados de exemplo.
 - Fora de escopo: badges, temporadas, torneios, perfil e clãs.
 - Público geral, aprovação automática do cadastro e qualquer pessoa pode pedir qualquer tag.
-- Primeira oferta: exportar o histórico guardado (CSV, Parquet e JSON), depois análises sobre combinações de cartas, vazamento de elixir e confrontos, conforme o dado permitir.
+- Primeira oferta: exportar o histórico guardado (**CSV e JSON**; Parquet foi descartado), depois análises sobre combinações de cartas, vazamento de elixir e confrontos, conforme o dado permitir.
 - Não condicionar etapas a "confirmar campos" nem alertar sobre prometer análises: o usuário já decidiu.
 - O usuário é analista de dados. Mostrar sempre o tamanho da amostra nas análises. O nome do produto pode mudar na identidade visual, então não espalhar o nome em código e domínios sem necessidade.
 

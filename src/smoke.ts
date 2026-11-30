@@ -19,7 +19,10 @@ async function abrirBanco(): Promise<duckdb.AsyncDuckDB> {
   return db;
 }
 
-/** Prova que o SQL roda no navegador e que o Plot gera um gráfico. Não faz parte do produto. */
+/**
+ * Prova que o SQL, a leitura e a exportação de CSV e JSON e o gráfico funcionam no navegador.
+ * Não faz parte do produto. Parquet não é oferecido (decisão do usuário, 2026-11-30).
+ */
 export async function rodarSmoke(): Promise<void> {
   const raiz = document.documentElement;
   try {
@@ -28,18 +31,6 @@ export async function rodarSmoke(): Promise<void> {
     const resultado = await conn.query("SELECT 6 * 7 AS resposta");
     raiz.dataset.sql = String(resultado.toArray()[0].resposta);
 
-    // Parquet: gera um arquivo no próprio navegador, pega os bytes (como numa exportação)
-    // e lê de volta (como num arquivo baixado).
-    raiz.dataset.passo = "parquet-escrever";
-    await conn.query("COPY (SELECT range AS n, 'carta' || range AS nome FROM range(5)) TO 'teste.parquet' (FORMAT PARQUET)");
-    raiz.dataset.passo = "parquet-bytes";
-    const parquet = await db.copyFileToBuffer("teste.parquet");
-    const tamanhoParquet = parquet.length; // o registro abaixo transfere o buffer para o worker e o esvazia aqui
-    raiz.dataset.passo = "parquet-ler";
-    await db.registerFileBuffer("lido.parquet", parquet);
-    const lido = (await conn.query("SELECT count(*) AS n, sum(n) AS soma FROM 'lido.parquet'")).toArray()[0];
-    raiz.dataset.parquet = `${lido.n}:${lido.soma}:${tamanhoParquet > 0 ? "bytes" : "vazio"}`;
-
     // CSV: lê um texto e exporta o resultado.
     raiz.dataset.passo = "csv-ler";
     await db.registerFileText("dados.csv", "tag,vitorias\nA,3\nB,5\n");
@@ -47,8 +38,15 @@ export async function rodarSmoke(): Promise<void> {
     raiz.dataset.csv = String(csv.total);
     raiz.dataset.passo = "csv-escrever";
     await conn.query("COPY (SELECT * FROM read_csv_auto('dados.csv')) TO 'saida.csv' (FORMAT CSV, HEADER)");
-    const saida = new TextDecoder().decode(await db.copyFileToBuffer("saida.csv")).trim().split("\n");
-    raiz.dataset.csvSaida = String(saida.length);
+    const saidaCsv = new TextDecoder().decode(await db.copyFileToBuffer("saida.csv")).trim().split("\n");
+    raiz.dataset.csvSaida = String(saidaCsv.length);
+
+    // JSON: gerado em JavaScript a partir do resultado da consulta. O JSON do próprio DuckDB
+    // (read_json e COPY ... TO JSON) exige baixar uma extensão de extensions.duckdb.org.
+    raiz.dataset.passo = "json-exportar";
+    const linhas = (await conn.query("SELECT * FROM read_csv_auto('dados.csv')")).toArray().map((l) => l.toJSON());
+    const texto = JSON.stringify(linhas, (_, v) => (typeof v === "bigint" ? Number(v) : v));
+    raiz.dataset.jsonSaida = String(JSON.parse(texto).length);
     await conn.close();
 
     const grafico = Plot.plot({ marks: [Plot.dot([{ x: 1, y: 1 }], { x: "x", y: "y" })] });
