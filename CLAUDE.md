@@ -40,7 +40,8 @@ Esqueleto da página sem funcionalidades (só o título, o aviso de "não oficia
 - **Tema:** claro e escuro, seguindo o aparelho, com variáveis de design.
 - **Idiomas desde a primeira versão: português do Brasil, inglês e espanhol** (issue #14). Nenhum texto visível fora dos arquivos de tradução; português e espanhol ocupam de 20% a 30% mais espaço que o inglês, então testar o layout a 360 px nos três.
 - **Toda criação ou mudança de elemento do frontend passa pela skill `revisor-traducao`** (`.claude/skills/revisor-traducao/SKILL.md`) antes do commit. Os termos do jogo ficam em `docs/glossario.md`. A revisão é simulada pelo modelo e não substitui uma pessoa nativa.
-- Ainda em decisão (issue #6): tom da marca, fontes, cores, componentes, estilo dos gráficos e se haverá imagens de cartas.
+- **Espanhol neutro latino-americano. Tom da marca: direto e analítico** (confirmado em 2026-11-30).
+- Ainda em decisão (issue #6): fontes, cores, componentes, estilo dos gráficos e se haverá imagens de cartas.
 
 ## Restrições da plataforma
 

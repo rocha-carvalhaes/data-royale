@@ -4,7 +4,7 @@ Termos do jogo e da análise nos três idiomas da página. Mantido pela skill `r
 
 **Status:** `proposta` é uma sugestão do agente, **sem confirmação contra a localização oficial do jogo**; `verificar` indica dúvida real que precisa de uma pessoa; `confirmado` só depois de verificação humana ou de fonte oficial. Nada aqui está `confirmado` ainda.
 
-**Decisões pendentes do usuário:** variante do espanhol (neutro latino-americano ou da Espanha). Tratamento adotado por enquanto: "você" (pt-BR), "you" (en), "tú" (es).
+**Decisões do usuário (2026-11-30):** o espanhol é o **neutro latino-americano**. Tom da marca: **direto e analítico**. Tratamento adotado por padrão, ainda sem confirmação explícita: "você" (pt-BR), "you" (en), "tú" (es).
 
 | Termo | pt-BR | en | es | Status e notas |
 |---|---|---|---|---|
