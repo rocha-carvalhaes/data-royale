@@ -22,6 +22,8 @@ Termos do jogo e da análise nos três idiomas da página. Mantido pela skill `r
 | Tamanho da amostra | tamanho da amostra (n) | sample size (n) | tamaño de la muestra (n) | proposta |
 | Intervalo de confiança | intervalo de confiança | confidence interval | intervalo de confianza | proposta |
 | Coletando | coletando | collecting | recopilando | proposta; estado de um pedido de cadastro ainda sem dados |
+| Em construção | em construção | under construction | en construcción | proposta |
+| Política de conteúdo de fãs (do Supercell) | Política de Conteúdo de Fãs | Fan Content Policy | Política de Contenido de Fans | verificar; "Fan Content Policy" é o nome original, os nomes em pt-BR e es são tradução do agente e não foram confirmados na página do Supercell |
 | Aviso de não oficial | texto original em inglês exigido pela política do Supercell, mais a tradução ao lado | — | — | decidido; ver `CLAUDE.md` |
 
 ## Pendente de revisão humana por idioma
