@@ -1,0 +1,30 @@
+# Glossário
+
+Termos do jogo e da análise nos três idiomas da página. Mantido pela skill `revisor-traducao`.
+
+**Status:** `proposta` é uma sugestão do agente, **sem confirmação contra a localização oficial do jogo**; `verificar` indica dúvida real que precisa de uma pessoa; `confirmado` só depois de verificação humana ou de fonte oficial. Nada aqui está `confirmado` ainda.
+
+**Decisões pendentes do usuário:** variante do espanhol (neutro latino-americano ou da Espanha). Tratamento adotado por enquanto: "você" (pt-BR), "you" (en), "tú" (es).
+
+| Termo | pt-BR | en | es | Status e notas |
+|---|---|---|---|---|
+| Batalha | batalha | battle | batalla | proposta |
+| Vitória, derrota, empate | vitória, derrota, empate | win, loss, draw | victoria, derrota, empate | proposta |
+| Carta | carta | card | carta | proposta |
+| Baralho de uma batalha | deck | deck | mazo | proposta; "baralho" é comum em pt-BR fora do jogo, "deck" é o termo da comunidade; verificar o uso oficial |
+| Elixir | elixir | elixir | elixir | proposta |
+| Vazamento de elixir | vazamento de elixir | elixir leaked | elixir desperdiciado | verificar; é como o usuário chama (o "elixir vazado"), a tradução em espanhol precisa de checagem |
+| Troféus | troféus | trophies | trofeos | proposta |
+| Arena | arena | arena | arena | proposta |
+| Tag do jogador | tag do jogador | player tag | etiqueta de jugador | verificar o termo usado pelo jogo no espanhol |
+| Histórico de batalhas | histórico de batalhas | battle history | historial de batallas | proposta |
+| Exportar | exportar | export | exportar | proposta |
+| Tamanho da amostra | tamanho da amostra (n) | sample size (n) | tamaño de la muestra (n) | proposta |
+| Intervalo de confiança | intervalo de confiança | confidence interval | intervalo de confianza | proposta |
+| Coletando | coletando | collecting | recopilando | proposta; estado de um pedido de cadastro ainda sem dados |
+| Aviso de não oficial | texto original em inglês exigido pela política do Supercell, mais a tradução ao lado | — | — | decidido; ver `CLAUDE.md` |
+
+## Pendente de revisão humana por idioma
+- pt-BR: todos os termos acima.
+- en: todos os termos acima.
+- es: todos os termos acima, com atenção a "elixir desperdiciado" e "etiqueta de jugador".

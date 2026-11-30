@@ -33,6 +33,15 @@ Esqueleto da página sem funcionalidades (só o título, o aviso de "não oficia
 - Não condicionar etapas a "confirmar campos" nem alertar sobre prometer análises: o usuário já decidiu.
 - O usuário é analista de dados. Mostrar sempre o tamanho da amostra nas análises. O nome do produto pode mudar na identidade visual, então não espalhar o nome em código e domínios sem necessidade.
 
+## Decisões de design e de idioma (usuário, 2026-11-30)
+
+- **Dispositivo guia: celular primeiro**, ampliando para o computador (mais colunas e mais detalhe visível). Hipótese de público, ainda não medido.
+- **Densidade: resumo primeiro, detalhe sob demanda.** Números-chave no topo; o resto abre sob demanda no celular e fica mais visível no computador.
+- **Tema:** claro e escuro, seguindo o aparelho, com variáveis de design.
+- **Idiomas desde a primeira versão: português do Brasil, inglês e espanhol** (issue #14). Nenhum texto visível fora dos arquivos de tradução; português e espanhol ocupam de 20% a 30% mais espaço que o inglês, então testar o layout a 360 px nos três.
+- **Toda criação ou mudança de elemento do frontend passa pela skill `revisor-traducao`** (`.claude/skills/revisor-traducao/SKILL.md`) antes do commit. Os termos do jogo ficam em `docs/glossario.md`. A revisão é simulada pelo modelo e não substitui uma pessoa nativa.
+- Ainda em decisão (issue #6): tom da marca, fontes, cores, componentes, estilo dos gráficos e se haverá imagens de cartas.
+
 ## Restrições da plataforma
 
 - **GitHub Pages é estático e público:** sem segredos, sem backend. Repositório público.
