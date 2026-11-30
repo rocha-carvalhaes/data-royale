@@ -6,7 +6,15 @@ Análise de batalhas de Clash Royale, com exportação do histórico e cadastro 
 
 ## Estado
 
-Em construção: por enquanto o repositório só tem o kit de trabalho. O plano da página está em [data-royale#3](https://github.com/rocha-carvalhaes/data-royale/issues/3) e a iniciativa maior em [clash-royale-ingestion#14](https://github.com/rocha-carvalhaes/clash-royale-ingestion/issues/14).
+Em construção: por enquanto o repositório tem o kit de trabalho e o esqueleto da página (Vite, TypeScript, DuckDB-WASM e Observable Plot; ver `docs/decisoes.md`). O plano da página está em [data-royale#3](https://github.com/rocha-carvalhaes/data-royale/issues/3) e a iniciativa maior em [clash-royale-ingestion#14](https://github.com/rocha-carvalhaes/clash-royale-ingestion/issues/14).
+
+## Desenvolvimento
+
+```bash
+npm ci
+npm run dev        # servidor local
+npm run build      # checa os tipos e gera dist/
+```
 
 ## Repositórios do projeto
 
