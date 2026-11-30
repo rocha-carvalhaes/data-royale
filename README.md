@@ -6,7 +6,7 @@ Análise de batalhas de Clash Royale, com exportação do histórico e cadastro 
 
 ## Estado
 
-Em construção: por enquanto o repositório só tem o kit de trabalho. O plano da página está em [clash-royale-ingestion#24](https://github.com/rocha-carvalhaes/clash-royale-ingestion/issues/24) e a iniciativa maior em [clash-royale-ingestion#14](https://github.com/rocha-carvalhaes/clash-royale-ingestion/issues/14).
+Em construção: por enquanto o repositório só tem o kit de trabalho. O plano da página está em [data-royale#3](https://github.com/rocha-carvalhaes/data-royale/issues/3) e a iniciativa maior em [clash-royale-ingestion#14](https://github.com/rocha-carvalhaes/clash-royale-ingestion/issues/14).
 
 ## Repositórios do projeto
 

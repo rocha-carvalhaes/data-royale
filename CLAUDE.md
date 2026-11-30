@@ -11,7 +11,7 @@ Faz parte de um projeto com três repositórios:
 
 ## Estado atual
 
-Este repositório acabou de nascer: só tem o kit de trabalho (este arquivo, a skill de registro, templates de issue e README). A stack da página ainda não foi escolhida; a decisão entra como issue antes de qualquer código. O que precisa existir e as decisões de desenho estão em `rocha-carvalhaes/clash-royale-ingestion#24`.
+Este repositório acabou de nascer: só tem o kit de trabalho (este arquivo, a skill de registro, templates de issue e README). A stack da página ainda não foi escolhida; a decisão entra como issue antes de qualquer código. O que precisa existir e as decisões de desenho estão em `rocha-carvalhaes/data-royale#3`.
 
 ## Princípios de produto (decisão do usuário, 2026-11-30)
 
@@ -26,7 +26,7 @@ Este repositório acabou de nascer: só tem o kit de trabalho (este arquivo, a s
 ## Restrições da plataforma
 
 - **GitHub Pages é estático e público:** sem segredos, sem backend. Repositório público.
-- **A página nunca chama a API do Clash Royale.** A chave é presa a IP e o portal exige um servidor. Os dados vêm de arquivos gerados a partir do bronze (job descrito em `clash-royale-ingestion#24`), lidos de um bucket público separado do bronze.
+- **A página nunca chama a API do Clash Royale.** A chave é presa a IP e o portal exige um servidor. Os dados vêm de arquivos gerados a partir do bronze (job descrito em `data-royale#3`), lidos de um bucket público separado do bronze.
 - **Cadastro de tag:** a página chama um endpoint serverless que só enfileira o pedido (valida o formato, limita pedidos, usa captcha). A validação de que o jogador existe acontece na ingestão, do IP cadastrado (`clash-royale-ingestion#18`).
 
 ## Regras de marca e de política (Fan Content Policy do Supercell, `clash-royale-ingestion#15`)
