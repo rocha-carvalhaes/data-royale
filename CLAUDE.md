@@ -11,7 +11,16 @@ Faz parte de um projeto com três repositórios:
 
 ## Estado atual
 
-Este repositório acabou de nascer: só tem o kit de trabalho (este arquivo, a skill de registro, templates de issue e README). A stack da página ainda não foi escolhida; a decisão entra como issue antes de qualquer código. O que precisa existir e as decisões de desenho estão em `rocha-carvalhaes/data-royale#3`.
+Esqueleto da página sem funcionalidades (só o título, o aviso de "não oficial" e a verificação da stack). A stack foi escolhida em 2026-11-30 (issue #4, `docs/decisoes.md`). As primeiras funcionalidades vêm da issue #5, a identidade visual da #6 e a skill de designer da #7. O plano geral está em `rocha-carvalhaes/data-royale#3`.
+
+## Stack e comandos
+
+- **Vite 8 + TypeScript, sem framework de interface.** DuckDB-WASM (SQL e Parquet no navegador) e Observable Plot (gráficos). Versões fixadas em `package.json`.
+- Instalar: `npm ci`. Desenvolver: `npm run dev`. Tipos: `npm run typecheck`. Build: `npm run build` (gera `dist/`).
+- Base de caminhos `/data-royale/` em `vite.config.ts`; trocar para `/` se houver domínio próprio.
+- **O DuckDB-WASM pesa de 36 a 41 MB por motor (cerca de 8 a 9 MB comprimidos).** Carregar só sob demanda, nas telas que consultam dados, nunca na entrada da página.
+- Verificação da stack: abrir a página com `?smoke=1` carrega o DuckDB-WASM e o Plot, roda um SQL e gera um gráfico, marcando `data-sql="42"` e `data-plot="svg"` no `<html>`. Não faz parte do produto.
+- Publicação: GitHub Actions (`.github/workflows/pages.yml`) a cada push na `main`. Depende de Settings → Pages → Source = GitHub Actions, que o usuário configura na interface do GitHub.
 
 ## Princípios de produto (decisão do usuário, 2026-11-30)
 
