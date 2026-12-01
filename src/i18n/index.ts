@@ -52,3 +52,8 @@ export function formatarData(d: Date, comHora = false): string {
     timeZone: "UTC",
   }).format(d);
 }
+
+/** Data curta (dia e mês) no idioma atual, para os eixos dos gráficos. */
+export function formatarDataCurta(d: Date): string {
+  return new Intl.DateTimeFormat(atual, { day: "numeric", month: "short", timeZone: "UTC" }).format(d);
+}

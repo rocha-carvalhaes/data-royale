@@ -5,7 +5,7 @@ export interface ItemAba {
 }
 
 /** Abas (tablist) com teclado: setas, Home e End. A primeira vem ativa. */
-export function criarAbas(itens: ItemAba[], rotuloLista: string): HTMLElement {
+export function criarAbas(itens: ItemAba[], rotuloLista: string, opcoes: { ativa?: string; aoMudar?: (id: string) => void } = {}): HTMLElement {
   const raiz = document.createElement("div");
   raiz.className = "abas";
   const lista = document.createElement("div");
@@ -14,7 +14,7 @@ export function criarAbas(itens: ItemAba[], rotuloLista: string): HTMLElement {
   lista.setAttribute("aria-label", rotuloLista);
   const botoes: HTMLButtonElement[] = [];
 
-  const ativar = (indice: number, foco = false) => {
+  const ativar = (indice: number, foco = false, avisar = false) => {
     itens.forEach((item, i) => {
       const ativa = i === indice;
       botoes[i].setAttribute("aria-selected", String(ativa));
@@ -22,6 +22,7 @@ export function criarAbas(itens: ItemAba[], rotuloLista: string): HTMLElement {
       item.painel.hidden = !ativa;
     });
     if (foco) botoes[indice].focus();
+    if (avisar) opcoes.aoMudar?.(itens[indice].id);
   };
 
   itens.forEach((item, i) => {
@@ -32,14 +33,14 @@ export function criarAbas(itens: ItemAba[], rotuloLista: string): HTMLElement {
     botao.setAttribute("role", "tab");
     botao.setAttribute("aria-controls", `painel-${item.id}`);
     botao.textContent = item.rotulo;
-    botao.addEventListener("click", () => ativar(i));
+    botao.addEventListener("click", () => ativar(i, false, true));
     botao.addEventListener("keydown", (e) => {
       const ultimo = itens.length - 1;
       const destino =
         e.key === "ArrowRight" ? (i === ultimo ? 0 : i + 1) : e.key === "ArrowLeft" ? (i === 0 ? ultimo : i - 1) : e.key === "Home" ? 0 : e.key === "End" ? ultimo : -1;
       if (destino >= 0) {
         e.preventDefault();
-        ativar(destino, true);
+        ativar(destino, true, true);
       }
     });
     botoes.push(botao);
@@ -51,6 +52,6 @@ export function criarAbas(itens: ItemAba[], rotuloLista: string): HTMLElement {
   });
 
   raiz.append(lista, ...itens.map((i) => i.painel));
-  ativar(0);
+  ativar(Math.max(0, itens.findIndex((item) => item.id === opcoes.ativa)));
   return raiz;
 }

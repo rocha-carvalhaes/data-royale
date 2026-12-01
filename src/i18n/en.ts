@@ -46,4 +46,5 @@ export const en: Record<keyof typeof ptBR, string> = {
   "exportar.texto": "Download this player's stored history ({batalhas}). Times are in UTC.",
   "exportar.csv": "Download CSV",
   "exportar.json": "Download JSON",
+  "grafico.trofeus.resumo": "From {inicio} to {fim} trophies over the period; minimum {min}, maximum {max}.",
 };

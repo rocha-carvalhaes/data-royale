@@ -45,4 +45,5 @@ export const ptBR = {
   "exportar.texto": "Baixe o histórico guardado deste jogador ({batalhas}). Os horários estão em UTC.",
   "exportar.csv": "Baixar CSV",
   "exportar.json": "Baixar JSON",
+  "grafico.trofeus.resumo": "De {inicio} a {fim} troféus no período; mínimo {min}, máximo {max}.",
 } as const;

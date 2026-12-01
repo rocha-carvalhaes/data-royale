@@ -17,7 +17,7 @@ if (parametros.has("smoke")) {
 } else {
   const pedida = validarTag(parametros.get("jogador") ?? "");
   if (pedida.ok) {
-    import("./paginas/jogador.ts").then((m) => m.montarJogador(pedida.tag));
+    import("./paginas/jogador.ts").then((m) => m.montarJogador(pedida.tag, parametros.get("aba") ?? undefined));
   } else {
     import("./paginas/inicio.ts").then((m) => m.montarInicio());
   }

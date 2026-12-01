@@ -25,3 +25,5 @@ jobs:
         run: npm run verificar
       - name: Build
         run: npm run build
+      - name: Orçamento de desempenho da entrada
+        run: npm run verificar:peso
