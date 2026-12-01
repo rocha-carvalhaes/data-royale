@@ -28,9 +28,17 @@ const casos = [
   { nome: "computador-escuro", largura: 1100, esquema: "dark" },
 ];
 
+// Cores efetivas de tudo que há dentro dos gráficos (SVG), na ordem do documento.
+const impressaoDasCores = () =>
+  [...document.querySelectorAll("svg text, svg rect, svg line, svg path, svg circle")].map((e) => {
+    const c = getComputedStyle(e);
+    return `${e.tagName}|${c.fill}|${c.stroke}|${c.fillOpacity}`;
+  });
+
 (async () => {
   const navegador = await chromium.launch();
   let problemas = 0;
+  const impressoes = {};
   for (const caso of casos) {
     const pagina = await navegador.newPage({ viewport: { width: caso.largura, height: 800 }, colorScheme: caso.esquema });
     const erros = [];
@@ -63,6 +71,7 @@ const casos = [
         pequenos,
       };
     });
+    impressoes[caso.nome] = await pagina.evaluate(impressaoDasCores);
     const arquivo = path.join(saida, `${caso.nome}.png`);
     await pagina.screenshot({ path: arquivo, fullPage: true });
     const falhas = [];
@@ -74,6 +83,22 @@ const casos = [
     problemas += falhas.length;
     console.log(`${falhas.length ? "ATENÇÃO" : "ok     "} ${caso.nome} (${caso.largura} px, ${caso.esquema}) fontes: ${r.fontes.join(", ") || "nenhuma"} -> ${arquivo}`);
     falhas.forEach((f) => console.log(`         - ${f}`));
+    await pagina.close();
+  }
+  // Troca de tema com a página aberta: os gráficos precisam acabar com as mesmas cores de quem abriu já no tema novo.
+  for (const [de, para] of [["escuro", "claro"], ["claro", "escuro"]]) {
+    const pagina = await navegador.newPage({ viewport: { width: 360, height: 800 }, colorScheme: de === "claro" ? "light" : "dark" });
+    await pagina.goto(url, { waitUntil: "networkidle" });
+    if (espera) await pagina.waitForSelector(espera, { timeout: 60000 });
+    await pagina.waitForTimeout(800);
+    await pagina.emulateMedia({ colorScheme: para === "claro" ? "light" : "dark" });
+    await pagina.waitForTimeout(1200);
+    const trocada = await pagina.evaluate(impressaoDasCores);
+    const nova = impressoes[`celular-${para}`] || [];
+    const diferentes = trocada.length !== nova.length ? Math.abs(trocada.length - nova.length) : trocada.filter((c, i) => c !== nova[i]).length;
+    problemas += diferentes ? 1 : 0;
+    console.log(`${diferentes ? "ATENÇÃO" : "ok     "} troca de tema ${de} -> ${para} com a página aberta`);
+    if (diferentes) console.log(`         - ${diferentes} elemento(s) de gráfico ficaram com as cores do tema anterior`);
     await pagina.close();
   }
   await navegador.close();

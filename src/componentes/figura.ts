@@ -1,3 +1,22 @@
+/**
+ * Os gráficos leem as cores dos tokens na hora de desenhar (`valorToken`), então trocar o tema com a
+ * página aberta deixaria as cores do tema anterior (texto claro sobre fundo branco). Redesenha ao trocar.
+ */
+function ligarTema(figura: HTMLElement, redesenhar: () => void): void {
+  const escuro = matchMedia("(prefers-color-scheme: dark)");
+  const aoTrocar = () => {
+    if (!figura.isConnected) return desligar();
+    redesenhar();
+  };
+  const observador = new MutationObserver(aoTrocar);
+  const desligar = () => {
+    escuro.removeEventListener("change", aoTrocar);
+    observador.disconnect();
+  };
+  escuro.addEventListener("change", aoTrocar);
+  observador.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+}
+
 const ler = (texto: string | (() => string)): string => (typeof texto === "function" ? texto() : texto);
 
 /**
@@ -33,5 +52,6 @@ export function criarFiguraResponsiva(
   };
   registrar?.(() => void redesenhar(true));
   new ResizeObserver(() => void redesenhar()).observe(figura);
+  ligarTema(figura, () => void redesenhar(true));
   return figura;
 }
