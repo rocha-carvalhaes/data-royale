@@ -1,12 +1,13 @@
 import { criarAbas } from "../componentes/aba.ts";
 import { criarAviso, criarEsqueleto } from "../componentes/aviso.ts";
 import { criarBotao } from "../componentes/botao.ts";
-import { criarCartao, criarIndicador } from "../componentes/cartao.ts";
+import { criarCartao, criarIndicador, criarResposta } from "../componentes/cartao.ts";
 import { criarChip } from "../componentes/chip.ts";
-import { criarGraficoElixir } from "../componentes/grafico-elixir.ts";
+import { criarGraficoElixir, porcento } from "../componentes/grafico-elixir.ts";
 import { criarGraficoTrofeus } from "../componentes/grafico-trofeus.ts";
 import { criarSelo } from "../componentes/selo.ts";
 import { criarTabela } from "../componentes/tabela.ts";
+import { agruparElixir, LIMITE_ELIXIR, taxaVitorias } from "../dados/elixir.ts";
 import { carregarJogador, type DadosJogador } from "../dados/jogador.ts";
 import { baixar, linhasParaJson, nomeDoArquivo } from "../dados/exportar.ts";
 import { formatarData, formatarFuso, formatarNumero, plural, t } from "../i18n/index.ts";
@@ -23,7 +24,7 @@ function cabecalho(tag: string, dados?: DadosJogador): HTMLElement {
   const chips = document.createElement("div");
   chips.className = "pagina__chips";
   chips.append(criarChip(`#${tag}`));
-  if (dados) chips.append(criarChip(`n = ${formatarNumero(dados.batalhas)}`));
+  if (dados) chips.append(criarChip(plural("amostra", dados.batalhas)));
   const nova = criarBotao({ rotulo: t("jogador.nova"), variante: "sobre-fundo", aoClicar: () => location.assign(enderecoInicial()) });
   topo.append(h1, chips, nova);
   return topo;
@@ -32,20 +33,19 @@ function cabecalho(tag: string, dados?: DadosJogador): HTMLElement {
 function painelResumo(d: DadosJogador): HTMLElement {
   const painel = document.createElement("div");
   painel.className = "painel";
-  const n = formatarNumero(d.batalhas);
   const taxa = d.batalhas ? d.vitorias / d.batalhas : 0;
   const indicadores = document.createElement("div");
   indicadores.className = "indicadores";
   indicadores.append(
-    criarIndicador({ rotulo: t("kpi.vitorias"), valor: formatarNumero(d.vitorias), nota: `n = ${n}`, tom: "vitoria" }),
-    criarIndicador({ rotulo: t("kpi.derrotas"), valor: formatarNumero(d.derrotas), nota: `n = ${n}`, tom: "derrota" }),
-    criarIndicador({ rotulo: t("kpi.empates"), valor: formatarNumero(d.empates), nota: `n = ${n}` }),
-    criarIndicador({ rotulo: t("kpi.taxa"), valor: formatarNumero(taxa, { style: "percent", maximumFractionDigits: 1 }), nota: `n = ${n}`, tom: "voce" }),
+    criarIndicador({ rotulo: t("kpi.vitorias"), valor: formatarNumero(d.vitorias), tom: "vitoria" }),
+    criarIndicador({ rotulo: t("kpi.derrotas"), valor: formatarNumero(d.derrotas), tom: "derrota" }),
+    criarIndicador({ rotulo: t("kpi.empates"), valor: formatarNumero(d.empates) }),
+    criarIndicador({ rotulo: t("kpi.taxa"), valor: formatarNumero(taxa, { style: "percent", maximumFractionDigits: 1 }), tom: "voce" }),
   );
   if (d.trofeusFim !== null && d.trofeusInicio !== null) {
     indicadores.append(
       criarIndicador({ rotulo: t("kpi.trofeus"), valor: formatarNumero(d.trofeusFim), tom: "voce" }),
-      criarIndicador({ rotulo: t("kpi.variacao"), valor: sinal(d.trofeusFim - d.trofeusInicio), nota: `n = ${n}` }),
+      criarIndicador({ rotulo: t("kpi.variacao"), valor: sinal(d.trofeusFim - d.trofeusInicio) }),
     );
   }
   const periodo = t("jogador.periodo", { de: formatarData(d.primeira), ate: formatarData(d.ultima) });
@@ -54,7 +54,7 @@ function painelResumo(d: DadosJogador): HTMLElement {
   painel.append(resumo);
 
   if (d.serie.length >= 2) {
-    const grafico = criarCartao(t("grafico.trofeus.titulo"), `n = ${formatarNumero(d.serie.length)}`);
+    const grafico = criarCartao(t("grafico.trofeus.titulo"), plural("amostra", d.serie.length));
     grafico.append(criarGraficoTrofeus(d.serie));
     painel.append(grafico);
   }
@@ -71,7 +71,7 @@ function painelBatalhas(d: DadosJogador): HTMLElement {
     b.variacao !== null ? sinal(b.variacao) : "",
     formatarData(b.quando, true),
   ]);
-  const cartao = criarCartao(t("tabela.titulo"), `n = ${formatarNumero(d.ultimas.length)}`);
+  const cartao = criarCartao(t("tabela.titulo"), plural("mostradas", d.ultimas.length));
   cartao.append(
     criarTabela(
       t("tabela.titulo"),
@@ -100,59 +100,42 @@ function lembrarAba(id: string): void {
   history.replaceState(null, "", url);
 }
 
-const MEDIA = { maximumFractionDigits: 1 } as const;
+/** Com menos que isso em um dos dois grupos comparados, a tela avisa que a amostra é pequena. */
+const AMOSTRA_MINIMA = 10;
 
 function painelAnalises(d: DadosJogador): HTMLElement {
   const painel = document.createElement("div");
   painel.className = "painel";
-  const el = d.elixir;
-  if (!el) {
+  if (!d.elixir) {
     painel.append(criarAviso({ tipo: "info", titulo: t("analise.elixir.titulo"), texto: t("analise.semdados") }));
     return painel;
   }
-  const n = `n = ${formatarNumero(el.geral.n)}`;
-  const resumo = criarCartao(t("analise.elixir.titulo"), t("analise.elixir.descricao"));
-  const indicadores = document.createElement("div");
-  indicadores.className = "indicadores";
-  indicadores.append(
-    criarIndicador({ rotulo: t("elixir.media"), valor: formatarNumero(el.geral.media, MEDIA), nota: n, tom: "voce" }),
-    criarIndicador({ rotulo: t("elixir.mediana"), valor: formatarNumero(el.geral.mediana, MEDIA), nota: n }),
-    criarIndicador({ rotulo: t("elixir.maximo"), valor: formatarNumero(el.geral.maximo, MEDIA), nota: n }),
-  );
-  resumo.append(indicadores);
-  if (el.geral.n < 30) resumo.append(criarAviso({ tipo: "info", titulo: t("analise.amostrapequena") }));
-  painel.append(resumo);
-
-  const grafico = criarCartao(t("grafico.elixir.titulo"), n);
-  const legenda = document.createElement("div");
-  legenda.className = "pagina__chips";
-  for (const r of el.porResultado) legenda.append(criarSelo(r.resultado as "win" | "loss" | "draw"));
-  grafico.append(legenda, criarGraficoElixir(el));
-  painel.append(grafico);
-
-  const tabela = criarCartao(t("tabela.elixir.titulo"), n);
-  tabela.append(
-    criarTabela(
-      t("tabela.elixir.titulo"),
-      [
-        { rotulo: t("coluna.resultado") },
-        { rotulo: t("coluna.batalhas"), numerica: true },
-        { rotulo: t("coluna.media"), numerica: true },
-        { rotulo: t("coluna.mediana"), numerica: true },
-      ],
-      el.porResultado.map((r) => [
-        criarSelo(r.resultado as "win" | "loss" | "draw"),
-        formatarNumero(r.n),
-        formatarNumero(r.media, MEDIA),
-        formatarNumero(r.mediana, MEDIA),
-      ]),
+  const resumo = agruparElixir(d.elixir.faixas);
+  const cartao = criarCartao(t("analise.elixir.titulo"), plural("amostra", resumo.total.n));
+  cartao.append(
+    criarResposta(
+      t("analise.elixir.resposta", {
+        limite: formatarNumero(LIMITE_ELIXIR),
+        abaixo: porcento(taxaVitorias(resumo.abaixo)),
+        batalhasAbaixo: plural("jogador.batalhas", resumo.abaixo.n),
+        acima: porcento(taxaVitorias(resumo.acima)),
+        batalhasAcima: plural("jogador.batalhas", resumo.acima.n),
+      }),
     ),
   );
+  if (Math.min(resumo.abaixo.n, resumo.acima.n) < AMOSTRA_MINIMA) {
+    cartao.append(criarAviso({ tipo: "info", titulo: t("analise.amostrapequena") }));
+  }
+  const legenda = document.createElement("div");
+  legenda.className = "pagina__chips";
+  legenda.append(criarSelo("win"));
+  if (resumo.total.draw) legenda.append(criarSelo("draw"));
+  legenda.append(criarSelo("loss"));
   const nota = document.createElement("p");
   nota.className = "cartao__subtitulo";
   nota.textContent = t("analise.nota");
-  tabela.append(nota);
-  painel.append(tabela);
+  cartao.append(legenda, criarGraficoElixir(resumo), nota);
+  painel.append(cartao);
   return painel;
 }
 

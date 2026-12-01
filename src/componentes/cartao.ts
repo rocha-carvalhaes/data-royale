@@ -20,6 +20,14 @@ export function criarCartao(titulo?: string, subtitulo?: HTMLElement | string): 
   return cartao;
 }
 
+/** Resposta: a frase que responde à pergunta do título do cartão, em destaque (docs/componentes.md). */
+export function criarResposta(texto: string): HTMLElement {
+  const p = document.createElement("p");
+  p.className = "cartao__resposta";
+  p.textContent = texto;
+  return p;
+}
+
 /** Indicador: rótulo, número grande em fonte de número e uma nota (por exemplo, o tamanho da amostra). */
 export function criarIndicador(opcoes: { rotulo: string; valor: string; nota?: string; tom?: TomIndicador }): HTMLElement {
   const el = document.createElement("div");

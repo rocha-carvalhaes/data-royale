@@ -48,10 +48,11 @@ Regras de uso:
 
 - Eixos leves e discretos, grade horizontal fina (cor "linha") e linha de base em "texto secundário". Rótulos de eixo em JetBrains Mono, 10 px.
 - O valor-chave vai rotulado direto no gráfico (o total sobre cada barra empilhada, o pico do histograma, o último valor da linha).
-- **O tamanho da amostra fica sempre à vista**, no subtítulo (`n = ...`), em JetBrains Mono.
-- Cores: azul é "você"; vitória e derrota usam os tokens "em gráfico" de `design/cores.json`. Segmentos que se tocam são separados por 2 px da cor da superfície. Barras com cantos de 2 px, sem sombra e sem gradiente.
+- **O tamanho da amostra fica sempre à vista**, no subtítulo, por extenso ("53 batalhas analisadas"; decisão do usuário, 2026-12-01).
+- **Interação** (decisões do usuário, 2026-12-01): o item apontado **só muda de tamanho** (barra: 2 px de cada lado), sem brilho nem sombra; os segmentos têm folga transparente; a dica acompanha o cursor; alternar a escala usa a pílula.
+- Cores: azul é "você"; vitória e derrota usam os tokens "em gráfico" de `design/cores.json`. Segmentos que se tocam são separados por 2 px transparentes (recuo, não traço). Barras com cantos de 2 px, sem sombra e sem gradiente.
+- **O que mostrar, qual visualização e em que ordem** (inclusive a ordem fixa das categorias em barras empilhadas) são decididos pela skill `storyteller`; o registro por tela está em `docs/historias.md`.
 - Título do gráfico em Titan One. Cada gráfico leva texto alternativo e, a definir, uma tabela equivalente.
-- Tipo por pergunta: histograma (vazamento de elixir), barras empilhadas (vitórias e derrotas por semana), linha (troféus no tempo) e pontos com intervalo de confiança (combinações de cartas).
 
 ## Layout: abas (decidido em 2026-12-01)
 

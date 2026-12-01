@@ -24,7 +24,9 @@ Quem revisa é o modelo, e não um falante nativo. O modelo pode errar a gíria 
 2. **Nenhum texto fora dos arquivos de tradução.** Se houver texto visível escrito direto no código, mova-o para os arquivos de tradução (ver a issue de internacionalização, `data-royale#14`) ou aponte como pendência.
 3. **Os três idiomas existem para cada chave.** Falta de um idioma bloqueia o commit.
 4. **Precisão.** O sentido é o mesmo nos três idiomas e o texto não promete o que a página não entrega (princípio do projeto: pragmático, sem prometer análises).
-5. **Naturalidade e tom.** Direto e analítico, informal sem gíria forçada. Tratamento: "você" (pt-BR), "you" (en) e "tú" (es), salvo decisão diferente no glossário. Escreva como uma pessoa daquele idioma escreveria, e não como tradução literal.
+5a. **Palavras para leigos.** Nada de sigla ou símbolo de análise (`n =`, "med."): escreva o nome por extenso nos três idiomas, com plural certo.
+
+5b. **Naturalidade e tom.** Direto e analítico, informal sem gíria forçada. Tratamento: "você" (pt-BR), "you" (en) e "tú" (es), salvo decisão diferente no glossário. Escreva como uma pessoa daquele idioma escreveria, e não como tradução literal.
 6. **Vocabulário do jogo.** Consulte `docs/glossario.md`. Use o termo canônico de cada idioma e não varie sem motivo (a mesma coisa não pode ter dois nomes na tela). Termo novo vai para o glossário, com status.
 7. **Tamanho.** Português e espanhol costumam ocupar de 20% a 30% mais que o inglês. Confira botões, abas e títulos de gráfico a 360 px de largura. Se não couber, encurte o texto (e não a fonte).
 8. **Formatos e plural.** Números, datas e porcentagens saem do `Intl` conforme o idioma, nunca escritos à mão. Plural com regra própria (por exemplo, "1 batalha", "2 batalhas"), e não com "(s)".
