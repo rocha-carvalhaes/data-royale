@@ -7,6 +7,7 @@ import {
   agruparQuemVazou,
   amostraPequena,
   compararGrupos,
+  limitarCartas,
   limiteSuperior,
   melhorEPiorPeriodo,
   quemVazouMais,
@@ -88,4 +89,13 @@ test("períodos do dia pela hora local e melhor/pior só com 10 batalhas ou mais
   assert.equal(r.melhor.id, "manha");
   assert.equal(r.pior.id, "tarde");
   assert.equal(melhorEPiorPeriodo(agruparPeriodos(horarios.slice(0, 10))), null);
+});
+
+test("cartas: o gráfico mostra no máximo 20 barras, as que mais atrapalham", () => {
+  const muitas = Array.from({ length: 30 }, (_, i) => ({ nome: `Carta ${i}`, n: 10, vitorias: i % 10 }));
+  const lista = selecionarCartas(muitas, 0.5);
+  assert.equal(lista.length, 30);
+  const mostradas = limitarCartas(lista);
+  assert.equal(mostradas.length, 20);
+  assert.deepEqual(mostradas, lista.slice(0, 20));
 });

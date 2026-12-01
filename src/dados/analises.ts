@@ -11,6 +11,8 @@ export const VAZAMENTO_PARECIDO = 1;
 export const CARTA_MINIMA = 8;
 /** Quantas cartas a lista mostra antes de "Ver todas". */
 export const CARTAS_VISIVEIS = 5;
+/** Máximo de barras do gráfico, mesmo em "Ver todas" (as que mais atrapalham vêm primeiro). */
+export const CARTAS_MAXIMAS = 20;
 /** Acima ou abaixo da taxa geral por mais que isso, a carta é "acima" ou "abaixo" da média. */
 export const FOLGA_DA_CARTA = 0.1;
 /** Máximo de coroas numa batalha. */
@@ -100,6 +102,9 @@ export function selecionarCartas(cartas: CartaEnfrentada[], taxaGeral: number, m
     .map((c) => ({ ...c, taxa: c.vitorias / c.n, tom: tomDaCarta(c.vitorias / c.n, taxaGeral) }))
     .sort((a, b) => limiteSuperior(a.vitorias, a.n) - limiteSuperior(b.vitorias, b.n) || b.n - a.n || a.nome.localeCompare(b.nome));
 }
+
+/** Corta a lista ordenada no máximo de barras do gráfico. */
+export const limitarCartas = (cartas: CartaClassificada[], maximo = CARTAS_MAXIMAS): CartaClassificada[] => cartas.slice(0, maximo);
 
 // ---- Placares ----
 

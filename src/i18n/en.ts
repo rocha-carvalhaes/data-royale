@@ -111,7 +111,7 @@ export const en: Record<keyof typeof ptBR, string> = {
   "analise.cartas.nota": "Shows an association, not the effect of the card: each one comes in a deck with others.",
   "grafico.cartas.alt": "Bars with the win rate against each opponent card. {itens}.",
   "grafico.cartas.item": "{carta}: {taxa} win rate in {batalhas}",
-  "grafico.cartas.referencia": "Dashed line: overall win rate, {taxa}. ▼ below it, ■ close, ▲ above.",
+  "grafico.cartas.referencia": "Dashed line: overall win rate, {taxa}.",
   "cartas.todas": "Show all {n} cards",
   "cartas.poucas": "Show only the first {n}",
   "dica.cartas.batalhas": "Battles against it",
@@ -141,4 +141,6 @@ export const en: Record<keyof typeof ptBR, string> = {
   "periodo.tarde": "Afternoon",
   "periodo.noite": "Night",
   "periodo.titulo": "{nome}, {de}h–{ate}h",
+  "cartas.ate": "Show the {n} that trouble most",
+  "analise.cartas.limite": "The chart shows the {n} that trouble most, out of {total} cards faced {minimo} times or more.",
 };
