@@ -75,9 +75,16 @@ Versão **A, sem contorno**, desenhada sobre a Titan One (mesa 15 do protótipo;
 
 "D" à esquerda e "R" à direita, lado a lado, com a mesma inclinação do logotipo (D caído para a direita, R caído para a esquerda) e a mesma folga na cor do fundo, sem contorno. **Fundo preto** (`#0A0A0B`, o da barra de navegação), "D" `#FFFFFF`, "R" `#4DA3FF`. Mesa 16 do protótipo; fonte em `tools/gerar_icone.py` e SVG em `design/icone/`. Quadrado com cantos arredondados; em aparelhos que cortam em círculo, as letras ficam dentro da área segura. Pendente: converter o texto em curvas e gerar o favicon (16, 32, 48 px), o ícone de 180 px e o de 512 px.
 
-## Imagens de cartas (em decisão, 2026-12-01)
+## Imagens de cartas (decidido em 2026-12-01)
 
-Por padrão **não se usa imagem de carta**: os nomes saem em texto (glossário). A política do Supercell permite só ativos oficiais (os "fan kits", como o de `fankit.supercell.com`), sem modificação, para exibir, identificar e discutir o jogo. **Não foi confirmado** que o fan kit atual inclui as cartas: o agente não conseguiu abrir o site do kit daqui (domínio fora da rede liberada) e a busca na web não deu resposta oficial. O usuário acredita que inclui e deve conferir no site. Arte tirada do aplicativo do jogo ou de repositórios de terceiros não entra.
+**Podem ser usadas as imagens das cartas do fan kit oficial** (`fankit.supercell.com`). O usuário conferiu que o kit inclui as cartas; o agente não conseguiu abrir o site daqui (domínio fora da rede liberada) e **não verificou** o conteúdo nem os termos próprios do kit.
+
+Regras de uso, tiradas da Fan Content Policy (`clash-royale-ingestion#15`):
+- **Só as imagens do kit, sem modificar** (sem recolorir, recortar, redesenhar ou compor com outros elementos; mudar só o tamanho de exibição). Nada de arte tirada do aplicativo do jogo, de repositórios de terceiros ou de CDNs do jogo.
+- A imagem é para **identificar a carta**; o **nome continua em texto** ao lado (acessibilidade, tradução e busca), com `alt` traduzido.
+- Hospedadas no próprio site, com o aviso de "não oficial" já presente no rodapé. Não sugerir patrocínio, e não montar com elas nada que lembre logotipos ou elementos do jogo.
+- Quem baixa o kit e confere os termos dele é o usuário; o agente só usa o que estiver no repositório.
+- Pendente: baixar as cartas do kit, mapear pelo identificador da carta que a API devolve no `battlelog`, definir o tamanho em `docs/componentes.md` (componente de carta) e tratar carta nova ou sem imagem (cai para o texto).
 
 ## Limites de política (`clash-royale-ingestion#15`)
 
@@ -86,5 +93,5 @@ A identidade evoca o jogo por cor e por títulos gordinhos, o que aproxima o vis
 ## Ainda por decidir (issue #6)
 - Componentes: rascunho em `docs/componentes.md` (mesa 14); falta aprovação, tokens de espaçamento e raio e a verificação automática (#16).
 - Ícones dentro da página (lupa, seta etc.): decidir quando forem necessários.
-- Imagens de cartas: aguardando a conferência do fan kit pelo usuário.
+- Componente de carta (imagem do kit com o nome em texto) e baixar as imagens: entram com a primeira tela que mostrar cartas.
 - Variáveis de design no código (tokens).
