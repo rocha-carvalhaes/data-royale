@@ -169,6 +169,14 @@
   color: var(--cor-texto-secundario);
 }
 
+.cartao__resposta {
+  margin: 0;
+  font-family: var(--texto-corpo-destaque-fonte);
+  font-size: var(--texto-corpo-destaque-tamanho);
+  font-weight: var(--texto-corpo-destaque-peso);
+  line-height: var(--texto-corpo-destaque-altura);
+}
+
 .indicadores {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -400,6 +408,138 @@
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+/* Gráfico interativo: o item apontado só muda de tamanho, sem brilho nem sombra (decisão do usuário). */
+.grafico__bloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.grafico__bloco .grafico {
+  width: 100%;
+}
+
+.grafico__quadro {
+  position: relative;
+}
+
+.grafico__alvo {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.grafico__alvo:focus {
+  outline: none;
+}
+
+.grafico__alvo:focus-visible {
+  outline: var(--foco-espessura) solid var(--cor-acao);
+}
+
+.grafico__marca {
+  fill: var(--cor-voce);
+  visibility: hidden;
+}
+
+.grafico__quadro--realcando .grafico__marca {
+  visibility: visible;
+}
+
+/* Dica */
+.dica {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  width: max-content;
+  max-width: 100%;
+  padding: var(--espaco-2) var(--espaco-3);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-controle);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  pointer-events: none;
+}
+
+.dica__titulo {
+  font-family: var(--texto-rotulo-fonte);
+  font-size: var(--texto-rotulo-tamanho);
+  font-weight: var(--texto-corpo-destaque-peso);
+  line-height: var(--texto-rotulo-altura);
+}
+
+.dica__linha {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+}
+
+.dica__rotulo {
+  font-family: var(--texto-nota-fonte);
+  font-size: var(--texto-nota-tamanho);
+  line-height: var(--texto-nota-altura);
+}
+
+.dica__valor {
+  font-family: var(--texto-numero-pequeno-fonte);
+  font-size: var(--texto-numero-pequeno-tamanho);
+  font-weight: var(--texto-numero-pequeno-peso);
+  line-height: var(--texto-numero-pequeno-altura);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Alternador em pílula: pequeno à vista, com área de toque de 44 px */
+.alternador {
+  position: relative;
+}
+
+.alternador__botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-toque);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.alternador__pilula {
+  display: inline-flex;
+  padding: var(--separacao);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-linha);
+}
+
+.alternador__opcao {
+  min-width: var(--espaco-5);
+  padding: var(--separacao) var(--espaco-2);
+  border-radius: var(--raio-pilula);
+  color: var(--cor-texto-secundario);
+  font-family: var(--texto-numero-pequeno-fonte);
+  font-size: var(--texto-eixo-tamanho);
+  font-weight: var(--texto-numero-pequeno-peso);
+  line-height: var(--texto-numero-pequeno-altura);
+  text-align: center;
+}
+
+.alternador__opcao--ativa {
+  background: var(--cor-acao);
+  color: var(--cor-sobre-acao);
+}
+
+.alternador__botao:focus-visible {
+  outline: none;
+}
+
+.alternador__botao:focus-visible .alternador__pilula {
+  outline: var(--foco-espessura) solid var(--cor-acao);
+  outline-offset: var(--foco-deslocamento);
 }
 
 /* Estrutura das páginas */

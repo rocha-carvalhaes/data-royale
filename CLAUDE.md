@@ -37,7 +37,7 @@ Página funcionando com a identidade visual aplicada: início (campo de tag e "C
 - Público geral, aprovação automática do cadastro e qualquer pessoa pode pedir qualquer tag.
 - Primeira oferta: exportar o histórico guardado (**CSV e JSON**; Parquet foi descartado), depois análises sobre combinações de cartas, vazamento de elixir e confrontos, conforme o dado permitir.
 - Não condicionar etapas a "confirmar campos" nem alertar sobre prometer análises: o usuário já decidiu.
-- O usuário é analista de dados. Mostrar sempre o tamanho da amostra nas análises. O nome do produto pode mudar na identidade visual, então não espalhar o nome em código e domínios sem necessidade.
+- O usuário é analista de dados. Mostrar sempre o tamanho da amostra nas análises, por extenso ("batalhas analisadas", nunca `n =`): o público da tela é o jogador leigo. O nome do produto pode mudar na identidade visual, então não espalhar o nome em código e domínios sem necessidade.
 
 ## Decisões de design e de idioma (usuário, 2026-11-30)
 
@@ -45,6 +45,7 @@ Página funcionando com a identidade visual aplicada: início (campo de tag e "C
 - **Densidade: resumo primeiro, detalhe sob demanda.** Números-chave no topo; o resto abre sob demanda no celular e fica mais visível no computador.
 - **Tema:** claro e escuro, seguindo o aparelho, com variáveis de design.
 - **Idiomas desde a primeira versão: português do Brasil, inglês e espanhol** (issue #14). Nenhum texto visível fora dos arquivos de tradução; português e espanhol ocupam de 20% a 30% mais espaço que o inglês, então testar o layout a 360 px nos três.
+- **Toda criação ou mudança no que a tela mostra** (dado, gráfico, tabela, indicador, texto de análise, ordem) passa **primeiro** pela skill `storyteller` (`.claude/skills/storyteller/SKILL.md`: pergunta do jogador, redundância, visualização e ordem; registro em `docs/historias.md`).
 - **Toda criação ou mudança de interface passa pela skill `designer`** (`.claude/skills/designer/SKILL.md`: tokens, catálogo, estados, acessibilidade, política do Supercell e verificação no navegador com `node tools/capturar.cjs`).
 - **Toda criação ou mudança de elemento do frontend passa pela skill `revisor-traducao`** (`.claude/skills/revisor-traducao/SKILL.md`) antes do commit. Os termos do jogo ficam em `docs/glossario.md`. A revisão é simulada pelo modelo e não substitui uma pessoa nativa.
 - **Espanhol neutro latino-americano. Tom da marca: direto e analítico** (confirmado em 2026-11-30).

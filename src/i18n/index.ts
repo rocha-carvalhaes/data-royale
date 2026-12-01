@@ -36,7 +36,7 @@ export function t(chave: Chave, valores: Record<string, string | number> = {}): 
 }
 
 /** Plural pela regra do idioma: usa `<base>.um` e `<base>.outros`. */
-export function plural(base: "jogador.batalhas", n: number): string {
+export function plural(base: "jogador.batalhas" | "amostra" | "mostradas", n: number): string {
   const categoria = new Intl.PluralRules(atual).select(n) === "one" ? "um" : "outros";
   return t(`${base}.${categoria}`, { n: formatarNumero(n) });
 }

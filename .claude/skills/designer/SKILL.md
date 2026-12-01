@@ -7,6 +7,8 @@ description: Aplica a identidade visual do Data Royale a qualquer tela, componen
 
 Você não decide o visual do zero: **aplica a identidade já decidida**. Vários agentes constroem a página e ninguém lembra o que o anterior fez, então a consistência vem de tokens, de um catálogo e de verificação automática (issue #16), não da memória. Esta skill diz como trabalhar dentro disso.
 
+**O que a tela conta** (quais dados, qual visualização e em que ordem) vem antes, da skill `storyteller`.
+
 Fontes de verdade, leia antes de mexer: `docs/identidade.md` (decisões e porquês), `docs/componentes.md` (catálogo, tokens, hierarquia de papéis, verificação), `design/cores.json` e `design/tokens.json` (valores) e `docs/glossario.md` (termos).
 
 ## Regras que não se negociam
@@ -15,19 +17,27 @@ Fontes de verdade, leia antes de mexer: `docs/identidade.md` (decisões e porqu�
 3. **Política do Supercell** (`clash-royale-ingestion#15`): sem contorno, relevo ou sombra em letras e botões, sem dourado, coroa, escudo ou arte do jogo, sem fonte do jogo, sem "Clash Royale" ou "Supercell" em nomes, logotipo ou ícone. Imagens do jogo só as do fan kit, sem modificar, com o nome da carta em texto ao lado. O aviso de "não oficial" fica no rodapé, legível, em inglês e traduzido.
 4. **A cor nunca é a única informação.** Vitória ▲, derrota ▼, empate ■ e avisos levam forma e texto.
 5. **Texto só nos arquivos de tradução** (`src/i18n/`, pt-BR, en e es; o TypeScript reprova chave faltando). Passe a skill `revisor-traducao` antes do commit.
-6. **Mostre sempre o tamanho da amostra** (`n = …`) em qualquer número ou gráfico de análise.
+6. **Mostre sempre o tamanho da amostra por extenso** ("53 batalhas analisadas", nunca `n = …`) em qualquer análise; o que mostrar e onde vem da skill `storyteller`.
 
 ## O que usar
 - **Cores** (por papel, nos dois temas): `--cor-voce` (azul = o jogador), `--cor-vitoria` / `--cor-vitoria-texto` / `--cor-vitoria-grafico`, `--cor-derrota` / `-texto` / `-grafico`, `--cor-empate`, `--cor-adversario`, `--cor-acao`, `--cor-fundo` (azul da página), `--cor-superficie` (cartões), `--cor-texto`, `--cor-texto-secundario`, `--cor-linha`, `--cor-nav` (barra preta). Em fundo azul vai só título grande e texto sobre fundo; texto corrido vai em cartão. Para texto use as variantes `-texto` (passam 4,5:1), para gráfico as `-grafico` (3:1).
 - **Texto por papel:** `--texto-<papel>-fonte|tamanho|peso|altura` com os papéis marca, titulo-tela, titulo-secao, titulo-grafico, corpo, corpo-destaque, rotulo, nota, botao, campo, numero-kpi, numero, numero-pequeno e eixo. **Titan One só em título, nunca em número; todo número em JetBrains Mono** (tabular); o resto em Inter.
 - **Espaço e forma:** `--espaco-1..6` (4, 8, 12, 16, 24, 32 px), `--raio-grafico|controle|cartao|modal|pilula`, `--alvo-toque` (44 px), `--foco-espessura`, `--foco-deslocamento`, `--separacao` (2 px entre segmentos de cor que se tocam).
-- **Componentes prontos:** botão (primário, secundário, terciário, remoção, sobre-fundo; estado carregando), campo de tag com "Consultar", abas, cartão, indicador, selo de resultado, chip, aviso, esqueleto, tabela, gráfico de troféus. Veja os exemplos com `?catalogo=1`.
+- **Componentes prontos:** botão (primário, secundário, terciário, remoção, sobre-fundo; estado carregando), campo de tag com "Consultar", abas, cartão, indicador, resposta, selo de resultado, chip, aviso, esqueleto, tabela, dica, alternador, gráficos de troféus e de elixir. Veja os exemplos com `?catalogo=1`.
 
 ## Layout
 - **Celular primeiro** (360 px), ampliando para o computador. **Resumo primeiro, detalhe sob demanda**: números-chave no topo, o resto em abas ou aberto sob demanda. Sem menu: cabeçalho com o logotipo, a busca de tag e o idioma; links raros no rodapé.
 - A página nunca rola na horizontal. Tabelas largas rolam **dentro** do próprio quadro.
 - Português e espanhol ocupam de 20 % a 30 % mais que o inglês: confira os três a 360 px e encurte o texto, nunca a fonte.
 - Gráficos no estilo limpo: eixos leves, rótulo direto, `n` à vista, texto alternativo e legenda em texto; cores dos tokens lidos com `valorToken`.
+
+## Interação em gráficos (decisões do usuário, 2026-12-01)
+- **Fundo:** o gráfico fica direto no cartão (`--cor-superficie`), sem fundo próprio.
+- **Realce:** **só mudança de tamanho** do item apontado (barra: 2 px de cada lado; ponto: o marcador aparece maior). **Sem brilho, sombra ou esmaecer os outros** (o usuário testou e recusou). As folgas entre segmentos são **transparentes** (recuo, nunca traço colorido).
+- **Dica** só por `dica.ts`: **acompanha o cursor** (no toque, aparece acima do dedo; no teclado, junto do item); nunca sai pelos lados; fecha com Esc, ao sair e ao tocar fora.
+- Área de toque e foco por cima do desenho (`.grafico__alvo`), com `aria-label` com o mesmo conteúdo da dica.
+- **Alternar entre duas formas de ver:** sempre a **pílula** de `criarAlternador` (pequena à vista, 44 px de toque, rótulos curtos como `%` e `123`, dica dizendo o que o clique faz), acima do eixo que ela muda. Não crie outro alternador (um teste reprova); mais de duas opções é papel novo, com issue.
+- Confira no navegador passando o mouse, tocando (largura de celular) e usando só o teclado, nos dois temas, e **abra as imagens do estado realçado**.
 
 ## Estados de tela (todo componente que carrega ou mostra dado)
 - **Carregando:** esqueleto (`criarEsqueleto`) ou botão com rodinha, com `aria-busy`.

@@ -1,0 +1,9 @@
+{
+  "excecoes": [
+    {
+      "arquivo": "src/componentes/dica.ts",
+      "regra": "estilo-inline",
+      "motivo": "A dica acompanha o cursor (pedido do usuário, 2026-12-01): a posição só existe em tempo de execução. Só a posição (transform) é definida no código."
+    }
+  ]
+}

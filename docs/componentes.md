@@ -16,10 +16,13 @@ Primeira versão do catálogo que alimenta a consistência visual (issue #16). O
 | Busca | Campo de tag + botão "Consultar" | Fluxo na decisão 003 de `docs/decisoes.md`. |
 | Navegação interna | Aba | Ativa: negrito e linha de 3 px. |
 | Resultado da batalha | Selo ▲ ▼ ■ | Cor, forma e texto juntos. |
-| Tamanho da amostra | Chip `n = …` | Sempre à vista nas análises. |
+| Resposta | Parágrafo em corpo em destaque (`criarResposta`) | A frase que responde à pergunta do título do cartão. Uma por cartão. |
+| Tamanho da amostra | Chip ou subtítulo por extenso ("53 batalhas analisadas") | Sempre à vista nas análises; nunca `n = …`. |
 | Confirmação e decisão | Modal | Um primário, Esc e Cancelar fecham, foco preso dentro. |
 | Mensagem | Aviso (informação, sucesso, erro) | Cor, forma e texto; sucesso e erro não dependem só da cor. |
-| Ajuda | Dica | Abre por toque e foco, não só por hover. |
+| Ajuda e quantidades de um item | Dica (`dica.ts`) | Acompanha o cursor; no toque fica acima do dedo; no teclado, junto do item. Esc e toque fora fecham. |
+| Alternar entre duas formas de ver | Pílula (`alternador.ts`) | **Única forma de toggle.** Pequena à vista (área de toque de 44 px), um botão só, rótulos curtos, dica com a ação. |
+| Realce de item em gráfico | Mudança de tamanho (`.grafico__item--ativo`, marcador) | Só o item muda de tamanho; sem brilho nem sombra. |
 | Estados | Carregando (esqueleto), vazio, erro | Vazio mostra `n = 0`. |
 | Botão carregando | Rodinha girando antes do rótulo | Animação de 0,8 s por volta; com `prefers-reduced-motion` vira 2,4 s. O botão fica sem clique e com `aria-busy`. (Decisão do usuário, 2026-12-01.) |
 
@@ -65,7 +68,7 @@ Os valores de tamanho e peso saem dos protótipos aprovados. Mudar um token é d
 ## Pendente
 
 - Texto da licença (SIL OFL 1.1) de cada fonte em `public/fonts/` (hoje só `LICENCAS.md` com a origem).
-- Em código (2026-12-01): botão (cinco variantes e estado carregando), campo de tag com "Consultar", abas, cartão, indicador, selo, chip, aviso, esqueleto, tabela e gráfico de troféus. Faltam o modal e a dica, que entram com a primeira tela que precisar.
+- Em código (2026-12-01): botão (cinco variantes e estado carregando), campo de tag com "Consultar", abas, cartão, indicador, selo, chip, aviso, esqueleto, tabela e gráfico de troféus. A dica e o alternador entraram com os gráficos interativos. Falta o modal, que entra com a primeira tela que precisar.
 - Texto do modal "tag fora da base" e fluxo de cadastro (#12), que dependem do endpoint de fila (`clash-royale-ingestion#18`).
 - Configurar na interface do GitHub que a verificação é obrigatória antes de mesclar (proteção da `main`, feito pelo usuário).
 - Contraste do botão de remoção e do aviso nos dois temas entra no `verificar_contraste.py` quando os tokens forem para o código.
