@@ -42,7 +42,7 @@ Regras de uso:
 - **Azul é o jogador, verde é vitória, bordô é derrota.** Cada cor significa uma coisa só.
 - **A cor nunca é a única informação:** vitória, derrota e empate levam também a forma ▲ ▼ ■ e o texto.
 - O verde claro e o bordô diferem muito em luminosidade, o que ajuda quem não distingue verde de vermelho. Verde claro só como preenchimento; como texto sobre branco, usar a versão mais escura.
-- O botão "Pedir remoção" está em bordô por padrão; pode virar preto com borda se lembrar "derrota" (sem decisão ainda).
+- O botão "Pedir remoção" é **preto com borda** no tema claro e branco com borda no escuro, nunca bordô (decisão do usuário, 2026-12-01: o vermelho é negativo demais para essa ação).
 
 ## Gráficos: estilo limpo (decidido em 2026-12-01)
 

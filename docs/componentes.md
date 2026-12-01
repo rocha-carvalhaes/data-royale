@@ -12,7 +12,7 @@ Primeira versão do catálogo que alimenta a consistência visual (issue #16). O
 | Ação principal | Botão primário (`acao` / `sobreAcao`) | **Um por tela ou modal.** |
 | Ação secundária | Botão secundário (contorno `acao`) | |
 | Ação discreta | Botão terciário (texto sublinhado) | |
-| Ação destrutiva | Botão de perigo (`derrota` / branco) | Só para "Pedir remoção". |
+| Pedir remoção | Botão de remoção (contorno na cor do `texto`, fundo transparente) | Preto no claro e branco no escuro; **nunca vermelho** (decisão do usuário, 2026-12-01: o vermelho é negativo demais). Só para "Pedir remoção". |
 | Busca | Campo de tag + botão "Consultar" | Fluxo na decisão 003 de `docs/decisoes.md`. |
 | Navegação interna | Aba | Ativa: negrito e linha de 3 px. |
 | Resultado da batalha | Selo ▲ ▼ ■ | Cor, forma e texto juntos. |
@@ -34,5 +34,5 @@ Primeira versão do catálogo que alimenta a consistência visual (issue #16). O
 
 - Tokens de espaçamento, raio e tipografia em `design/` (hoje só as cores estão em `cores.json`) e variáveis CSS geradas a partir deles.
 - Verificação automática (o coração da #16): lint que reprova cor, fonte, tamanho ou espaçamento fora dos tokens e elemento estilizado fora do catálogo.
-- Contraste do botão de perigo e do aviso nos dois temas entra no `verificar_contraste.py` quando os tokens forem para o código.
+- Contraste do botão de remoção e do aviso nos dois temas entra no `verificar_contraste.py` quando os tokens forem para o código.
 - Logotipo, ícones e imagens de cartas (itens seguintes da #6).
