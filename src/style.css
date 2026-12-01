@@ -1,25 +1,56 @@
 /* Estilo da página: só tokens (src/tokens.css, gerado por tools/gerar_tokens.py).
    tools/verificar_estilo.py reprova qualquer valor fora deles. */
 body {
-  margin: 0 auto;
-  padding: var(--espaco-4);
-  max-width: 60rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto-sobre-fundo);
   font-family: var(--texto-corpo-fonte);
   font-size: var(--texto-corpo-tamanho);
   line-height: var(--texto-corpo-altura);
-  color: var(--cor-texto);
-  background: var(--cor-superficie);
 }
 
-h1 {
-  font-family: var(--texto-titulo-tela-fonte);
-  font-size: var(--texto-titulo-tela-tamanho);
-  font-weight: var(--texto-titulo-tela-peso);
-  line-height: var(--texto-titulo-tela-altura);
+.nav {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  padding: 0 var(--espaco-4);
+  background: var(--cor-nav);
+  color: var(--cor-nav-texto);
+}
+
+.nav__marca {
+  font-family: var(--texto-marca-fonte);
+  font-size: var(--texto-marca-tamanho);
+  font-weight: var(--texto-marca-peso);
+  line-height: var(--texto-marca-altura);
+}
+
+#app {
+  flex: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--espaco-4);
+}
+
+a {
+  color: var(--cor-texto-sobre-fundo);
 }
 
 #aviso {
-  margin-top: var(--espaco-6);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--espaco-4);
   font-size: var(--texto-nota-tamanho);
   line-height: var(--texto-nota-altura);
+}
+
+#aviso p {
+  margin: 0 0 var(--espaco-2);
 }

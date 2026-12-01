@@ -7,7 +7,7 @@ import { criarBuscaTag } from "./componentes/busca-tag.ts";
 export function montarCatalogo(raiz: HTMLElement): void {
   raiz.replaceChildren();
 
-  const variantes: VarianteBotao[] = ["primario", "secundario", "terciario", "remocao"];
+  const variantes: VarianteBotao[] = ["primario", "secundario", "terciario", "remocao", "sobre-fundo"];
   const linha = document.createElement("div");
   linha.className = "catalogo__linha";
   for (const v of variantes) linha.append(criarBotao({ rotulo: v, variante: v }));

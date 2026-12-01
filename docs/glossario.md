@@ -19,6 +19,11 @@ Termos do jogo e da análise nos três idiomas da página. Mantido pela skill `r
 | Tag do jogador | tag do jogador | player tag | etiqueta de jugador | verificar o termo usado pelo jogo no espanhol |
 | Consultar (botão único de busca) | consultar | look up | consultar | proposta; decisão do usuário de 2026-12-01 (um botão no lugar de "ver jogador" e "cadastrar"); em inglês "Look up" evita o "Search", que sugere busca livre |
 | Tag inválida (erro de formato) | Tag inválida. Confira os caracteres. | Invalid tag. Check the characters. | Etiqueta no válida. Revisa los caracteres. | proposta; só valida o formato, a existência do jogador é checada na ingestão |
+| Resumo, Batalhas (abas) | Resumo, Batalhas | Summary, Battles | Resumen, Batallas | proposta |
+| Taxa de vitórias | taxa de vitórias | win rate | tasa de victorias | proposta |
+| Variação no período | variação no período | change in period | variación en el período | proposta |
+| Coroas | coroas | crowns | coronas | proposta |
+| Nova consulta | nova consulta | new lookup | nueva consulta | proposta |
 | Histórico de batalhas | histórico de batalhas | battle history | historial de batallas | proposta |
 | Exportar | exportar | export | exportar | proposta |
 | Tamanho da amostra | tamanho da amostra (n) | sample size (n) | tamaño de la muestra (n) | proposta |

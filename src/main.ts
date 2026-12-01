@@ -2,19 +2,23 @@ import "./fonts.css";
 import "./tokens.css";
 import "./style.css";
 import "./componentes/componentes.css";
-import { definirIdioma, detectarIdioma } from "./i18n/index.ts";
+import { validarTag } from "./componentes/tag.ts";
+import { iniciarPagina } from "./paginas/layout.ts";
 
-definirIdioma(detectarIdioma(location.search, navigator.languages));
-
+iniciarPagina();
 const parametros = new URLSearchParams(location.search);
 
-// Verificação da stack: com ?smoke=1 a página carrega o DuckDB-WASM e o Plot e marca o
-// resultado no <html>. Fora disso, nenhum dos dois é baixado.
 if (parametros.has("smoke")) {
+  // Verificação da stack: carrega o DuckDB-WASM e o Plot e marca o resultado no <html>.
   import("./smoke").then((m) => m.rodarSmoke());
-}
-
-// Catálogo de componentes (?catalogo=1), só para conferência visual.
-if (parametros.has("catalogo")) {
+} else if (parametros.has("catalogo")) {
+  // Catálogo de componentes, só para conferência visual.
   import("./catalogo.ts").then((m) => m.montarCatalogo(document.getElementById("app") as HTMLElement));
+} else {
+  const pedida = validarTag(parametros.get("jogador") ?? "");
+  if (pedida.ok) {
+    import("./paginas/jogador.ts").then((m) => m.montarJogador(pedida.tag));
+  } else {
+    import("./paginas/inicio.ts").then((m) => m.montarInicio());
+  }
 }

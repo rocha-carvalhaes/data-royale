@@ -23,6 +23,12 @@ Esqueleto da página sem funcionalidades (só o título, o aviso de "não oficia
 - **Regra do DuckDB-WASM:** só CSV roda sem dependência externa. `read_json`, `COPY ... TO JSON` e todo o Parquet baixam extensões de `extensions.duckdb.org` em tempo de execução, então **não usar**. Dados para análise em CSV; o JSON de exportação é gerado em JavaScript (ver `docs/decisoes.md`, decisão 002).
 - Publicação: GitHub Actions (`.github/workflows/pages.yml`) a cada push na `main`. Depende de Settings → Pages → Source = GitHub Actions, que o usuário configura na interface do GitHub.
 
+## Dados da página
+
+- A página lê `jogador/<TAG>.csv` do bucket público indicado em **`VITE_DADOS_URL`** (variável de build, sem barra no fim; ver `src/config.ts`). Sem a variável, o endereço é relativo ao site e a página mostra "sem dados". O bucket e o job que gera os CSV são da `clash-royale-ingestion#29`; colunas em `clash-royale-ingestion/docs/csv-batalhas.md`.
+- Páginas: início (`?`, campo de tag e "Consultar") e jogador (`?jogador=<TAG>`, sem `#`); `?lang=pt-BR|en|es` força o idioma. A página do jogador carrega o DuckDB-WASM e o Plot só ali.
+- Para conferir localmente com dados reais sem publicar: gerar o CSV com `battles.py` a partir de uma amostra do bronze, servir a pasta com CORS (`python3 -m http.server` com cabeçalho `Access-Control-Allow-Origin`) e fazer `VITE_DADOS_URL=http://127.0.0.1:8001 npm run build && npx vite preview`. **Nunca commitar amostras do bronze**: têm dados de jogadores.
+
 ## Princípios de produto (decisão do usuário, 2026-11-30)
 
 - Pragmático e 100% focado em batalhas. A página analisa e entrega o que o dado tem, **sem prometer análises**.

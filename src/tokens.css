@@ -95,6 +95,7 @@
   --cor-derrota-texto: #8C1D3F;
   --cor-sobre-derrota: #FFFFFF;
   --cor-empate: #6B7280;
+  --cor-sobre-empate: #FFFFFF;
   --cor-adversario: #667085;
   --cor-acao: #1668E8;
   --cor-sobre-acao: #FFFFFF;
@@ -120,6 +121,7 @@
     --cor-derrota-texto: #FF7A9C;
     --cor-sobre-derrota: #FFFFFF;
     --cor-empate: #AEB7C9;
+    --cor-sobre-empate: #0E1628;
     --cor-adversario: #C6CEDD;
     --cor-acao: #4DA3FF;
     --cor-sobre-acao: #031230;
@@ -146,6 +148,7 @@
   --cor-derrota-texto: #8C1D3F;
   --cor-sobre-derrota: #FFFFFF;
   --cor-empate: #6B7280;
+  --cor-sobre-empate: #FFFFFF;
   --cor-adversario: #667085;
   --cor-acao: #1668E8;
   --cor-sobre-acao: #FFFFFF;
@@ -171,6 +174,7 @@
   --cor-derrota-texto: #FF7A9C;
   --cor-sobre-derrota: #FFFFFF;
   --cor-empate: #AEB7C9;
+  --cor-sobre-empate: #0E1628;
   --cor-adversario: #C6CEDD;
   --cor-acao: #4DA3FF;
   --cor-sobre-acao: #031230;
