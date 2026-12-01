@@ -1,0 +1,136 @@
+/* Componentes do catálogo (docs/componentes.md). Só tokens: tools/verificar_estilo.py reprova o resto. */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  min-height: var(--alvo-toque);
+  padding: 0 var(--espaco-4);
+  border: 2px solid transparent;
+  border-radius: var(--raio-controle);
+  font-family: var(--texto-botao-fonte);
+  font-size: var(--texto-botao-tamanho);
+  font-weight: var(--texto-botao-peso);
+  line-height: var(--texto-botao-altura);
+  cursor: pointer;
+}
+
+.botao:focus-visible {
+  outline: var(--foco-espessura) solid var(--cor-texto);
+  outline-offset: var(--foco-deslocamento);
+}
+
+.botao--primario {
+  background: var(--cor-acao);
+  color: var(--cor-sobre-acao);
+}
+
+.botao--secundario {
+  background: transparent;
+  color: var(--cor-acao);
+  border-color: var(--cor-acao);
+}
+
+.botao--terciario {
+  background: transparent;
+  color: var(--cor-acao);
+  padding: 0 var(--espaco-2);
+  text-decoration: underline;
+}
+
+.botao--remocao {
+  background: transparent;
+  color: var(--cor-texto);
+  border-color: var(--cor-texto);
+}
+
+.botao:disabled,
+.botao--carregando {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.botao__rodinha {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid currentcolor;
+  border-right-color: transparent;
+  border-radius: var(--raio-pilula);
+  animation: botao-gira 0.8s linear infinite;
+}
+
+@keyframes botao-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botao__rodinha {
+    animation-duration: 2.4s;
+  }
+}
+
+.busca-tag {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+}
+
+.busca-tag__campo {
+  display: flex;
+  gap: var(--espaco-2);
+}
+
+.busca-tag__entrada {
+  flex: 1;
+  min-width: 0;
+}
+
+.busca-tag__rotulo {
+  font-family: var(--texto-rotulo-fonte);
+  font-size: var(--texto-rotulo-tamanho);
+  font-weight: var(--texto-rotulo-peso);
+  line-height: var(--texto-rotulo-altura);
+  color: var(--cor-texto-secundario);
+}
+
+.busca-tag__entrada {
+  box-sizing: border-box;
+  min-height: var(--alvo-toque);
+  padding: 0 var(--espaco-3);
+  border: 2px solid var(--cor-texto-secundario);
+  border-radius: var(--raio-controle);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-family: var(--texto-campo-fonte);
+  font-size: var(--texto-campo-tamanho);
+  font-weight: var(--texto-campo-peso);
+  line-height: var(--texto-campo-altura);
+}
+
+.busca-tag__entrada[aria-invalid="true"] {
+  border-color: var(--cor-derrota-texto);
+}
+
+.busca-tag__entrada:focus-visible {
+  outline: var(--foco-espessura) solid var(--cor-texto);
+  outline-offset: var(--foco-deslocamento);
+}
+
+.busca-tag__erro {
+  margin: 0;
+  font-family: var(--texto-nota-fonte);
+  font-size: var(--texto-nota-tamanho);
+  font-weight: var(--texto-rotulo-peso);
+  line-height: var(--texto-nota-altura);
+  color: var(--cor-derrota-texto);
+}
+
+.catalogo__linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-3);
+  margin: var(--espaco-4) 0;
+}

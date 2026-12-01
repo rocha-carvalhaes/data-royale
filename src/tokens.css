@@ -57,6 +57,10 @@
   --texto-botao-tamanho: 15px;
   --texto-botao-peso: 700;
   --texto-botao-altura: 1.2;
+  --texto-campo-fonte: var(--fonte-numero);
+  --texto-campo-tamanho: 16px;
+  --texto-campo-peso: 600;
+  --texto-campo-altura: 1.2;
   --texto-numero-kpi-fonte: var(--fonte-numero);
   --texto-numero-kpi-tamanho: 28px;
   --texto-numero-kpi-peso: 700;

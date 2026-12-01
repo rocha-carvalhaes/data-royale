@@ -54,10 +54,19 @@ Os valores de tamanho e peso saem dos protótipos aprovados. Mudar um token é d
 
 **Limites, para não prometer o que não está feito:** a verificação cobre estilo (CSS, TS e HTML) e o uso de elementos de formulário. Ela **não** garante que cada tela use o componente certo do catálogo, porque o catálogo ainda não existe em código (`src/componentes/` está vazio); isso entra com o primeiro componente. Também não vê estilo que um gráfico (Plot) monta sozinho, nem o resultado visual no navegador. As regras de `width`, `height` e posição não são checadas.
 
+## Em código (2026-12-01)
+
+- `src/componentes/botao.ts`: botão com as variantes primário, secundário, terciário e remoção, e o estado carregando (rodinha, `aria-busy`).
+- `src/componentes/busca-tag.ts`: campo de tag com o botão único "Consultar". Valida só o formato no navegador (`tag.ts`: sem `#`, maiúsculas, O vira zero, caracteres `0289PYLQGRJCUV`, 3 a 15 caracteres; o tamanho é uma margem larga a apertar com tags reais). Erro com ▼ e texto, `aria-invalid` e `role="alert"`.
+- `src/i18n/`: textos em pt-BR, inglês e espanhol; o TypeScript reprova se faltar uma chave em algum idioma. Idioma pelo `?lang=` ou pelo aparelho.
+- `?catalogo=1` mostra os componentes para conferência visual (ferramenta de desenvolvimento, como o `?smoke=1`).
+- `npm test` roda os testes da tag (4) com o executor do próprio Node; faz parte do `npm run verificar`.
+
 ## Pendente
 
 - Texto da licença (SIL OFL 1.1) de cada fonte em `public/fonts/` (hoje só `LICENCAS.md` com a origem).
-- Os componentes em código (`src/componentes/`) e a regra de que cada tela use o componente do catálogo.
+- Os demais componentes em código (aba, selo, chip `n = …`, modal, aviso, dica, estados) e a regra de que cada tela use o componente do catálogo. Prontos: botão (quatro variantes e estado carregando) e campo de tag com "Consultar".
+- Texto do modal "tag fora da base" e fluxo de cadastro (#12), que dependem do endpoint de fila (`clash-royale-ingestion#18`).
 - Configurar na interface do GitHub que a verificação é obrigatória antes de mesclar (proteção da `main`, feito pelo usuário).
 - Contraste do botão de remoção e do aviso nos dois temas entra no `verificar_contraste.py` quando os tokens forem para o código.
 - Logotipo, ícones e imagens de cartas (itens seguintes da #6).

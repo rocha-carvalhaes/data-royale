@@ -2,7 +2,7 @@
 
 Uso: python3 tools/verificar_estilo.py [--raiz DIR]   (sai com 1 se houver violação)
 
-Lê src/**/*.css, *.ts e index.html. Não lê src/tokens.css (gerado). Regras:
+Lê src/**/*.css, *.ts e index.html. Não lê src/tokens.css (gerado) nem *.test.ts (não renderizam). Regras:
   cor-literal      cor escrita à mão (#hex, rgb(), hsl(), nome de cor); usar var(--cor-*)
   tipografia       font-family, font-size, font-weight ou line-height sem var(--...)
   espaco           padding, margin, gap com medida fixa; usar var(--espaco-*)
@@ -109,7 +109,7 @@ def carregar_excecoes(raiz: pathlib.Path) -> list[dict]:
 def verificar(raiz: pathlib.Path) -> list[tuple]:
     tokens = raiz / "src" / "tokens.css"
     vars_ok = set(re.findall(r"(--[a-zA-Z0-9-]+)\s*:", tokens.read_text(encoding="utf-8"))) if tokens.exists() else set()
-    arquivos = [p for p in (raiz / "src").rglob("*") if p.suffix in {".css", ".ts"} and p != tokens]
+    arquivos = [p for p in (raiz / "src").rglob("*") if p.suffix in {".css", ".ts"} and p != tokens and not p.name.endswith(".test.ts")]
     if (raiz / "index.html").exists():
         arquivos.append(raiz / "index.html")
     achados = []
