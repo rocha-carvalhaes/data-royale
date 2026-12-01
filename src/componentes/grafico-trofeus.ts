@@ -27,7 +27,7 @@ export function criarGraficoTrofeus(serie: PontoTrofeus[]): HTMLElement {
         fontFamily: valorToken("--fonte-numero"),
         fontSize: valorToken("--texto-eixo-tamanho"),
       },
-      x: { type: "utc", label: null, ticks: Math.max(2, Math.min(6, Math.floor(largura / 130))), tickFormat: (d: Date) => formatarDataCurta(d) },
+      x: { type: "time", label: null, ticks: Math.max(2, Math.min(6, Math.floor(largura / 130))), tickFormat: (d: Date) => formatarDataCurta(d) },
       y: { label: null, grid: true, nice: true, tickFormat: (d: number) => formatarNumero(d) },
       marks: [
         Plot.line(serie, { x: "quando", y: "trofeus", stroke: cor, strokeWidth: 2, curve: "monotone-x" }),
