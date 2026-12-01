@@ -71,11 +71,20 @@ Versão **A, sem contorno**, desenhada sobre a Titan One (mesa 15 do protótipo;
 - **Cores por fundo:** barra preta: "Data" `#FFFFFF`, "Royale" `#4DA3FF`. Azul da página: "Data" `#FFFFFF`, "Royale" `#08153A`. Azul escuro: "Data" `#FFFFFF`, "Royale" `#4DA3FF`. Branco: "Data" `#0E1628`, "Royale" `#1668E8`.
 - Ainda pendente: converter o texto em curvas (o SVG gerado depende da Titan One), versão só com o símbolo para ícone, e verificar o contraste dessas combinações em `design/cores.json`.
 
+## Ícone (decidido em 2026-12-01)
+
+"D" à esquerda e "R" à direita, lado a lado, com a mesma inclinação do logotipo (D caído para a direita, R caído para a esquerda) e a mesma folga na cor do fundo, sem contorno. **Fundo preto** (`#0A0A0B`, o da barra de navegação), "D" `#FFFFFF`, "R" `#4DA3FF`. Mesa 16 do protótipo; fonte em `tools/gerar_icone.py` e SVG em `design/icone/`. Quadrado com cantos arredondados; em aparelhos que cortam em círculo, as letras ficam dentro da área segura. Pendente: converter o texto em curvas e gerar o favicon (16, 32, 48 px), o ícone de 180 px e o de 512 px.
+
+## Imagens de cartas (em decisão, 2026-12-01)
+
+Por padrão **não se usa imagem de carta**: os nomes saem em texto (glossário). A política do Supercell permite só ativos oficiais (os "fan kits", como o de `fankit.supercell.com`), sem modificação, para exibir, identificar e discutir o jogo. **Não foi confirmado** que o fan kit atual inclui as cartas: o agente não conseguiu abrir o site do kit daqui (domínio fora da rede liberada) e a busca na web não deu resposta oficial. O usuário acredita que inclui e deve conferir no site. Arte tirada do aplicativo do jogo ou de repositórios de terceiros não entra.
+
 ## Limites de política (`clash-royale-ingestion#15`)
 
 A identidade evoca o jogo por cor e por títulos gordinhos, o que aproxima o visual. A política do Supercell proíbe materiais parecidos com elementos dos produtos deles, e a permissão é revogável a qualquer momento. Por isso ficam de fora: contorno, relevo e sombra nas letras, dourado, coroa, botões com relevo, a fonte do jogo e qualquer arte, logotipo ou imagem oficial. Não usar as fontes cartunizadas mais comuns em jogos casuais (por exemplo, Lilita One e Luckiest Guy).
 
 ## Ainda por decidir (issue #6)
 - Componentes: rascunho em `docs/componentes.md` (mesa 14); falta aprovação, tokens de espaçamento e raio e a verificação automática (#16).
-- Ícones e se haverá imagens de cartas.
+- Ícones dentro da página (lupa, seta etc.): decidir quando forem necessários.
+- Imagens de cartas: aguardando a conferência do fan kit pelo usuário.
 - Variáveis de design no código (tokens).
