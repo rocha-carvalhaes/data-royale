@@ -61,12 +61,21 @@ Regras de uso:
 - **Menu: sem menu (confirmado pelo usuário em 2026-12-01).** Cabeçalho com a marca, o campo de tag com **um único botão "Consultar"** e o idioma; links raros no rodapé. Fluxo do botão em `docs/decisoes.md`, decisão 003.
 - Protótipo visual: mesas 12 e 13 (página do jogador no celular, claro e escuro, e no computador).
 
+## Logotipo (decidido em 2026-12-01)
+
+Versão **A, sem contorno**, desenhada sobre a Titan One (mesa 15 do protótipo; fonte em `tools/gerar_logotipo.py`, SVGs em `design/logotipo/`).
+
+- **"Data" sentado entre o R e o l de "Royale"**, apoiado em cima do o, do y e do a, deitado e inclinado para a direita (6° a 13° por letra, com deformação leve de largura, altura e inclinação, como se as letras se ajeitassem).
+- **"Royale" espremido** (letras mais próximas, o, y e a mais estreitos) e inclinado para a esquerda (3° a 8° por letra, também com deformação leve).
+- **Sem contorno nas letras**, para respeitar a política do Supercell (`clash-royale-ingestion#15`). Uma **folga na cor do fundo** (5 px de traço no cor do fundo, desenhada atrás de cada letra) separa as letras que se encostam; é separação, e não uma linha de contorno. Se isso for lido como contorno, a versão B (sem folga) é o plano de reserva.
+- **Cores por fundo:** barra preta: "Data" `#FFFFFF`, "Royale" `#4DA3FF`. Azul da página: "Data" `#FFFFFF`, "Royale" `#08153A`. Azul escuro: "Data" `#FFFFFF`, "Royale" `#4DA3FF`. Branco: "Data" `#0E1628`, "Royale" `#1668E8`.
+- Ainda pendente: converter o texto em curvas (o SVG gerado depende da Titan One), versão só com o símbolo para ícone, e verificar o contraste dessas combinações em `design/cores.json`.
+
 ## Limites de política (`clash-royale-ingestion#15`)
 
 A identidade evoca o jogo por cor e por títulos gordinhos, o que aproxima o visual. A política do Supercell proíbe materiais parecidos com elementos dos produtos deles, e a permissão é revogável a qualquer momento. Por isso ficam de fora: contorno, relevo e sombra nas letras, dourado, coroa, botões com relevo, a fonte do jogo e qualquer arte, logotipo ou imagem oficial. Não usar as fontes cartunizadas mais comuns em jogos casuais (por exemplo, Lilita One e Luckiest Guy).
 
 ## Ainda por decidir (issue #6)
 - Componentes: rascunho em `docs/componentes.md` (mesa 14); falta aprovação, tokens de espaçamento e raio e a verificação automática (#16).
-- Logotipo "Data Royale", desenhado sobre a Titan One para ser exclusivo.
 - Ícones e se haverá imagens de cartas.
 - Variáveis de design no código (tokens).
