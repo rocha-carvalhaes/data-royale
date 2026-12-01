@@ -10,12 +10,12 @@ import verificar_estilo as v  # noqa: E402
 TOKENS = ":root { --cor-texto: #000; --espaco-4: 16px; --texto-corpo-tamanho: 14px; --raio-controle: 8px; }\n"
 
 
-def rodar(css="", ts="", html="", nome_ts="src/main.ts", excecoes=None):
+def rodar(css="", ts="", html="", nome_ts="src/main.ts", excecoes=None, nome_css="src/style.css"):
     with tempfile.TemporaryDirectory() as d:
         raiz = pathlib.Path(d)
         (raiz / "src").mkdir()
         (raiz / "src" / "tokens.css").write_text(TOKENS, encoding="utf-8")
-        (raiz / "src" / "style.css").write_text(css, encoding="utf-8")
+        (raiz / nome_css).write_text(css, encoding="utf-8")
         alvo = raiz / nome_ts
         alvo.parent.mkdir(parents=True, exist_ok=True)
         alvo.write_text(ts, encoding="utf-8")
@@ -65,6 +65,12 @@ class Testes(unittest.TestCase):
         self.assertIn("elemento-solto", rodar(ts="const h = '<button>ok</button>';"))
         self.assertIn("elemento-solto", rodar(html="<button>ok</button>"))
         self.assertEqual(rodar(ts="const h = '<button>ok</button>';", nome_ts="src/componentes/botao.ts"), set())
+
+    def test_font_face_so_em_fonts_css(self):
+        ff = '@font-face { font-family: "X"; font-weight: 400 800; src: url("/f.woff2"); }'
+        self.assertEqual(rodar(css=ff, nome_css="src/fonts.css"), set())
+        self.assertIn("tipografia", rodar(css=ff))
+        self.assertIn("tipografia", rodar(css=ff + " a { font-size: 10px; }", nome_css="src/fonts.css"))
 
     def test_excecao_com_motivo(self):
         exc = '{"excecoes": [{"arquivo": "src/style.css", "regra": "espaco", "motivo": "teste"}]}'

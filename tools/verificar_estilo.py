@@ -10,6 +10,7 @@ Lê src/**/*.css, *.ts e index.html. Não lê src/tokens.css (gerado). Regras:
   proibido         box-shadow, text-shadow, text-stroke, drop-shadow (política do Supercell: sem
                    contorno, relevo ou sombra)
   var-inexistente  var(--x) que não existe em src/tokens.css
+  (os blocos @font-face de src/fonts.css, e só desse arquivo, ficam fora das regras de tipografia)
   estilo-inline    atributo style, .style. e cssText no HTML/TS
   elemento-solto   <button>, <dialog>, <input>, <select>, <textarea> fora de src/componentes/
 Exceções só em design/estilo-excecoes.json, com motivo, e passam por revisão no PR.
@@ -41,6 +42,15 @@ def sem_comentarios_css(t: str) -> str:
     return re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group(0)), t, flags=re.S)
 
 
+RE_FONT_FACE = re.compile(r"@font-face\s*\{[^{}]*\}")
+ARQUIVO_FONTES = "src/fonts.css"
+
+
+def sem_font_face(t: str) -> str:
+    """Em src/fonts.css, as declarações de @font-face definem as fontes e ficam fora das regras de tipografia."""
+    return RE_FONT_FACE.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), t)
+
+
 def linha_de(texto: str, pos: int) -> int:
     return texto.count("\n", 0, pos) + 1
 
@@ -48,6 +58,8 @@ def linha_de(texto: str, pos: int) -> int:
 def verificar_css(rel: str, texto: str, vars_ok: set[str]) -> list[tuple]:
     achados = []
     t = sem_comentarios_css(texto)
+    if rel == ARQUIVO_FONTES:
+        t = sem_font_face(t)
     for m in RE_DECL.finditer(t):
         prop, valor = m.group(1).lower(), m.group(2).strip()
         ln = linha_de(t, m.start())

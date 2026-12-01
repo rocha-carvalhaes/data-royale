@@ -48,13 +48,15 @@ Os valores de tamanho e peso saem dos protótipos aprovados. Mudar um token é d
 
 `npm run verificar` roda, em ordem: `gerar_tokens.py --check`, `verificar_contraste.py`, `verificar_estilo.py` e os testes (`tools/test_verificar_estilo.py`). A CI (`.github/workflows/verificar.yml`) roda isso e o build em todo pull request e em todo push na `main`.
 
-`verificar_estilo.py` lê `src/**/*.css`, `src/**/*.ts` e `index.html` (menos o `tokens.css` gerado) e reprova: cor escrita à mão, `font-family`, `font-size`, `font-weight` e `line-height` sem token, `padding`, `margin` e `gap` com medida fixa, `border-radius` com medida fixa, `box-shadow`, `text-shadow` e contorno de texto (política do Supercell), `var(--x)` que não existe, estilo inline e `<button>`, `<dialog>`, `<input>`, `<select>` e `<textarea>` fora de `src/componentes/`. Exceções só em `design/estilo-excecoes.json`, com motivo, e passam por revisão no PR.
+`verificar_estilo.py` lê `src/**/*.css`, `src/**/*.ts` e `index.html` (menos o `tokens.css` gerado) e reprova: cor escrita à mão, `font-family`, `font-size`, `font-weight` e `line-height` sem token, `padding`, `margin` e `gap` com medida fixa, `border-radius` com medida fixa, `box-shadow`, `text-shadow` e contorno de texto (política do Supercell), `var(--x)` que não existe, estilo inline e `<button>`, `<dialog>`, `<input>`, `<select>` e `<textarea>` fora de `src/componentes/`. Exceções só em `design/estilo-excecoes.json`, com motivo, e passam por revisão no PR. Os blocos `@font-face` de `src/fonts.css`, e só desse arquivo, ficam fora das regras de tipografia.
+
+**Fontes:** Titan One, Inter e JetBrains Mono ficam em `public/fonts/` (WOFF2, subconjunto latino, licença SIL OFL), declaradas em `src/fonts.css`. A página não pede nada a servidores externos.
 
 **Limites, para não prometer o que não está feito:** a verificação cobre estilo (CSS, TS e HTML) e o uso de elementos de formulário. Ela **não** garante que cada tela use o componente certo do catálogo, porque o catálogo ainda não existe em código (`src/componentes/` está vazio); isso entra com o primeiro componente. Também não vê estilo que um gráfico (Plot) monta sozinho, nem o resultado visual no navegador. As regras de `width`, `height` e posição não são checadas.
 
 ## Pendente
 
-- Hospedar as fontes no próprio site (hoje `--fonte-*` cai para `system-ui`).
+- Texto da licença (SIL OFL 1.1) de cada fonte em `public/fonts/` (hoje só `LICENCAS.md` com a origem).
 - Os componentes em código (`src/componentes/`) e a regra de que cada tela use o componente do catálogo.
 - Configurar na interface do GitHub que a verificação é obrigatória antes de mesclar (proteção da `main`, feito pelo usuário).
 - Contraste do botão de remoção e do aviso nos dois temas entra no `verificar_contraste.py` quando os tokens forem para o código.
