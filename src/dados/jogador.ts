@@ -17,6 +17,29 @@ export interface PontoTrofeus {
   trofeus: number;
 }
 
+export interface ResumoElixir {
+  /** Resultado do grupo; "todas" para o conjunto. */
+  resultado: ResultadoBatalha | "todas";
+  n: number;
+  media: number;
+  mediana: number;
+  maximo: number;
+}
+
+export interface FaixaElixir {
+  /** Faixa [inicio, inicio + 1) de elixir vazado; a última (10) reúne tudo de 10 para cima. */
+  inicio: number;
+  resultado: ResultadoBatalha;
+  n: number;
+}
+
+/** Vazamento de elixir (elixir_leaked) das batalhas em que a API informou o valor. */
+export interface DadosElixir {
+  geral: ResumoElixir;
+  porResultado: ResumoElixir[];
+  faixas: FaixaElixir[];
+}
+
 export interface DadosJogador {
   batalhas: number;
   vitorias: number;
@@ -32,6 +55,8 @@ export interface DadosJogador {
   /** O arquivo como veio do bucket e as linhas em texto, para exportar. */
   csv: string;
   linhas: Record<string, string>[];
+  /** Nulo se o arquivo não tiver vazamento de elixir em nenhuma batalha. */
+  elixir: DadosElixir | null;
 }
 
 export type Carga = { tipo: "ok"; dados: DadosJogador } | { tipo: "sem-dados" } | { tipo: "erro" };
@@ -61,6 +86,7 @@ export async function carregarJogador(tag: string): Promise<Carga> {
              TRY_CAST(nullif(opponent_crowns, '') AS INTEGER) AS coroas_adv,
              TRY_CAST(nullif(starting_trophies, '') AS INTEGER) AS trofeus,
              TRY_CAST(nullif(trophy_change, '') AS INTEGER) AS variacao,
+             TRY_CAST(nullif(elixir_leaked, '') AS DOUBLE) AS elixir,
              opponent_name AS adversario
       FROM read_csv('jogador.csv', header = true, all_varchar = true)`);
     const iso = "strftime(t, '%Y-%m-%dT%H:%M:%SZ')";
@@ -95,6 +121,31 @@ export async function carregarJogador(tag: string): Promise<Carga> {
     const linhas = (await conn.query("SELECT * FROM read_csv('jogador.csv', header = true, all_varchar = true) ORDER BY battle_time"))
       .toArray()
       .map((l) => Object.fromEntries(Object.entries(l.toJSON()).map(([c, v]) => [c, String(v ?? "")])));
+    const resumirElixir = (r: Record<string, unknown>): ResumoElixir => ({
+      resultado: r.resultado as ResumoElixir["resultado"],
+      n: Number(r.n),
+      media: Number(r.media),
+      mediana: Number(r.mediana),
+      maximo: Number(r.maximo),
+    });
+    const agregados = (
+      await conn.query(`SELECT CASE WHEN GROUPING(resultado) = 1 THEN 'todas' ELSE coalesce(resultado, 'sem') END AS resultado, count(*) AS n, avg(elixir) AS media,
+          median(elixir) AS mediana, max(elixir) AS maximo
+        FROM b WHERE elixir IS NOT NULL GROUP BY GROUPING SETS ((resultado), ())`)
+    ).toArray().map((l) => resumirElixir(l.toJSON()));
+    const geral = agregados.find((a) => a.resultado === "todas");
+    let elixir: DadosElixir | null = null;
+    if (geral && geral.n > 0) {
+      const faixas = (
+        await conn.query(`SELECT least(CAST(floor(elixir) AS INTEGER), 10) AS inicio, resultado, count(*) AS n
+          FROM b WHERE elixir IS NOT NULL AND resultado IN ('win', 'loss', 'draw') GROUP BY 1, 2 ORDER BY 1`)
+      ).toArray().map((l) => ({ inicio: Number(l.inicio), resultado: l.resultado as ResultadoBatalha, n: Number(l.n) }));
+      const ordem = ["win", "loss", "draw"];
+      const porResultado = agregados
+        .filter((a) => a.resultado === "win" || a.resultado === "loss" || a.resultado === "draw")
+        .sort((a, b) => ordem.indexOf(a.resultado) - ordem.indexOf(b.resultado));
+      elixir = { geral, porResultado, faixas };
+    }
     await conn.close();
     return {
       tipo: "ok",
@@ -111,6 +162,7 @@ export async function carregarJogador(tag: string): Promise<Carga> {
         ultimas,
         csv: texto,
         linhas,
+        elixir,
       },
     };
   } catch {

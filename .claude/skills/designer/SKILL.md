@@ -46,8 +46,8 @@ Fontes de verdade, leia antes de mexer: `docs/identidade.md` (decisões e porqu�
 ## Verificar no navegador (obrigatório antes de commitar)
 1. `npm run verificar` (tokens, contraste, estilo e testes) e `npm run build` precisam passar; depois `npm run verificar:peso` (a entrada fica leve e o DuckDB e o Plot só carregam na página do jogador).
 2. Suba o build: `npx vite preview --port 4173`. Para ver dados reais, gere um CSV com `battles.py` (repositório de ingestão) a partir de uma amostra do bronze, sirva a pasta com CORS e construa com `VITE_DADOS_URL=http://127.0.0.1:8001 npm run build`. **Nunca commite amostras do bronze.**
-3. Rode `node tools/capturar.cjs "<url>" --espera "<seletor>" --permitir 127.0.0.1:8001`. Ele captura **celular (360 px) e computador (1100 px), em tema claro e escuro**, e aponta rolagem lateral, erro no console, pedido que falhou, pedido a outro domínio, alvo de toque abaixo de 44 px e fontes não carregadas.
-4. **Abra as capturas** (Read nas imagens) e olhe: alinhamento, quebra de texto nos três idiomas (`&lang=pt-BR|en|es`), contraste, estados. Corrija e repita até ficar limpo. O script não vê tudo.
+3. Rode `node tools/capturar.cjs "<url>" --espera "<seletor>" --permitir 127.0.0.1:8001`. Ele captura **celular (360 px) e computador (1100 px), em tema claro e escuro**, e aponta rolagem lateral, erro no console, pedido que falhou, pedido a outro domínio, alvo de toque abaixo de 44 px, elemento com `[hidden]` que aparece (aba que não esconde o painel) e fontes não carregadas.
+4. **Abra as capturas** (Read nas imagens) e olhe: **cada aba separadamente** (use `&aba=`, pois a captura inteira mostra o que estiver visível), alinhamento, quebra de texto nos três idiomas (`&lang=pt-BR|en|es`), contraste, estados. Corrija e repita até ficar limpo. O script não vê tudo.
 5. No relatório da tarefa, diga o que foi conferido e o que **não** foi (leitor de tela real, zoom de 200 %, celular real).
 
 ## Quando algo não cabe

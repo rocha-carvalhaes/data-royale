@@ -1,6 +1,6 @@
 // Captura uma página em celular (360 px) e computador (1100 px), nos temas claro e escuro, e confere
 // o básico: rolagem lateral, erros no console, pedidos que falharam, pedidos a outros domínios,
-// alvos de toque menores que 44 px e fontes carregadas.
+// alvos de toque menores que 44 px, elementos [hidden] que aparecem (aba que não esconde) e fontes carregadas.
 // Uso: node tools/capturar.cjs <url> [--saida DIR] [--espera SELETOR] [--permitir HOST,HOST]
 // --permitir: hosts esperados além do da página (por exemplo, o bucket de dados).
 // Precisa do Playwright (já instalado no ambiente da sessão; localmente: npx playwright install chromium).
@@ -53,7 +53,11 @@ const casos = [
           return b.width > 0 && b.height > 0 && b.height < 44 && getComputedStyle(e).display !== "inline";
         })
         .map((e) => `${e.tagName.toLowerCase()}.${e.className} (${Math.round(e.getBoundingClientRect().height)} px)`);
+      const ocultosVisiveis = [...document.querySelectorAll("[hidden]")]
+        .filter((e) => getComputedStyle(e).display !== "none")
+        .map((e) => `${e.tagName.toLowerCase()}#${e.id}.${e.className}`);
       return {
+        ocultosVisiveis,
         rolagemLateral: document.documentElement.scrollWidth > innerWidth,
         fontes: [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family),
         pequenos,
@@ -63,6 +67,7 @@ const casos = [
     await pagina.screenshot({ path: arquivo, fullPage: true });
     const falhas = [];
     if (r.rolagemLateral) falhas.push("rolagem lateral na página");
+    if (r.ocultosVisiveis.length) falhas.push(`elementos com [hidden] aparecendo: ${r.ocultosVisiveis.slice(0, 5).join("; ")}`);
     if (erros.length) falhas.push(...erros.slice(0, 5));
     if (externos.size) falhas.push(`pedidos a outros domínios: ${[...externos].join(", ")}`);
     if (r.pequenos.length) falhas.push(`alvos de toque abaixo de 44 px: ${r.pequenos.slice(0, 5).join("; ")}`);
