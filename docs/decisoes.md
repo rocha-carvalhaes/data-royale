@@ -54,3 +54,7 @@ Nenhuma das alternativas foi testada na prática; a comparação usou o registro
 
 **Ajustes de texto, porque a validação é feita depois (`clash-royale-ingestion#18`):** a página não consegue saber se a tag existe no jogo, só se ela está na base. Por isso o aviso diz "esta tag ainda não está no Data Royale" (e não "o jogador não existe"), e a confirmação diz que o **pedido foi registrado** e que o histórico começa a contar a partir da primeira coleta, que só acontece se a tag for válida. Uma tag inválida aparece depois como "inválida" na tela do jogador.
 
+## 004. Exportação do histórico: CSV do bucket e JSON em JavaScript (2026-12-01)
+
+A aba Exportar da página do jogador entrega dois arquivos por jogador. O **CSV é o próprio arquivo do bucket**, byte a byte (conferido: o baixado é idêntico ao servido). O **JSON é gerado no navegador** a partir das linhas, com tipos (números, booleanos, `null` para vazio e vetores nas colunas de lista, como `deck_ids` e `princess_towers_hp`); o JSON do DuckDB-WASM exige baixar uma extensão (decisão 002). Nomes: `data-royale-<TAG>.csv` e `.json`; horários em UTC. O que vai nos arquivos é o que estiver no CSV público; a decisão sobre nome e tag de adversários está na `clash-royale-ingestion#29`.
+

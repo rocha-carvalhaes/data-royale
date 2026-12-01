@@ -7,6 +7,7 @@ import { criarGraficoTrofeus } from "../componentes/grafico-trofeus.ts";
 import { criarSelo } from "../componentes/selo.ts";
 import { criarTabela } from "../componentes/tabela.ts";
 import { carregarJogador, type DadosJogador } from "../dados/jogador.ts";
+import { baixar, linhasParaJson, nomeDoArquivo } from "../dados/exportar.ts";
 import { formatarData, formatarNumero, plural, t } from "../i18n/index.ts";
 import { enderecoInicial, raizDaPagina } from "./layout.ts";
 
@@ -53,7 +54,7 @@ function painelResumo(d: DadosJogador): HTMLElement {
 
   if (d.serie.length >= 2) {
     const grafico = criarCartao(t("grafico.trofeus.titulo"), `n = ${formatarNumero(d.serie.length)}`);
-    criarGraficoTrofeus(d.serie).then((fig) => grafico.append(fig));
+    grafico.append(criarGraficoTrofeus(d.serie));
     painel.append(grafico);
   }
   return painel;
@@ -87,6 +88,25 @@ function painelBatalhas(d: DadosJogador): HTMLElement {
   return painel;
 }
 
+function painelExportar(tag: string, d: DadosJogador): HTMLElement {
+  const painel = document.createElement("div");
+  painel.className = "painel";
+  const cartao = criarCartao(t("exportar.titulo"), t("exportar.texto", { batalhas: plural("jogador.batalhas", d.batalhas) }));
+  const acoes = document.createElement("div");
+  acoes.className = "acoes";
+  acoes.append(
+    criarBotao({ rotulo: t("exportar.csv"), aoClicar: () => baixar(d.csv, nomeDoArquivo(tag, "csv"), "text/csv") }),
+    criarBotao({
+      rotulo: t("exportar.json"),
+      variante: "secundario",
+      aoClicar: () => baixar(linhasParaJson(d.linhas), nomeDoArquivo(tag, "json"), "application/json"),
+    }),
+  );
+  cartao.append(acoes);
+  painel.append(cartao);
+  return painel;
+}
+
 /** Página do jogador: carrega o CSV, consulta e mostra os indicadores, o gráfico e as batalhas. */
 export async function montarJogador(tag: string): Promise<void> {
   const raiz = raizDaPagina();
@@ -97,6 +117,7 @@ export async function montarJogador(tag: string): Promise<void> {
       [
         { id: "resumo", rotulo: t("aba.resumo"), painel: painelResumo(carga.dados) },
         { id: "batalhas", rotulo: t("aba.batalhas"), painel: painelBatalhas(carga.dados) },
+        { id: "exportar", rotulo: t("aba.exportar"), painel: painelExportar(tag, carga.dados) },
       ],
       t("aba.lista"),
     );

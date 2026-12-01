@@ -40,4 +40,9 @@ export const ptBR = {
   "estado.erro.titulo": "Não foi possível carregar os dados",
   "estado.erro.texto": "Verifique a conexão e tente de novo.",
   "estado.tentar": "Tentar de novo",
+  "aba.exportar": "Exportar",
+  "exportar.titulo": "Exportar o histórico",
+  "exportar.texto": "Baixe o histórico guardado deste jogador ({batalhas}). Os horários estão em UTC.",
+  "exportar.csv": "Baixar CSV",
+  "exportar.json": "Baixar JSON",
 } as const;

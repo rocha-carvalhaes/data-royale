@@ -41,4 +41,9 @@ export const es: Record<keyof typeof ptBR, string> = {
   "estado.erro.titulo": "No se pudieron cargar los datos",
   "estado.erro.texto": "Revisa tu conexión e inténtalo de nuevo.",
   "estado.tentar": "Reintentar",
+  "aba.exportar": "Exportar",
+  "exportar.titulo": "Exportar el historial",
+  "exportar.texto": "Descarga el historial guardado de este jugador ({batalhas}). Las horas están en UTC.",
+  "exportar.csv": "Descargar CSV",
+  "exportar.json": "Descargar JSON",
 };

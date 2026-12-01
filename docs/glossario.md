@@ -24,6 +24,7 @@ Termos do jogo e da análise nos três idiomas da página. Mantido pela skill `r
 | Variação no período | variação no período | change in period | variación en el período | proposta |
 | Coroas | coroas | crowns | coronas | proposta |
 | Nova consulta | nova consulta | new lookup | nueva consulta | proposta |
+| Baixar CSV, baixar JSON | baixar CSV, baixar JSON | download CSV, download JSON | descargar CSV, descargar JSON | proposta |
 | Histórico de batalhas | histórico de batalhas | battle history | historial de batallas | proposta |
 | Exportar | exportar | export | exportar | proposta |
 | Tamanho da amostra | tamanho da amostra (n) | sample size (n) | tamaño de la muestra (n) | proposta |

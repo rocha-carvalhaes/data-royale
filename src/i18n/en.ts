@@ -41,4 +41,9 @@ export const en: Record<keyof typeof ptBR, string> = {
   "estado.erro.titulo": "Could not load the data",
   "estado.erro.texto": "Check your connection and try again.",
   "estado.tentar": "Try again",
+  "aba.exportar": "Export",
+  "exportar.titulo": "Export the history",
+  "exportar.texto": "Download this player's stored history ({batalhas}). Times are in UTC.",
+  "exportar.csv": "Download CSV",
+  "exportar.json": "Download JSON",
 };

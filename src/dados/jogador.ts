@@ -29,6 +29,9 @@ export interface DadosJogador {
   trofeusFim: number | null;
   serie: PontoTrofeus[];
   ultimas: Batalha[];
+  /** O arquivo como veio do bucket e as linhas em texto, para exportar. */
+  csv: string;
+  linhas: Record<string, string>[];
 }
 
 export type Carga = { tipo: "ok"; dados: DadosJogador } | { tipo: "sem-dados" } | { tipo: "erro" };
@@ -89,6 +92,9 @@ export async function carregarJogador(tag: string): Promise<Carga> {
         variacao: num(l.variacao),
         adversario: String(l.adversario ?? ""),
       }));
+    const linhas = (await conn.query("SELECT * FROM read_csv('jogador.csv', header = true, all_varchar = true) ORDER BY battle_time"))
+      .toArray()
+      .map((l) => Object.fromEntries(Object.entries(l.toJSON()).map(([c, v]) => [c, String(v ?? "")])));
     await conn.close();
     return {
       tipo: "ok",
@@ -103,6 +109,8 @@ export async function carregarJogador(tag: string): Promise<Carga> {
         trofeusFim: fim ? Number(fim.f) : null,
         serie,
         ultimas,
+        csv: texto,
+        linhas,
       },
     };
   } catch {

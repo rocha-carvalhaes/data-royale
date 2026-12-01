@@ -371,6 +371,13 @@
   text-align: right;
 }
 
+/* Linha de ações (botões lado a lado) */
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-3);
+}
+
 /* Gráfico */
 .grafico {
   margin: 0;
