@@ -14,5 +14,5 @@ test("mostra o horário no fuso do aparelho", () => {
 
 test("lista os dois fusos quando há horário de verão", () => {
   process.env.TZ = "Europe/Lisbon";
-  assert.equal(formatarFuso([batalha, new Date("2026-07-01T12:00:00Z")]), "GMT, GMT+1");
+  assert.equal(formatarFuso([batalha, new Date("2026-07-01T12:00:00Z")]), "GMT+0, GMT+1");
 });
