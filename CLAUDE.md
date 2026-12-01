@@ -7,11 +7,11 @@ Faz parte de um projeto com três repositórios:
 |---|---|---|
 | `clash-royale-ingestion` | ingestão do `battlelog` (cron → GCS bronze + Neon), infra, custos e monitoramento; guarda a issue guarda-chuva (#14) | existe |
 | `data-royale-warehouse` | warehouse com dbt (bronze → silver → gold) | ainda não criado |
-| `data-royale` (este) | a página: análises, exportação do histórico e cadastro de tag | existe; página do jogador e exportação funcionando, sem bucket de dados ainda |
+| `data-royale` (este) | a página: análises, exportação do histórico e cadastro de tag | existe; página do jogador e exportação funcionando com dados reais |
 
 ## Estado atual
 
-Página funcionando com a identidade visual aplicada: início (campo de tag e "Consultar") e página do jogador com abas Resumo, Batalhas, Análises (vazamento de elixir) e Exportar (CSV e JSON), lendo o CSV do bucket público (`VITE_DADOS_URL`; o bucket ainda não existe, então a versão publicada mostra "sem dados"). Faltam o cadastro de tag (#12, depende de `clash-royale-ingestion#18`), o job e o bucket dos CSV (`clash-royale-ingestion#29`), o seletor de idioma na tela (#14), mais análises (combinações de cartas e confrontos) e a prova de que a skill `designer` (#7) dispara sozinha. A identidade (#6) está em `docs/identidade.md`, os componentes em `docs/componentes.md` e as decisões técnicas em `docs/decisoes.md`. O plano geral está em `rocha-carvalhaes/data-royale#3`.
+Página funcionando com a identidade visual aplicada: início (campo de tag e "Consultar") e página do jogador com abas Resumo, Batalhas, Análises (vazamento de elixir) e Exportar (CSV e JSON), lendo o CSV do bucket público `data-royale-public` (variável de Actions `VITE_DADOS_URL`), atualizado por um job na VM depois de cada coleta (desde 2026-12-01). Faltam o cadastro de tag (#12, depende de `clash-royale-ingestion#18`), as pendências do bucket (orçamento, ciclo de vida e custo, `clash-royale-ingestion#29`), o seletor de idioma na tela (#14), mais análises (combinações de cartas e confrontos) e a prova de que a skill `designer` (#7) dispara sozinha. A identidade (#6) está em `docs/identidade.md`, os componentes em `docs/componentes.md` e as decisões técnicas em `docs/decisoes.md`. O plano geral está em `rocha-carvalhaes/data-royale#3`.
 
 ## Stack e comandos
 
@@ -25,7 +25,7 @@ Página funcionando com a identidade visual aplicada: início (campo de tag e "C
 
 ## Dados da página
 
-- A página lê `jogador/<TAG>.csv` do bucket público indicado em **`VITE_DADOS_URL`** (variável de build, sem barra no fim; ver `src/config.ts`). Sem a variável, o endereço é relativo ao site e a página mostra "sem dados". O bucket e o job que gera os CSV são da `clash-royale-ingestion#29`; colunas em `clash-royale-ingestion/docs/csv-batalhas.md`.
+- A página lê `jogador/<TAG>.csv` do bucket público indicado em **`VITE_DADOS_URL`** (variável de build, sem barra no fim; ver `src/config.ts`). Sem a variável, o endereço é relativo ao site e a página mostra "sem dados". O endereço publicado é `https://storage.googleapis.com/data-royale-public` (leitura pública sem listagem, CORS só para `https://rocha-carvalhaes.github.io`, então o navegador em `localhost` não lê esse bucket). O bucket e o job que gera os CSV são da `clash-royale-ingestion#29`; colunas em `clash-royale-ingestion/docs/csv-batalhas.md`.
 - Páginas: início (`?`, campo de tag e "Consultar") e jogador (`?jogador=<TAG>`, sem `#`); `?lang=pt-BR|en|es` força o idioma. A página do jogador carrega o DuckDB-WASM e o Plot só ali.
 - Para conferir localmente com dados reais sem publicar: gerar o CSV com `battles.py` a partir de uma amostra do bronze, servir a pasta com CORS (`python3 -m http.server` com cabeçalho `Access-Control-Allow-Origin`) e fazer `VITE_DADOS_URL=http://127.0.0.1:8001 npm run build && npx vite preview`. **Nunca commitar amostras do bronze**: têm dados de jogadores.
 
