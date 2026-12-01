@@ -21,6 +21,7 @@ Primeira versão do catálogo que alimenta a consistência visual (issue #16). O
 | Mensagem | Aviso (informação, sucesso, erro) | Cor, forma e texto; sucesso e erro não dependem só da cor. |
 | Ajuda | Dica | Abre por toque e foco, não só por hover. |
 | Estados | Carregando (esqueleto), vazio, erro | Vazio mostra `n = 0`. |
+| Botão carregando | Rodinha girando antes do rótulo | Animação de 0,8 s por volta; com `prefers-reduced-motion` vira 2,4 s. O botão fica sem clique e com `aria-busy`. (Decisão do usuário, 2026-12-01.) |
 
 ## Regras comuns
 
