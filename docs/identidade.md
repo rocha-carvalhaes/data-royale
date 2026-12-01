@@ -44,13 +44,29 @@ Regras de uso:
 - O verde claro e o bordô diferem muito em luminosidade, o que ajuda quem não distingue verde de vermelho. Verde claro só como preenchimento; como texto sobre branco, usar a versão mais escura.
 - O botão "Pedir remoção" está em bordô por padrão; pode virar preto com borda se lembrar "derrota" (sem decisão ainda).
 
+## Gráficos: estilo limpo (decidido em 2026-12-01)
+
+- Eixos leves e discretos, grade horizontal fina (cor "linha") e linha de base em "texto secundário". Rótulos de eixo em JetBrains Mono, 10 px.
+- O valor-chave vai rotulado direto no gráfico (o total sobre cada barra empilhada, o pico do histograma, o último valor da linha).
+- **O tamanho da amostra fica sempre à vista**, no subtítulo (`n = ...`), em JetBrains Mono.
+- Cores: azul é "você"; vitória e derrota usam os tokens "em gráfico" de `design/cores.json`. Segmentos que se tocam são separados por 2 px da cor da superfície. Barras com cantos de 2 px, sem sombra e sem gradiente.
+- Título do gráfico em Titan One. Cada gráfico leva texto alternativo e, a definir, uma tabela equivalente.
+- Tipo por pergunta: histograma (vazamento de elixir), barras empilhadas (vitórias e derrotas por semana), linha (troféus no tempo) e pontos com intervalo de confiança (combinações de cartas).
+
+## Layout: abas (decidido em 2026-12-01)
+
+- A página do jogador usa **abas**: Resumo, Batalhas, Análises e Exportar. O resumo vem primeiro e o detalhe fica sob demanda.
+- **Celular:** abas roláveis sob o título, com o conteúdo da aba numa coluna de cartões e alvos de toque de 44 px.
+- **Computador:** coluna lateral com os indicadores e, ao lado, a aba ativa numa grade de cartões.
+- **Menu:** sem menu **por padrão** (cabeçalho com a marca, a busca de tag e o idioma; links raros no rodapé). Sem confirmação explícita do usuário.
+- Protótipo visual: mesas 12 e 13 (página do jogador no celular, claro e escuro, e no computador).
+
 ## Limites de política (`clash-royale-ingestion#15`)
 
 A identidade evoca o jogo por cor e por títulos gordinhos, o que aproxima o visual. A política do Supercell proíbe materiais parecidos com elementos dos produtos deles, e a permissão é revogável a qualquer momento. Por isso ficam de fora: contorno, relevo e sombra nas letras, dourado, coroa, botões com relevo, a fonte do jogo e qualquer arte, logotipo ou imagem oficial. Não usar as fontes cartunizadas mais comuns em jogos casuais (por exemplo, Lilita One e Luckiest Guy).
 
 ## Ainda por decidir (issue #6)
-- Estilo dos gráficos, com as novas cores.
-- Layout no celular e no computador, e o menu (ver as mesas de layout do protótipo).
+- Confirmar o menu (sem menu por padrão, ou sanduíche).
 - Componentes, botões, modal, dica e estados, e a hierarquia de papéis que alimenta a consistência (#16).
 - Logotipo "Data Royale", desenhado sobre a Titan One para ser exclusivo.
 - Ícones e se haverá imagens de cartas.
