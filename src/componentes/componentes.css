@@ -268,7 +268,7 @@
 
 .abas__aba {
   min-height: var(--alvo-toque);
-  padding: 0 var(--espaco-3);
+  padding: 0 var(--espaco-2);
   border: 0;
   border-bottom: 3px solid transparent;
   background: transparent;
@@ -292,6 +292,11 @@
 
 .abas__painel {
   margin-top: var(--espaco-3);
+}
+
+/* O atributo hidden precisa vencer o display dos painéis (.painel é flex). */
+[hidden] {
+  display: none !important;
 }
 
 /* Aviso e esqueleto */
@@ -348,7 +353,7 @@
 
 .tabela th,
 .tabela td {
-  padding: var(--espaco-2) var(--espaco-3);
+  padding: var(--espaco-2);
   border-bottom: 1px solid var(--cor-linha);
   text-align: left;
   white-space: nowrap;

@@ -13,7 +13,7 @@ Termos do jogo e da análise nos três idiomas da página. Mantido pela skill `r
 | Carta | carta | card | carta | proposta |
 | Baralho de uma batalha | deck | deck | mazo | proposta; "baralho" é comum em pt-BR fora do jogo, "deck" é o termo da comunidade; verificar o uso oficial |
 | Elixir | elixir | elixir | elixir | proposta |
-| Vazamento de elixir | vazamento de elixir | elixir leaked | elixir desperdiciado | verificar; é como o usuário chama (o "elixir vazado"), a tradução em espanhol precisa de checagem |
+| Vazamento de elixir | vazamento de elixir | elixir leaked | elixir desperdiciado | verificar; usado na aba Análises como "Vazamento de elixir", "Elixir leaked" e "Elixir desperdiciado"; é como o usuário chama (o "elixir vazado"), a tradução em espanhol precisa de checagem |
 | Troféus | troféus | trophies | trofeos | proposta |
 | Arena | arena | arena | arena | proposta |
 | Tag do jogador | tag do jogador | player tag | etiqueta de jugador | verificar o termo usado pelo jogo no espanhol |
@@ -25,6 +25,9 @@ Termos do jogo e da análise nos três idiomas da página. Mantido pela skill `r
 | Coroas | coroas | crowns | coronas | proposta |
 | Nova consulta | nova consulta | new lookup | nueva consulta | proposta |
 | Baixar CSV, baixar JSON | baixar CSV, baixar JSON | download CSV, download JSON | descargar CSV, descargar JSON | proposta |
+| Análises (aba) | Análises | Analysis | Análisis | proposta |
+| Média, mediana, máximo | média, mediana, máximo | average, median, maximum | promedio, mediana, máximo | proposta |
+| Amostra pequena | amostra pequena | small sample | muestra pequeña | proposta; aviso mostrado com menos de 30 batalhas |
 | Histórico de batalhas | histórico de batalhas | battle history | historial de batallas | proposta |
 | Exportar | exportar | export | exportar | proposta |
 | Tamanho da amostra | tamanho da amostra (n) | sample size (n) | tamaño de la muestra (n) | proposta |

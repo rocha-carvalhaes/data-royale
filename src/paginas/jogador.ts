@@ -3,6 +3,7 @@ import { criarAviso, criarEsqueleto } from "../componentes/aviso.ts";
 import { criarBotao } from "../componentes/botao.ts";
 import { criarCartao, criarIndicador } from "../componentes/cartao.ts";
 import { criarChip } from "../componentes/chip.ts";
+import { criarGraficoElixir } from "../componentes/grafico-elixir.ts";
 import { criarGraficoTrofeus } from "../componentes/grafico-trofeus.ts";
 import { criarSelo } from "../componentes/selo.ts";
 import { criarTabela } from "../componentes/tabela.ts";
@@ -95,6 +96,62 @@ function lembrarAba(id: string): void {
   history.replaceState(null, "", url);
 }
 
+const MEDIA = { maximumFractionDigits: 1 } as const;
+
+function painelAnalises(d: DadosJogador): HTMLElement {
+  const painel = document.createElement("div");
+  painel.className = "painel";
+  const el = d.elixir;
+  if (!el) {
+    painel.append(criarAviso({ tipo: "info", titulo: t("analise.elixir.titulo"), texto: t("analise.semdados") }));
+    return painel;
+  }
+  const n = `n = ${formatarNumero(el.geral.n)}`;
+  const resumo = criarCartao(t("analise.elixir.titulo"), t("analise.elixir.descricao"));
+  const indicadores = document.createElement("div");
+  indicadores.className = "indicadores";
+  indicadores.append(
+    criarIndicador({ rotulo: t("elixir.media"), valor: formatarNumero(el.geral.media, MEDIA), nota: n, tom: "voce" }),
+    criarIndicador({ rotulo: t("elixir.mediana"), valor: formatarNumero(el.geral.mediana, MEDIA), nota: n }),
+    criarIndicador({ rotulo: t("elixir.maximo"), valor: formatarNumero(el.geral.maximo, MEDIA), nota: n }),
+  );
+  resumo.append(indicadores);
+  if (el.geral.n < 30) resumo.append(criarAviso({ tipo: "info", titulo: t("analise.amostrapequena") }));
+  painel.append(resumo);
+
+  const grafico = criarCartao(t("grafico.elixir.titulo"), n);
+  const legenda = document.createElement("div");
+  legenda.className = "pagina__chips";
+  for (const r of el.porResultado) legenda.append(criarSelo(r.resultado as "win" | "loss" | "draw"));
+  grafico.append(legenda, criarGraficoElixir(el));
+  painel.append(grafico);
+
+  const tabela = criarCartao(t("tabela.elixir.titulo"), n);
+  tabela.append(
+    criarTabela(
+      t("tabela.elixir.titulo"),
+      [
+        { rotulo: t("coluna.resultado") },
+        { rotulo: t("coluna.batalhas"), numerica: true },
+        { rotulo: t("coluna.media"), numerica: true },
+        { rotulo: t("coluna.mediana"), numerica: true },
+      ],
+      el.porResultado.map((r) => [
+        criarSelo(r.resultado as "win" | "loss" | "draw"),
+        formatarNumero(r.n),
+        formatarNumero(r.media, MEDIA),
+        formatarNumero(r.mediana, MEDIA),
+      ]),
+    ),
+  );
+  const nota = document.createElement("p");
+  nota.className = "cartao__subtitulo";
+  nota.textContent = t("analise.nota");
+  tabela.append(nota);
+  painel.append(tabela);
+  return painel;
+}
+
 function painelExportar(tag: string, d: DadosJogador): HTMLElement {
   const painel = document.createElement("div");
   painel.className = "painel";
@@ -124,6 +181,7 @@ export async function montarJogador(tag: string, abaInicial?: string): Promise<v
       [
         { id: "resumo", rotulo: t("aba.resumo"), painel: painelResumo(carga.dados) },
         { id: "batalhas", rotulo: t("aba.batalhas"), painel: painelBatalhas(carga.dados) },
+        { id: "analises", rotulo: t("aba.analises"), painel: painelAnalises(carga.dados) },
         { id: "exportar", rotulo: t("aba.exportar"), painel: painelExportar(tag, carga.dados) },
       ],
       t("aba.lista"),

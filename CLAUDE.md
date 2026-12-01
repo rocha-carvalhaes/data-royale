@@ -11,7 +11,7 @@ Faz parte de um projeto com três repositórios:
 
 ## Estado atual
 
-Página funcionando com a identidade visual aplicada: início (campo de tag e "Consultar") e página do jogador com abas Resumo, Batalhas e Exportar (CSV e JSON), lendo o CSV do bucket público (`VITE_DADOS_URL`; o bucket ainda não existe, então a versão publicada mostra "sem dados"). Faltam o cadastro de tag (#12, depende de `clash-royale-ingestion#18`), as análises (#13, primeiro o vazamento de elixir), o seletor de idioma na tela e a skill de designer (#7). A identidade (#6) está em `docs/identidade.md`, os componentes em `docs/componentes.md` e as decisões técnicas em `docs/decisoes.md`. O plano geral está em `rocha-carvalhaes/data-royale#3`.
+Página funcionando com a identidade visual aplicada: início (campo de tag e "Consultar") e página do jogador com abas Resumo, Batalhas, Análises (vazamento de elixir) e Exportar (CSV e JSON), lendo o CSV do bucket público (`VITE_DADOS_URL`; o bucket ainda não existe, então a versão publicada mostra "sem dados"). Faltam o cadastro de tag (#12, depende de `clash-royale-ingestion#18`), o job e o bucket dos CSV (`clash-royale-ingestion#29`), o seletor de idioma na tela (#14), mais análises (combinações de cartas e confrontos) e a prova de que a skill `designer` (#7) dispara sozinha. A identidade (#6) está em `docs/identidade.md`, os componentes em `docs/componentes.md` e as decisões técnicas em `docs/decisoes.md`. O plano geral está em `rocha-carvalhaes/data-royale#3`.
 
 ## Stack e comandos
 
@@ -45,6 +45,7 @@ Página funcionando com a identidade visual aplicada: início (campo de tag e "C
 - **Densidade: resumo primeiro, detalhe sob demanda.** Números-chave no topo; o resto abre sob demanda no celular e fica mais visível no computador.
 - **Tema:** claro e escuro, seguindo o aparelho, com variáveis de design.
 - **Idiomas desde a primeira versão: português do Brasil, inglês e espanhol** (issue #14). Nenhum texto visível fora dos arquivos de tradução; português e espanhol ocupam de 20% a 30% mais espaço que o inglês, então testar o layout a 360 px nos três.
+- **Toda criação ou mudança de interface passa pela skill `designer`** (`.claude/skills/designer/SKILL.md`: tokens, catálogo, estados, acessibilidade, política do Supercell e verificação no navegador com `node tools/capturar.cjs`).
 - **Toda criação ou mudança de elemento do frontend passa pela skill `revisor-traducao`** (`.claude/skills/revisor-traducao/SKILL.md`) antes do commit. Os termos do jogo ficam em `docs/glossario.md`. A revisão é simulada pelo modelo e não substitui uma pessoa nativa.
 - **Espanhol neutro latino-americano. Tom da marca: direto e analítico** (confirmado em 2026-11-30).
 - **Tipografia e cores (decididas em 2026-12-01, detalhes em `docs/identidade.md`):** títulos em **Titan One** (nunca em números), texto corrido em **Inter** e **todos os números em JetBrains Mono** (algarismos tabulares). Barra de navegação **preta**, fundo **azul**, **azul = você, verde claro vibrante = vitória, bordô = derrota**, cinza = empate e adversário. A cor nunca é a única informação (formas ▲ ▼ ■). As fontes são hospedadas no próprio site. Sem contorno, relevo ou sombra nas letras, sem dourado, coroa nem botões com relevo (política do Supercell, `clash-royale-ingestion#15`).
