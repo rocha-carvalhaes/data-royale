@@ -61,3 +61,7 @@ A aba Exportar da página do jogador entrega dois arquivos por jogador. O **CSV 
 ## 005. Horários na tela no fuso do aparelho (2026-12-01, usuário, issue #27)
 
 O CSV guarda os horários em UTC e as exportações continuam em UTC. **Na tela** (tabela de batalhas, período do Resumo, eixo e texto alternativo do gráfico) datas e horários usam o fuso do aparelho. A aba Batalhas informa a diferença para o UTC (por exemplo, GMT-3); com horário de verão nas batalhas listadas, aparecem as duas.
+
+## 006. Sem variação de troféus nas batalhas ranqueadas (2026-12-01, usuário, issue #29)
+
+Nas batalhas ranqueadas (`type = pathOfLegend`) o jogo mostra só vitória ou derrota, mas o `battlelog` pode trazer `trophyChange` preenchido, sem `startingTrophies` (visto numa única batalha; provavelmente um erro do jogo ou da API, **não confirmado**). A tela deixa a variação em branco. O CSV e as exportações mantêm o dado como veio.

@@ -6,21 +6,20 @@ Escrito em 2026-12-01 ao fim de uma sessão na nuvem (sem acesso ao computador d
 **Data Royale**: página pública (GitHub Pages) para ver, analisar e exportar o histórico de batalhas de um jogador de Clash Royale. Fluxo: cron na VM → Python → GCS (bronze, corpo bruto) + Neon (controle) → **job que gera um CSV por jogador num bucket público** → página (Vite + TypeScript, DuckDB-WASM, Plot) que lê esse CSV. Três repositórios: `clash-royale-ingestion` (ingestão, infra, custos e o job dos CSV; guarda a umbrella #14), `data-royale` (a página, este) e `data-royale-warehouse` (dbt, **ainda não criado**).
 
 ## O que está pronto (na `main`)
-- **Página** (`src/`): início com o campo de tag e o botão "Consultar"; página do jogador (`?jogador=<TAG>`, sem `#`) com abas Resumo, Batalhas, Análises (vazamento de elixir) e Exportar (CSV e JSON); `&aba=` abre a aba; `?lang=pt-BR|en|es` fixa o idioma (sem seletor na tela ainda). Estados carregando, sem dados e erro de rede.
+- **Página** (`src/`): início com o campo de tag e o botão "Consultar"; página do jogador (`?jogador=<TAG>`, sem `#`) com abas Resumo, Batalhas, Análises (vazamento de elixir) e Exportar (CSV e JSON); `&aba=` abre a aba; `?lang=pt-BR|en|es` fixa o idioma (sem seletor na tela ainda). Horários no fuso do aparelho. Estados carregando, sem dados e erro de rede.
 - **Identidade visual completa** (`docs/identidade.md`), **catálogo de componentes** (`docs/componentes.md`), **tokens** (`design/*.json` → `src/tokens.css` gerado), logotipo e ícone em curvas, fontes hospedadas, 3 idiomas (`src/i18n/`).
 - **Verificação automática** (`npm run verificar`: tokens, contraste AA e daltonismo, estilo fora dos tokens, testes; `npm run verificar:peso` depois do build) rodando na CI em todo PR. **A `main` é protegida: só entra por PR com o check `verificar` verde.**
 - **Skills** em `.claude/skills/`: `designer` (toda mudança de interface), `revisor-traducao` (todo texto), `registrar-trabalho` (issues) e `quadro-issues`.
-- **No `clash-royale-ingestion`:** a ingestão roda; `battles.py` transforma o `battlelog` bruto em linhas de CSV (35 colunas, `docs/csv-batalhas.md`), conferido com uma amostra real de 30 batalhas. **Ver "Atenção" abaixo: esse código pode estar fora da `main`.**
+- **No `clash-royale-ingestion`:** a ingestão roda; `battles.py` transforma o `battlelog` bruto em linhas de CSV (35 colunas, `docs/csv-batalhas.md`), conferido com uma amostra real de 30 batalhas. O job que publica os CSV está na `main` e roda na VM.
 
 ## O que falta, e o que depende de você ou do computador
-Ordem sugerida para o computador:
 
-1. **Fechar a #29 (o caminho crítico de dados).** Sem o bucket, a página publicada mostra "sem dados" para qualquer tag.
-   - Escrever o job que lista os objetos do bronze por `tag=<TAG>`, transforma com `battles.py` e **junta pelo `battle_id`** (idempotente, incremental) em `jogador/<TAG>.csv`; registrar sucesso e falha no `run_log`. Testes com um GCS simulado em memória; depois rodar contra o bronze real (**exige credencial do GCP, que a sessão na nuvem não tem**).
-   - Conferir as colunas contra o que a amostra **não** cobriu: outros modos de jogo, 2 contra 2 e empates. O significado de `evolutionLevel` (aparecem 1 e 2) e do `null` em `princessTowersHitPoints` não está confirmado.
-   - Criar o **bucket público** separado do bronze, com CORS para o domínio da página e ciclo de vida; estimar o custo (30 batalhas ≈ 17,6 KB de CSV, ≈ 590 bytes por batalha).
-   - **Decidido pelo usuário (2026-12-01):** bucket público do Google (opção A), **sem servidor intermediário** (o servidor que ele já tem para outro app está fora do projeto), leitura sem listagem, cache curto, alerta de orçamento e CORS só para a página; e **pseudonimização dos adversários** (`opponent_name` sai; `opponent_tag` e `teammate_tag` viram identificador estável por HMAC com segredo só no ambiente da ingestão). Detalhes em `clash-royale-ingestion/docs/retomada.md`. **O job (`publish.py`) e a pseudonimização já estão escritos e testados** (10 testes, mais uma passada com a amostra real: 84 nomes, tags e clãs do bruto, nenhum no CSV); falta criar o bucket e rodar a primeira rodada, pelo Cloud Shell (`deploy/primeira-rodada-cloudshell.md` na ingestão). A página já não lê `opponent_name`.
-2. **Ligar a página ao bucket:** definir a variável de Actions `VITE_DADOS_URL` (Settings > Secrets and variables > Actions > Variables; o `pages.yml` já a repassa ao build) com o endereço do bucket, sem barra no fim, e fazer um push na `main`. Conferir no site publicado com uma tag real.
+**Dados no ar desde 2026-12-01:** bucket público `data-royale-public` (`us-central1`), segredo `pseudonym-secret` no Secret Manager (**nunca trocar**), variável de Actions `VITE_DADOS_URL` definida e job `publish` no cron da VM às 06:10 UTC, depois da coleta das 06:00. Dois jogadores têm CSV; o terceiro da watchlist vem com `battlelog` vazio. O computador do usuário tem `gcloud` e `gh` autenticados, mas **não tem Node** (tipos, testes em JavaScript e build rodam na CI do PR).
+
+Ordem sugerida:
+
+1. **Pendências da `clash-royale-ingestion#29`** (trabalhar naquele repositório): conferir a primeira execução automática, alerta de orçamento (falta o usuário dizer o valor), ciclo de vida do bucket, estimativa de custo e documentos de lá.
+2. **Conferir as colunas** com o que os dados reais ainda não cobriram: empates, mais batalhas ranqueadas e o significado de `evolutionLevel` e do `null` em `princessTowersHitPoints`. O 2 contra 2 já passou pela transformação.
 3. **Disponibilizar o bronze ao agente** (se quiser que a nuvem continue o item 1): conta de serviço só com *Storage Object Viewer* no bucket do bronze, token guardado como secret do ambiente da sessão (o usuário digita o valor; nunca no chat) e o host `storage.googleapis.com` liberado na rede do ambiente.
 4. **#13 da ingestão (VM liga e desliga) e #16 (watchlist aberta, capacidade e custo):** exigem acesso ao GCP. A coleta devolve só as últimas ~30 batalhas, então quem joga mais de ~30 por dia perde as do meio com coleta diária; a view `monitoring.battle_gaps` mede isso.
 5. **#18 (pedido de entrada na watchlist) e #12 (cadastro na página):** precisam de um endpoint serverless que só enfileira o pedido (valida formato, limita pedidos, captcha); a validação de que o jogador existe é feita na ingestão, do IP cadastrado. Decisão de produto já tomada: aprovação automática, qualquer pessoa pede qualquer tag. O fluxo da página (botão "Consultar", aviso "tag ainda não está no Data Royale", confirmação "pedido registrado") está em `docs/decisoes.md` (003) e na #12.
@@ -32,7 +31,6 @@ Ordem sugerida para o computador:
 11. **#7:** a skill `designer` ainda não foi provada disparando sozinha; se numa tarefa de interface ela não for acionada, ajustar a descrição no `SKILL.md`.
 
 ## Atenção
-- **Verifique se o `battles.py` e o `docs/csv-batalhas.md` estão na `main` do `clash-royale-ingestion`.** Ficaram numa branch (`ccr-c5f7d48f-s7pj7e`, commits `8c5b8d8` e `b19c2c4`) e o PR pode ainda não ter sido aberto. Sem eles na `main`, o item 1 recomeça do zero.
 - **Nunca commitar amostras do bronze** (têm nomes e tags de jogadores) nem token, DSN ou chave. A amostra usada na sessão na nuvem ficou só no disco temporário dela.
 - O ambiente da nuvem só tinha `gh api` (REST); no computador o `gh` completo e o git normal funcionam. Os pequenos truques de git daquela sessão (`git fetch origin main` e usar `FETCH_HEAD`, `push.negotiate`) eram só do ambiente dela.
 

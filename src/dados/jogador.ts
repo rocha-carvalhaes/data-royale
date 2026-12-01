@@ -84,7 +84,8 @@ export async function carregarJogador(tag: string): Promise<Carga> {
              TRY_CAST(nullif(crowns, '') AS INTEGER) AS coroas,
              TRY_CAST(nullif(opponent_crowns, '') AS INTEGER) AS coroas_adv,
              TRY_CAST(nullif(starting_trophies, '') AS INTEGER) AS trofeus,
-             TRY_CAST(nullif(trophy_change, '') AS INTEGER) AS variacao,
+             -- O jogo não mostra ganho nem perda de troféus nas ranqueadas (docs/decisoes.md, 006).
+             CASE WHEN "type" = 'pathOfLegend' THEN NULL ELSE TRY_CAST(nullif(trophy_change, '') AS INTEGER) END AS variacao,
              TRY_CAST(nullif(elixir_leaked, '') AS DOUBLE) AS elixir
       FROM read_csv('jogador.csv', header = true, all_varchar = true)`);
     const iso = "strftime(t, '%Y-%m-%dT%H:%M:%SZ')";
