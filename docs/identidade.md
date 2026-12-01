@@ -66,7 +66,7 @@ Regras de uso:
 A identidade evoca o jogo por cor e por títulos gordinhos, o que aproxima o visual. A política do Supercell proíbe materiais parecidos com elementos dos produtos deles, e a permissão é revogável a qualquer momento. Por isso ficam de fora: contorno, relevo e sombra nas letras, dourado, coroa, botões com relevo, a fonte do jogo e qualquer arte, logotipo ou imagem oficial. Não usar as fontes cartunizadas mais comuns em jogos casuais (por exemplo, Lilita One e Luckiest Guy).
 
 ## Ainda por decidir (issue #6)
-- Componentes, botões, modal, dica e estados, e a hierarquia de papéis que alimenta a consistência (#16).
+- Componentes: rascunho em `docs/componentes.md` (mesa 14); falta aprovação, tokens de espaçamento e raio e a verificação automática (#16).
 - Logotipo "Data Royale", desenhado sobre a Titan One para ser exclusivo.
 - Ícones e se haverá imagens de cartas.
 - Variáveis de design no código (tokens).
