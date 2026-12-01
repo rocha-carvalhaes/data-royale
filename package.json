@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "verificar": "python3 tools/gerar_tokens.py --check && python3 tools/verificar_contraste.py && python3 tools/verificar_estilo.py && python3 -m unittest discover -s tools -p 'test_*.py'"
   },
   "private": true,
   "type": "module",

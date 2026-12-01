@@ -44,9 +44,18 @@ Todo valor de estilo vem de um token. Fontes de verdade: `design/cores.json` (co
 
 Os valores de tamanho e peso saem dos protótipos aprovados. Mudar um token é decisão de design e passa por issue.
 
+## Verificação automática (2026-12-01)
+
+`npm run verificar` roda, em ordem: `gerar_tokens.py --check`, `verificar_contraste.py`, `verificar_estilo.py` e os testes (`tools/test_verificar_estilo.py`). A CI (`.github/workflows/verificar.yml`) roda isso e o build em todo pull request e em todo push na `main`.
+
+`verificar_estilo.py` lê `src/**/*.css`, `src/**/*.ts` e `index.html` (menos o `tokens.css` gerado) e reprova: cor escrita à mão, `font-family`, `font-size`, `font-weight` e `line-height` sem token, `padding`, `margin` e `gap` com medida fixa, `border-radius` com medida fixa, `box-shadow`, `text-shadow` e contorno de texto (política do Supercell), `var(--x)` que não existe, estilo inline e `<button>`, `<dialog>`, `<input>`, `<select>` e `<textarea>` fora de `src/componentes/`. Exceções só em `design/estilo-excecoes.json`, com motivo, e passam por revisão no PR.
+
+**Limites, para não prometer o que não está feito:** a verificação cobre estilo (CSS, TS e HTML) e o uso de elementos de formulário. Ela **não** garante que cada tela use o componente certo do catálogo, porque o catálogo ainda não existe em código (`src/componentes/` está vazio); isso entra com o primeiro componente. Também não vê estilo que um gráfico (Plot) monta sozinho, nem o resultado visual no navegador. As regras de `width`, `height` e posição não são checadas.
+
 ## Pendente
 
-- Ligar `src/tokens.css` à página (o esqueleto atual ainda usa `style.css` próprio) e hospedar as fontes no próprio site.
-- Verificação automática (o coração da #16): lint que reprova cor, fonte, tamanho ou espaçamento fora dos tokens e elemento estilizado fora do catálogo.
+- Hospedar as fontes no próprio site (hoje `--fonte-*` cai para `system-ui`).
+- Os componentes em código (`src/componentes/`) e a regra de que cada tela use o componente do catálogo.
+- Configurar na interface do GitHub que a verificação é obrigatória antes de mesclar (proteção da `main`, feito pelo usuário).
 - Contraste do botão de remoção e do aviso nos dois temas entra no `verificar_contraste.py` quando os tokens forem para o código.
 - Logotipo, ícones e imagens de cartas (itens seguintes da #6).
