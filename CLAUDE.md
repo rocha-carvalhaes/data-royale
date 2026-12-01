@@ -11,7 +11,7 @@ Faz parte de um projeto com três repositórios:
 
 ## Estado atual
 
-Página funcionando com a identidade visual aplicada: início (campo de tag e "Consultar") e página do jogador com abas Resumo, Batalhas e Exportar (CSV e JSON), lendo o CSV do bucket público (`VITE_DADOS_URL`; o bucket ainda não existe, então a versão publicada mostra "sem dados"). Faltam o cadastro de tag (#12, depende de `clash-royale-ingestion#18`), as análises (#13, primeiro o vazamento de elixir), o seletor de idioma na tela e a skill de designer (#7). A identidade (#6) está em `docs/identidade.md`, os componentes em `docs/componentes.md` e as decisões técnicas em `docs/decisoes.md`. O plano geral está em `rocha-carvalhaes/data-royale#3`.
+Página funcionando com a identidade visual aplicada: início (campo de tag e "Consultar") e página do jogador com abas Resumo, Batalhas, Análises (vazamento de elixir) e Exportar (CSV e JSON), lendo o CSV do bucket público (`VITE_DADOS_URL`; o bucket ainda não existe, então a versão publicada mostra "sem dados"). Faltam o cadastro de tag (#12, depende de `clash-royale-ingestion#18`), o job e o bucket dos CSV (`clash-royale-ingestion#29`), o seletor de idioma na tela (#14), mais análises (combinações de cartas e confrontos) e a prova de que a skill `designer` (#7) dispara sozinha. A identidade (#6) está em `docs/identidade.md`, os componentes em `docs/componentes.md` e as decisões técnicas em `docs/decisoes.md`. O plano geral está em `rocha-carvalhaes/data-royale#3`.
 
 ## Stack e comandos
 
