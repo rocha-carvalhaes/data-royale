@@ -30,6 +30,7 @@ Termos do jogo e da análise nos três idiomas da página. Mantido pela skill `r
 | Amostra pequena | amostra pequena | small sample | muestra pequeña | proposta; aviso mostrado com menos de 30 batalhas |
 | Histórico de batalhas | histórico de batalhas | battle history | historial de batallas | proposta |
 | Exportar | exportar | export | exportar | proposta |
+| Fuso horário do aparelho | fuso do seu aparelho | your device's time zone | zona horaria de tu dispositivo | proposta; nota da aba Batalhas, com a diferença para o UTC |
 | Tamanho da amostra | tamanho da amostra (n) | sample size (n) | tamaño de la muestra (n) | proposta |
 | Intervalo de confiança | intervalo de confiança | confidence interval | intervalo de confianza | proposta |
 | Coletando | coletando | collecting | recopilando | proposta; estado de um pedido de cadastro ainda sem dados |

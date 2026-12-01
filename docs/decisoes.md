@@ -56,5 +56,8 @@ Nenhuma das alternativas foi testada na prática; a comparação usou o registro
 
 ## 004. Exportação do histórico: CSV do bucket e JSON em JavaScript (2026-12-01)
 
-A aba Exportar da página do jogador entrega dois arquivos por jogador. O **CSV é o próprio arquivo do bucket**, byte a byte (conferido: o baixado é idêntico ao servido). O **JSON é gerado no navegador** a partir das linhas, com tipos (números, booleanos, `null` para vazio e vetores nas colunas de lista, como `deck_ids` e `princess_towers_hp`); o JSON do DuckDB-WASM exige baixar uma extensão (decisão 002). Nomes: `data-royale-<TAG>.csv` e `.json`; horários em UTC. O que vai nos arquivos é o que estiver no CSV público; a decisão sobre nome e tag de adversários está na `clash-royale-ingestion#29`.
+A aba Exportar da página do jogador entrega dois arquivos por jogador. O **CSV é o próprio arquivo do bucket**, byte a byte (conferido: o baixado é idêntico ao servido). O **JSON é gerado no navegador** a partir das linhas, com tipos (números, booleanos, `null` para vazio e vetores nas colunas de lista, como `deck_ids` e `princess_towers_hp`); o JSON do DuckDB-WASM exige baixar uma extensão (decisão 002). Nomes: `data-royale-<TAG>.csv` e `.json`; horários em UTC (a tela mostra o fuso do aparelho, decisão 005). O que vai nos arquivos é o que estiver no CSV público; a decisão sobre nome e tag de adversários está na `clash-royale-ingestion#29`.
 
+## 005. Horários na tela no fuso do aparelho (2026-12-01, usuário, issue #27)
+
+O CSV guarda os horários em UTC e as exportações continuam em UTC. **Na tela** (tabela de batalhas, período do Resumo, eixo e texto alternativo do gráfico) datas e horários usam o fuso do aparelho. A aba Batalhas informa a diferença para o UTC (por exemplo, GMT-3); com horário de verão nas batalhas listadas, aparecem as duas.

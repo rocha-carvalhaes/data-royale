@@ -9,7 +9,7 @@ import { criarSelo } from "../componentes/selo.ts";
 import { criarTabela } from "../componentes/tabela.ts";
 import { carregarJogador, type DadosJogador } from "../dados/jogador.ts";
 import { baixar, linhasParaJson, nomeDoArquivo } from "../dados/exportar.ts";
-import { formatarData, formatarNumero, plural, t } from "../i18n/index.ts";
+import { formatarData, formatarFuso, formatarNumero, plural, t } from "../i18n/index.ts";
 import { enderecoInicial, raizDaPagina } from "./layout.ts";
 
 const sinal = (n: number) => formatarNumero(n, { signDisplay: "exceptZero" });
@@ -65,26 +65,30 @@ function painelBatalhas(d: DadosJogador): HTMLElement {
   const painel = document.createElement("div");
   painel.className = "painel";
   const linhas = d.ultimas.map((b) => [
-    formatarData(b.quando, true),
     b.resultado ? criarSelo(b.resultado) : "",
     b.coroas !== null && b.coroasAdversario !== null ? `${b.coroas} × ${b.coroasAdversario}` : "",
     b.trofeus !== null ? formatarNumero(b.trofeus) : "",
     b.variacao !== null ? sinal(b.variacao) : "",
+    formatarData(b.quando, true),
   ]);
   const cartao = criarCartao(t("tabela.titulo"), `n = ${formatarNumero(d.ultimas.length)}`);
   cartao.append(
     criarTabela(
       t("tabela.titulo"),
       [
-        { rotulo: t("coluna.data") },
         { rotulo: t("coluna.resultado") },
         { rotulo: t("coluna.coroas"), numerica: true },
         { rotulo: t("coluna.trofeus"), numerica: true },
         { rotulo: t("coluna.variacao"), numerica: true },
+        { rotulo: t("coluna.data") },
       ],
       linhas,
     ),
   );
+  const nota = document.createElement("p");
+  nota.className = "cartao__subtitulo";
+  nota.textContent = t("tabela.fuso", { fuso: formatarFuso(d.ultimas.map((b) => b.quando)) });
+  cartao.append(nota);
   painel.append(cartao);
   return painel;
 }

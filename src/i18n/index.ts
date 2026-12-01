@@ -45,15 +45,22 @@ export function formatarNumero(n: number, opcoes?: Intl.NumberFormatOptions): st
   return new Intl.NumberFormat(atual, opcoes).format(n);
 }
 
+/** Data no idioma atual e no fuso do aparelho. */
 export function formatarData(d: Date, comHora = false): string {
   return new Intl.DateTimeFormat(atual, {
     dateStyle: "medium",
     ...(comHora ? { timeStyle: "short" } : {}),
-    timeZone: "UTC",
   }).format(d);
 }
 
 /** Data curta (dia e mês) no idioma atual, para os eixos dos gráficos. */
 export function formatarDataCurta(d: Date): string {
-  return new Intl.DateTimeFormat(atual, { day: "numeric", month: "short", timeZone: "UTC" }).format(d);
+  return new Intl.DateTimeFormat(atual, { day: "numeric", month: "short" }).format(d);
+}
+
+/** Diferença do fuso do aparelho para o UTC nas datas dadas (ex.: "GMT-3"); mais de uma se houver horário de verão. */
+export function formatarFuso(datas: Date[]): string {
+  const formato = new Intl.DateTimeFormat(atual, { timeZoneName: "shortOffset" });
+  const fusos = datas.map((d) => formato.formatToParts(d).find((p) => p.type === "timeZoneName")?.value ?? "");
+  return [...new Set(fusos)].join(", ");
 }
