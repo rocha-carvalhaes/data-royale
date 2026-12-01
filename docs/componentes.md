@@ -1,4 +1,4 @@
-# Catálogo de componentes (rascunho)
+# Catálogo de componentes (aprovado pelo usuário em 2026-12-01)
 
 Primeira versão do catálogo que alimenta a consistência visual (issue #16). O protótipo é a mesa 14 do artefato de design (claro e escuro). **Nenhuma tela de feature usa estilo próprio:** só estes componentes, com estes papéis. Papel novo = issue nova, nunca improviso.
 
