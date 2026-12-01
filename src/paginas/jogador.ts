@@ -88,6 +88,13 @@ function painelBatalhas(d: DadosJogador): HTMLElement {
   return painel;
 }
 
+/** Guarda a aba na URL (sem recarregar), para o link levar direto a ela. */
+function lembrarAba(id: string): void {
+  const url = new URL(location.href);
+  url.searchParams.set("aba", id);
+  history.replaceState(null, "", url);
+}
+
 function painelExportar(tag: string, d: DadosJogador): HTMLElement {
   const painel = document.createElement("div");
   painel.className = "painel";
@@ -108,7 +115,7 @@ function painelExportar(tag: string, d: DadosJogador): HTMLElement {
 }
 
 /** Página do jogador: carrega o CSV, consulta e mostra os indicadores, o gráfico e as batalhas. */
-export async function montarJogador(tag: string): Promise<void> {
+export async function montarJogador(tag: string, abaInicial?: string): Promise<void> {
   const raiz = raizDaPagina();
   raiz.replaceChildren(cabecalho(tag), criarEsqueleto(t("estado.carregando")));
   const carga = await carregarJogador(tag);
@@ -120,6 +127,7 @@ export async function montarJogador(tag: string): Promise<void> {
         { id: "exportar", rotulo: t("aba.exportar"), painel: painelExportar(tag, carga.dados) },
       ],
       t("aba.lista"),
+      { ativa: abaInicial, aoMudar: lembrarAba },
     );
     raiz.replaceChildren(cabecalho(tag, carga.dados), abas);
     return;
@@ -131,7 +139,7 @@ export async function montarJogador(tag: string): Promise<void> {
           tipo: "erro",
           titulo: t("estado.erro.titulo"),
           texto: t("estado.erro.texto"),
-          acao: criarBotao({ rotulo: t("estado.tentar"), variante: "secundario", aoClicar: () => void montarJogador(tag) }),
+          acao: criarBotao({ rotulo: t("estado.tentar"), variante: "secundario", aoClicar: () => void montarJogador(tag, abaInicial) }),
         });
   raiz.replaceChildren(cabecalho(tag), aviso);
 }

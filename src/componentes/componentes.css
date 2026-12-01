@@ -383,6 +383,14 @@
   margin: 0;
 }
 
+.grafico__legenda {
+  margin-top: var(--espaco-2);
+  font-family: var(--texto-nota-fonte);
+  font-size: var(--texto-nota-tamanho);
+  line-height: var(--texto-nota-altura);
+  color: var(--cor-texto-secundario);
+}
+
 .grafico svg {
   display: block;
   max-width: 100%;

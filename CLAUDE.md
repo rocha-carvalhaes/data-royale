@@ -7,11 +7,11 @@ Faz parte de um projeto com três repositórios:
 |---|---|---|
 | `clash-royale-ingestion` | ingestão do `battlelog` (cron → GCS bronze + Neon), infra, custos e monitoramento; guarda a issue guarda-chuva (#14) | existe |
 | `data-royale-warehouse` | warehouse com dbt (bronze → silver → gold) | ainda não criado |
-| `data-royale` (este) | a página: análises, exportação do histórico e cadastro de tag | kit inicial, sem código da página ainda |
+| `data-royale` (este) | a página: análises, exportação do histórico e cadastro de tag | existe; página do jogador e exportação funcionando, sem bucket de dados ainda |
 
 ## Estado atual
 
-Esqueleto da página sem funcionalidades (só o título, o aviso de "não oficial" e a verificação da stack). A stack foi escolhida em 2026-11-30 (issue #4, `docs/decisoes.md`). As primeiras funcionalidades vêm da issue #5, a identidade visual da #6 e a skill de designer da #7. O plano geral está em `rocha-carvalhaes/data-royale#3`.
+Página funcionando com a identidade visual aplicada: início (campo de tag e "Consultar") e página do jogador com abas Resumo, Batalhas e Exportar (CSV e JSON), lendo o CSV do bucket público (`VITE_DADOS_URL`; o bucket ainda não existe, então a versão publicada mostra "sem dados"). Faltam o cadastro de tag (#12, depende de `clash-royale-ingestion#18`), as análises (#13, primeiro o vazamento de elixir), o seletor de idioma na tela e a skill de designer (#7). A identidade (#6) está em `docs/identidade.md`, os componentes em `docs/componentes.md` e as decisões técnicas em `docs/decisoes.md`. O plano geral está em `rocha-carvalhaes/data-royale#3`.
 
 ## Stack e comandos
 

@@ -16,16 +16,15 @@ body {
   display: flex;
   align-items: center;
   min-height: 60px;
-  padding: 0 var(--espaco-4);
+  padding: var(--espaco-1) var(--espaco-4);
   background: var(--cor-nav);
   color: var(--cor-nav-texto);
 }
 
-.nav__marca {
-  font-family: var(--texto-marca-fonte);
-  font-size: var(--texto-marca-tamanho);
-  font-weight: var(--texto-marca-peso);
-  line-height: var(--texto-marca-altura);
+.nav__logo {
+  display: block;
+  height: 56px;
+  width: auto;
 }
 
 #app {

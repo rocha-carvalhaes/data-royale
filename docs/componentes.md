@@ -65,7 +65,7 @@ Os valores de tamanho e peso saem dos protótipos aprovados. Mudar um token é d
 ## Pendente
 
 - Texto da licença (SIL OFL 1.1) de cada fonte em `public/fonts/` (hoje só `LICENCAS.md` com a origem).
-- Os demais componentes em código (aba, selo, chip `n = …`, modal, aviso, dica, estados) e a regra de que cada tela use o componente do catálogo. Prontos: botão (quatro variantes e estado carregando) e campo de tag com "Consultar".
+- Em código (2026-12-01): botão (cinco variantes e estado carregando), campo de tag com "Consultar", abas, cartão, indicador, selo, chip, aviso, esqueleto, tabela e gráfico de troféus. Faltam o modal e a dica, que entram com a primeira tela que precisar.
 - Texto do modal "tag fora da base" e fluxo de cadastro (#12), que dependem do endpoint de fila (`clash-royale-ingestion#18`).
 - Configurar na interface do GitHub que a verificação é obrigatória antes de mesclar (proteção da `main`, feito pelo usuário).
 - Contraste do botão de remoção e do aviso nos dois temas entra no `verificar_contraste.py` quando os tokens forem para o código.
