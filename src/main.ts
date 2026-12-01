@@ -1,3 +1,4 @@
+import "./tokens.css";
 import "./style.css";
 
 // Verificação da stack: com ?smoke=1 a página carrega o DuckDB-WASM e o Plot e marca o

@@ -1,18 +1,25 @@
-/* Base mínima e neutra. A identidade visual (cores, tipografia, espaçamento) entra pela
-   issue #6, como variáveis de design. */
-:root {
-  color-scheme: light dark;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-}
-
+/* Estilo da página: só tokens (src/tokens.css, gerado por tools/gerar_tokens.py).
+   tools/verificar_estilo.py reprova qualquer valor fora deles. */
 body {
   margin: 0 auto;
-  padding: 1rem;
+  padding: var(--espaco-4);
   max-width: 60rem;
+  font-family: var(--texto-corpo-fonte);
+  font-size: var(--texto-corpo-tamanho);
+  line-height: var(--texto-corpo-altura);
+  color: var(--cor-texto);
+  background: var(--cor-superficie);
+}
+
+h1 {
+  font-family: var(--texto-titulo-tela-fonte);
+  font-size: var(--texto-titulo-tela-tamanho);
+  font-weight: var(--texto-titulo-tela-peso);
+  line-height: var(--texto-titulo-tela-altura);
 }
 
 #aviso {
-  margin-top: 3rem;
-  font-size: 0.875rem;
+  margin-top: var(--espaco-6);
+  font-size: var(--texto-nota-tamanho);
+  line-height: var(--texto-nota-altura);
 }

@@ -43,3 +43,14 @@ Nenhuma das alternativas foi testada na prática; a comparação usou o registro
 - O **JSON de exportação é gerado em JavaScript** a partir do resultado da consulta (convertendo `BigInt` em número), nunca pelo DuckDB.
 - Nenhum código da página pode usar `read_json`, `read_parquet` nem `COPY ... TO` em JSON ou Parquet.
 
+## 003. Um único botão "Consultar" (2026-12-01, usuário)
+
+**Decisão:** em vez de dois botões (ver jogador e cadastrar tag), a página tem um campo de tag e **um botão "Consultar"** (pt-BR: Consultar; en: Look up; es: Consultar, a revisar com `revisor-traducao`).
+
+**Fluxo:**
+1. A tag existe na base: vai direto para a página do jogador.
+2. A tag não está na base: aparece um aviso dizendo que ela ainda não está no Data Royale e perguntando se a pessoa quer cadastrá-la.
+3. Depois do cadastro: mensagem de sucesso dizendo que o histórico começa a contar a partir de agora.
+
+**Ajustes de texto, porque a validação é feita depois (`clash-royale-ingestion#18`):** a página não consegue saber se a tag existe no jogo, só se ela está na base. Por isso o aviso diz "esta tag ainda não está no Data Royale" (e não "o jogador não existe"), e a confirmação diz que o **pedido foi registrado** e que o histórico começa a contar a partir da primeira coleta, que só acontece se a tag for válida. Uma tag inválida aparece depois como "inválida" na tela do jogador.
+
