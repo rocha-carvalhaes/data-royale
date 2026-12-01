@@ -7,7 +7,7 @@ Faz parte de um projeto com três repositórios:
 |---|---|---|
 | `clash-royale-ingestion` | ingestão do `battlelog` (cron → GCS bronze + Neon), infra, custos e monitoramento; guarda a issue guarda-chuva (#14) | existe |
 | `data-royale-warehouse` | warehouse com dbt (bronze → silver → gold) | ainda não criado |
-| `data-royale` (este) | a página: análises, exportação do histórico e cadastro de tag | kit inicial, sem código da página ainda |
+| `data-royale` (este) | a página: análises, exportação do histórico e cadastro de tag | existe; página do jogador e exportação funcionando, sem bucket de dados ainda |
 
 ## Estado atual
 
