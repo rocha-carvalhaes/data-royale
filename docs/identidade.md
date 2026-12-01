@@ -16,7 +16,7 @@ Documento vivo da identidade do Data Royale (issue #6). Registra o que já foi d
 
 ## Cores (aprovadas pelo usuário em 2026-12-01)
 
-Valores propostos pelo agente; os contrastes foram calculados à mão e **devem ser validados com uma ferramenta antes de publicar**.
+A **fonte única dos valores é `design/cores.json`**. Os contrastes foram validados em 2026-12-01 com `tools/verificar_contraste.py` (WCAG 2.1 AA, mais simulação de daltonismo): **0 falhas e 0 avisos**. Para revalidar depois de qualquer mudança: `python3 tools/verificar_contraste.py` (sai com erro se algum par obrigatório falhar). A simulação de daltonismo é uma aproximação e não substitui testar com pessoas.
 
 | Papel | Claro | Escuro | Observação |
 |---|---|---|---|
@@ -27,13 +27,18 @@ Valores propostos pelo agente; os contrastes foram calculados à mão e **devem 
 | Texto secundário | `#4B5870` | `#A9BCE4` | |
 | Linha | `#D8E2F5` | `#22397A` | |
 | **Você** | `#1668E8` | `#4DA3FF` | O azul da casa. |
-| **Vitória** | `#3DDC6B` (preenchimento), `#187A38` (texto) | `#4BE37A` | Verde vibrante e claro. |
-| **Derrota** | `#8C1D3F` | `#A3234A` (preenchimento), `#FF7A9C` (texto) | Bordô. |
+| **Vitória** | `#3DDC6B` (selo), `#187A38` (texto) | `#4BE37A` | Verde vibrante e claro. |
+| Vitória em gráfico | `#1DA544` | `#4BE37A` | No tema claro, o verde do selo tem só 1,80:1 contra o branco; para barras e pontos, a versão mais escura chega a 3,22:1. |
+| **Derrota** | `#8C1D3F` | `#A3234A` (selo), `#FF7A9C` (texto) | Bordô. |
+| Derrota em gráfico | `#8C1D3F` | `#CF3060` | No tema escuro, o bordô do selo tem só 2,18:1 contra a superfície; para barras e pontos, a versão mais clara chega a 3,20:1. |
 | Empate | `#6B7280` | `#AEB7C9` | Cinza. |
-| Adversário | `#5B6475` | `#C6CEDD` | Cinza neutro, **por padrão** (o bordô já é a derrota). Sem confirmação explícita do usuário. |
+| Adversário | `#667085` | `#C6CEDD` | Cinza neutro, **por padrão** (o bordô já é a derrota). Sem confirmação explícita do usuário. |
 | Destaque de ação | `#1668E8` | `#4DA3FF` | Botões primários e links. |
 
 Regras de uso:
+- **Elementos de cores diferentes que se tocam num gráfico** (por exemplo, vitória e derrota em barras empilhadas) são **separados por 2 px da cor da superfície**: entre si eles têm 2,76:1 no tema claro e 2,96:1 no escuro, abaixo dos 3:1.
+- No tema claro, "você" e "adversário" têm luminosidade quase igual (1,01:1) e só se distinguem pela cor; por isso sempre levam rótulo.
+- Sobre o fundo azul, o selo translúcido do cabeçalho escurece (preto a 20 % no claro) em vez de clarear, que reduziria o contraste do texto a 3,83:1.
 - **Azul é o jogador, verde é vitória, bordô é derrota.** Cada cor significa uma coisa só.
 - **A cor nunca é a única informação:** vitória, derrota e empate levam também a forma ▲ ▼ ■ e o texto.
 - O verde claro e o bordô diferem muito em luminosidade, o que ajuda quem não distingue verde de vermelho. Verde claro só como preenchimento; como texto sobre branco, usar a versão mais escura.
