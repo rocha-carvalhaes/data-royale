@@ -82,4 +82,4 @@ Todo trabalho novo é registrado no GitHub Issues deste repositório (https://gi
 
 ## Pendências
 
-A fonte da verdade é a lista de issues abertas, não este arquivo. Ao retomar o trabalho, comece listando as issues abertas (comandos `gh api` na skill `registrar-trabalho`).
+**Para retomar o trabalho, leia `docs/retomada.md`** (estado, o que depende do computador e do usuário, como o usuário trabalha). A fonte da verdade é a lista de issues abertas, não este arquivo. Ao retomar o trabalho, comece listando as issues abertas (comandos `gh api` na skill `registrar-trabalho`).
