@@ -72,6 +72,9 @@ class Testes(unittest.TestCase):
         self.assertIn("tipografia", rodar(css=ff))
         self.assertIn("tipografia", rodar(css=ff + " a { font-size: 10px; }", nome_css="src/fonts.css"))
 
+    def test_arquivos_de_teste_ficam_fora(self):
+        self.assertEqual(rodar(ts="const c = '#ff0000';", nome_ts="src/x.test.ts"), set())
+
     def test_excecao_com_motivo(self):
         exc = '{"excecoes": [{"arquivo": "src/style.css", "regra": "espaco", "motivo": "teste"}]}'
         self.assertEqual(rodar(css="a { padding: 10px; }", excecoes=exc), set())
