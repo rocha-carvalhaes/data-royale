@@ -58,7 +58,7 @@ Regras de uso:
 - A página do jogador usa **abas**: Resumo, Batalhas, Análises e Exportar. O resumo vem primeiro e o detalhe fica sob demanda.
 - **Celular:** abas roláveis sob o título, com o conteúdo da aba numa coluna de cartões e alvos de toque de 44 px.
 - **Computador:** coluna lateral com os indicadores e, ao lado, a aba ativa numa grade de cartões.
-- **Menu:** sem menu **por padrão** (cabeçalho com a marca, a busca de tag e o idioma; links raros no rodapé). Sem confirmação explícita do usuário.
+- **Menu: sem menu (confirmado pelo usuário em 2026-12-01).** Cabeçalho com a marca, o campo de tag com **um único botão "Consultar"** e o idioma; links raros no rodapé. Fluxo do botão em `docs/decisoes.md`, decisão 003.
 - Protótipo visual: mesas 12 e 13 (página do jogador no celular, claro e escuro, e no computador).
 
 ## Limites de política (`clash-royale-ingestion#15`)
@@ -66,7 +66,6 @@ Regras de uso:
 A identidade evoca o jogo por cor e por títulos gordinhos, o que aproxima o visual. A política do Supercell proíbe materiais parecidos com elementos dos produtos deles, e a permissão é revogável a qualquer momento. Por isso ficam de fora: contorno, relevo e sombra nas letras, dourado, coroa, botões com relevo, a fonte do jogo e qualquer arte, logotipo ou imagem oficial. Não usar as fontes cartunizadas mais comuns em jogos casuais (por exemplo, Lilita One e Luckiest Guy).
 
 ## Ainda por decidir (issue #6)
-- Confirmar o menu (sem menu por padrão, ou sanduíche).
 - Componentes, botões, modal, dica e estados, e a hierarquia de papéis que alimenta a consistência (#16).
 - Logotipo "Data Royale", desenhado sobre a Titan One para ser exclusivo.
 - Ícones e se haverá imagens de cartas.
