@@ -22,6 +22,9 @@ Termos do jogo e da análise nos três idiomas da página. Mantido pela skill `r
 | Resumo, Batalhas (abas) | Resumo, Batalhas | Summary, Battles | Resumen, Batallas | proposta |
 | Taxa de vitórias | taxa de vitórias | win rate | tasa de victorias | proposta |
 | Variação no período | variação no período | change in period | variación en el período | proposta |
+| Placar | placar | score | marcador | proposta; coroas dos dois lados ("1 × 0") |
+| Período do dia | madrugada, manhã, tarde, noite | early morning, morning, afternoon, night | madrugada, mañana, tarde, noche | proposta; 0–6 h, 6–12 h, 12–18 h e 18–24 h no fuso do aparelho |
+| Oponente | adversário | opponent | oponente | proposta; mantém a escolha anterior de cada idioma |
 | Coroas | coroas | crowns | coronas | proposta |
 | Nova consulta | nova consulta | new lookup | nueva consulta | proposta |
 | Baixar CSV, baixar JSON | baixar CSV, baixar JSON | download CSV, download JSON | descargar CSV, descargar JSON | proposta |

@@ -1,16 +1,15 @@
 import { criarAbas } from "../componentes/aba.ts";
 import { criarAviso, criarEsqueleto } from "../componentes/aviso.ts";
 import { criarBotao } from "../componentes/botao.ts";
-import { criarCartao, criarIndicador, criarResposta } from "../componentes/cartao.ts";
+import { criarCartao, criarIndicador } from "../componentes/cartao.ts";
 import { criarChip } from "../componentes/chip.ts";
-import { criarGraficoElixir, porcento } from "../componentes/grafico-elixir.ts";
 import { criarGraficoTrofeus } from "../componentes/grafico-trofeus.ts";
 import { criarSelo } from "../componentes/selo.ts";
 import { criarTabela } from "../componentes/tabela.ts";
-import { agruparElixir, LIMITE_ELIXIR, taxaVitorias } from "../dados/elixir.ts";
 import { carregarJogador, type DadosJogador } from "../dados/jogador.ts";
 import { baixar, linhasParaJson, nomeDoArquivo } from "../dados/exportar.ts";
 import { formatarData, formatarFuso, formatarNumero, plural, t } from "../i18n/index.ts";
+import { painelAnalises } from "./analises.ts";
 import { enderecoInicial, raizDaPagina } from "./layout.ts";
 
 const sinal = (n: number) => formatarNumero(n, { signDisplay: "exceptZero" });
@@ -98,45 +97,6 @@ function lembrarAba(id: string): void {
   const url = new URL(location.href);
   url.searchParams.set("aba", id);
   history.replaceState(null, "", url);
-}
-
-/** Com menos que isso em um dos dois grupos comparados, a tela avisa que a amostra é pequena. */
-const AMOSTRA_MINIMA = 10;
-
-function painelAnalises(d: DadosJogador): HTMLElement {
-  const painel = document.createElement("div");
-  painel.className = "painel";
-  if (!d.elixir) {
-    painel.append(criarAviso({ tipo: "info", titulo: t("analise.elixir.titulo"), texto: t("analise.semdados") }));
-    return painel;
-  }
-  const resumo = agruparElixir(d.elixir.faixas);
-  const cartao = criarCartao(t("analise.elixir.titulo"), plural("amostra", resumo.total.n));
-  cartao.append(
-    criarResposta(
-      t("analise.elixir.resposta", {
-        limite: formatarNumero(LIMITE_ELIXIR),
-        abaixo: porcento(taxaVitorias(resumo.abaixo)),
-        batalhasAbaixo: plural("jogador.batalhas", resumo.abaixo.n),
-        acima: porcento(taxaVitorias(resumo.acima)),
-        batalhasAcima: plural("jogador.batalhas", resumo.acima.n),
-      }),
-    ),
-  );
-  if (Math.min(resumo.abaixo.n, resumo.acima.n) < AMOSTRA_MINIMA) {
-    cartao.append(criarAviso({ tipo: "info", titulo: t("analise.amostrapequena") }));
-  }
-  const legenda = document.createElement("div");
-  legenda.className = "pagina__chips";
-  legenda.append(criarSelo("win"));
-  if (resumo.total.draw) legenda.append(criarSelo("draw"));
-  legenda.append(criarSelo("loss"));
-  const nota = document.createElement("p");
-  nota.className = "cartao__subtitulo";
-  nota.textContent = t("analise.nota");
-  cartao.append(legenda, criarGraficoElixir(resumo), nota);
-  painel.append(cartao);
-  return painel;
 }
 
 function painelExportar(tag: string, d: DadosJogador): HTMLElement {

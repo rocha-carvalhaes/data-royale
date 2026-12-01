@@ -78,6 +78,7 @@ Se a resposta depende de relação ("X afeta Y?"), mostre **Y por faixa de X** (
 - O título diz a pergunta ou a conclusão, não o nome da variável.
 
 ## 6. Linguagem para quem não é analista
+- **Voz (decisão do usuário, 2026-12-01):** o **título** é a pergunta do jogador, em **primeira pessoa** ("Vazar elixir me atrapalha?", "Quais cartas do adversário mais me atrapalham?"). O **subtítulo** (a frase-resposta) usa **voz neutra**, sem "você", "sua" nem "meu": "62 % de vitórias com menos de 4 de elixir vazado e 42 % com 4 ou mais"; o lado do jogador é "o jogador" e o outro, "o adversário". Rótulos de eixo e de grupo podem ser curtos em primeira pessoa ("Eu", "Minhas coroas"). Nunca misture pronomes numa mesma tela.
 - **Nome por extenso, nunca sigla ou símbolo:** "53 batalhas analisadas", e não "n = 53" (um teste reprova `n = `). O mesmo vale para outros termos de análise: diga o que o número é ("taxa de vitórias", "de 34 batalhas").
 - Faixas e unidades em palavras ("2 a 4", "6 ou mais").
 - A frase-resposta se lê em voz alta sem tradução.

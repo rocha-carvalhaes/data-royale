@@ -1,4 +1,5 @@
 import { DADOS_URL } from "../config.ts";
+import type { CartaEnfrentada, Horario, Placar, VazamentoPareado } from "./analises.ts";
 
 export type ResultadoBatalha = "win" | "loss" | "draw";
 
@@ -47,6 +48,18 @@ export interface DadosJogador {
   linhas: Record<string, string>[];
   /** Nulo se o arquivo não tiver vazamento de elixir em nenhuma batalha. */
   elixir: DadosElixir | null;
+  /** O mesmo, do adversário. */
+  elixirAdversario: DadosElixir | null;
+  /** Batalhas em que a API informou o vazamento dos dois lados. */
+  vazamentos: VazamentoPareado[];
+  /** Cartas do baralho do adversário, com quantas batalhas e vitórias contra cada uma. */
+  cartas: CartaEnfrentada[];
+  /** Batalhas em que o baralho do adversário foi informado. */
+  baralhos: number;
+  /** Coroas dos dois lados em cada batalha em que foram informadas. */
+  placares: Placar[];
+  /** Quando cada batalha começou e como terminou, para agrupar por hora no fuso do aparelho. */
+  horarios: Horario[];
 }
 
 export type Carga = { tipo: "ok"; dados: DadosJogador } | { tipo: "sem-dados" } | { tipo: "erro" };
@@ -77,7 +90,9 @@ export async function carregarJogador(tag: string): Promise<Carga> {
              TRY_CAST(nullif(starting_trophies, '') AS INTEGER) AS trofeus,
              -- O jogo não mostra ganho nem perda de troféus nas ranqueadas (docs/decisoes.md, 006).
              CASE WHEN "type" = 'pathOfLegend' THEN NULL ELSE TRY_CAST(nullif(trophy_change, '') AS INTEGER) END AS variacao,
-             TRY_CAST(nullif(elixir_leaked, '') AS DOUBLE) AS elixir
+             TRY_CAST(nullif(elixir_leaked, '') AS DOUBLE) AS elixir,
+             TRY_CAST(nullif(opponent_elixir_leaked, '') AS DOUBLE) AS elixir_adv,
+             nullif(opponent_deck_names, '') AS cartas_adv
       FROM read_csv('jogador.csv', header = true, all_varchar = true)`);
     const iso = "strftime(t, '%Y-%m-%dT%H:%M:%SZ')";
     const resumo = (
@@ -115,11 +130,34 @@ export async function carregarJogador(tag: string): Promise<Carga> {
     const linhas = (await conn.query("SELECT * FROM read_csv('jogador.csv', header = true, all_varchar = true) ORDER BY battle_time"))
       .toArray()
       .map((l) => Object.fromEntries(Object.entries(l.toJSON()).map(([c, v]) => [c, String(v ?? "")])));
-    const faixas = (
-      await conn.query(`SELECT least(CAST(floor(elixir) AS INTEGER), 10) AS inicio, resultado, count(*) AS n
-        FROM b WHERE elixir IS NOT NULL AND resultado IN ('win', 'loss', 'draw') GROUP BY 1, 2 ORDER BY 1`)
-    ).toArray().map((l) => ({ inicio: Number(l.inicio), resultado: l.resultado as ResultadoBatalha, n: Number(l.n) }));
-    const elixir: DadosElixir | null = faixas.length ? { faixas } : null;
+    const faixasDe = async (coluna: "elixir" | "elixir_adv"): Promise<DadosElixir | null> => {
+      const faixas = (
+        await conn.query(`SELECT least(CAST(floor(${coluna}) AS INTEGER), 10) AS inicio, resultado, count(*) AS n
+          FROM b WHERE ${coluna} IS NOT NULL AND resultado IN ('win', 'loss', 'draw') GROUP BY 1, 2 ORDER BY 1`)
+      ).toArray().map((l) => ({ inicio: Number(l.inicio), resultado: l.resultado as ResultadoBatalha, n: Number(l.n) }));
+      return faixas.length ? { faixas } : null;
+    };
+    const elixir = await faixasDe("elixir");
+    const elixirAdversario = await faixasDe("elixir_adv");
+    const vazamentos = (
+      await conn.query(`SELECT elixir, elixir_adv, resultado FROM b
+        WHERE elixir IS NOT NULL AND elixir_adv IS NOT NULL AND resultado IN ('win', 'loss', 'draw')`)
+    ).toArray().map((l) => ({ voce: Number(l.elixir), adversario: Number(l.elixir_adv), resultado: l.resultado as ResultadoBatalha }));
+    const cartas = (
+      await conn.query(`SELECT carta, count(*) AS n, count(*) FILTER (WHERE resultado = 'win') AS v
+        FROM (SELECT unnest(string_split(cartas_adv, ';')) AS carta, resultado FROM b
+              WHERE cartas_adv IS NOT NULL AND resultado IN ('win', 'loss', 'draw'))
+        GROUP BY carta`)
+    ).toArray().map((l) => ({ nome: String(l.carta), n: Number(l.n), vitorias: Number(l.v) }));
+    const baralhos = Number(
+      (await conn.query("SELECT count(*) AS n FROM b WHERE cartas_adv IS NOT NULL AND resultado IN ('win', 'loss', 'draw')")).toArray()[0].n,
+    );
+    const placares = (
+      await conn.query("SELECT coroas, coroas_adv FROM b WHERE coroas IS NOT NULL AND coroas_adv IS NOT NULL")
+    ).toArray().map((l) => ({ coroas: Number(l.coroas), coroasAdversario: Number(l.coroas_adv) }));
+    const horarios = (
+      await conn.query(`SELECT ${iso} AS q, resultado FROM b WHERE resultado IN ('win', 'loss', 'draw')`)
+    ).toArray().map((l) => ({ quando: new Date(String(l.q)), resultado: l.resultado as ResultadoBatalha }));
     await conn.close();
     return {
       tipo: "ok",
@@ -137,6 +175,12 @@ export async function carregarJogador(tag: string): Promise<Carga> {
         csv: texto,
         linhas,
         elixir,
+        elixirAdversario,
+        vazamentos,
+        cartas,
+        baralhos,
+        placares,
+        horarios,
       },
     };
   } catch {

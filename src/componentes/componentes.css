@@ -542,6 +542,58 @@
   outline-offset: var(--foco-deslocamento);
 }
 
+/* Seções de uma aba longa: o título fica preso no topo enquanto a seção passa */
+.secoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+}
+
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+}
+
+.secao__cabecalho {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  min-height: var(--alvo-toque);
+  box-sizing: border-box;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+  padding-block: var(--espaco-2);
+  border-bottom: var(--separacao) solid var(--cor-chip);
+  background: var(--cor-fundo);
+  color: var(--cor-texto-sobre-fundo);
+}
+
+.secao__titulo {
+  margin: 0;
+  font-family: var(--texto-titulo-secao-fonte);
+  font-size: var(--texto-titulo-secao-tamanho);
+  font-weight: var(--texto-titulo-secao-peso);
+  line-height: var(--texto-titulo-secao-altura);
+}
+
+/* O título do cartão também fica preso, logo abaixo do título da seção. */
+.secao .cartao__titulo {
+  position: sticky;
+  top: calc(var(--alvo-toque) + env(safe-area-inset-top, 0px));
+  z-index: 1;
+  padding-block: var(--espaco-2);
+  background: var(--cor-superficie);
+}
+
+.secao__quantidade {
+  font-family: var(--texto-nota-fonte);
+  font-size: var(--texto-nota-tamanho);
+  line-height: var(--texto-nota-altura);
+}
+
 /* Estrutura das páginas */
 .pagina__topo {
   display: flex;

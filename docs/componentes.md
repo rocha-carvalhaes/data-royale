@@ -22,6 +22,11 @@ Primeira versão do catálogo que alimenta a consistência visual (issue #16). O
 | Mensagem | Aviso (informação, sucesso, erro) | Cor, forma e texto; sucesso e erro não dependem só da cor. |
 | Ajuda e quantidades de um item | Dica (`dica.ts`) | Acompanha o cursor; no toque fica acima do dedo; no teclado, junto do item. Esc e toque fora fecham. |
 | Alternar entre duas formas de ver | Pílula (`alternador.ts`) | **Única forma de toggle.** Pequena à vista (área de toque de 44 px), um botão só, rótulos curtos, dica com a ação. |
+| Seções de uma aba longa | Seções (`secao.ts`) | Título de cada seção **preso no topo** (token de seção, fundo azul) enquanto as análises dela passam e, logo abaixo, o título do cartão na tela. Seção sem dados não aparece. |
+| Dica, realce e foco de um gráfico | `alvos.ts` | Uma área de toque por item (mouse, toque, teclado); o item apontado **só muda de tamanho** (barra alarga, barra deitada engrossa, célula cresce). Todo gráfico novo usa `ligarAlvos`. |
+| Resultado das batalhas por grupo | `grafico-resultados.ts` | Barras 100 % empilhadas (vitória, empate, derrota), pílula `%` / `123`, linha tracejada da taxa geral. Serve a faixas de elixir, quem vazou mais e períodos do dia. |
+| Taxa por carta | `grafico-cartas.ts` | Barras deitadas, lista curta com "Ver todas" (botão secundário). |
+| Placares | `grafico-placares.ts` | Matriz de células com pílula `%` / `123`. |
 | Realce de item em gráfico | Mudança de tamanho (`.grafico__item--ativo`, marcador) | Só o item muda de tamanho; sem brilho nem sombra. |
 | Estados | Carregando (esqueleto), vazio, erro | Vazio mostra `n = 0`. |
 | Botão carregando | Rodinha girando antes do rótulo | Animação de 0,8 s por volta; com `prefers-reduced-motion` vira 2,4 s. O botão fica sem clique e com `aria-busy`. (Decisão do usuário, 2026-12-01.) |

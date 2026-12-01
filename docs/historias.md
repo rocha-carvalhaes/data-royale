@@ -24,6 +24,39 @@ O que cada tela conta, para quem e por quê. Mantido pela skill `storyteller`. *
 
 **Em aberto:** o limite de 4 da frase-resposta é fixo; rever com mais jogadores. Com faixas de 1 elixir, várias barras têm pouquíssimas batalhas, e a porcentagem delas engana (uma batalha vira 100 %).
 
+## Aba Análises: seções Elixir, Cartas e Padrões (aprovado pelo usuário em 2026-12-01, no código)
+
+**Organização (decisão do usuário):** uma coluna de cartões dividida em **seções com título preso no topo** enquanto a seção passa (Elixir, Cartas, Padrões) e, logo abaixo dele, o **título do cartão** que está na tela. Descartados: sub-abas (escondem análises que cabem numa rolagem) e o índice de seções no alto (removido pelo usuário em 2026-12-01). A seção sem dados não aparece. Validado com protótipo e dados reais de dois jogadores.
+
+**Voz (decisão do usuário, 2026-12-01):** títulos em **primeira pessoa**, subtítulos em **voz neutra** ("62 % de vitórias com menos de 4 de elixir vazado e 42 % com 4 ou mais"); o jogador é "o jogador". Regra na skill `storyteller`. "Por pouco" no título foi trocado por "apertadas".
+
+**Regras comuns:** barras empilhadas em 100 % com a pílula `%` / `123` (sempre nessa ordem, `%` inicial; a mesma da seção Elixir em todo gráfico que tem escala); subtítulo de **uma ou duas ideias**; tamanho da amostra por extenso uma vez por cartão; aviso de amostra pequena (menos de 10 batalhas em um dos dois grupos comparados); "associação, não causa".
+
+| Seção | Pergunta do jogador | Ideia central | Visual | Descartado |
+|---|---|---|---|---|
+| Elixir | Vazar elixir me atrapalha? | a taxa muda com o elixir que você vazou (já existia) | barras 100 % por faixa de 1 elixir | ver a seção anterior |
+| Elixir | O vazamento de elixir do adversário me ajuda? | a taxa muda com o elixir que o adversário vazou | o mesmo gráfico, para o leitor reconhecer o padrão | dispersão (resultado só tem três valores) |
+| Elixir | Quem vazou mais elixir: eu ou o adversário? | a diferença entre os dois vazamentos explica o resultado melhor que cada lado | três barras 100 %: você vazou mais, parecido (diferença de até 1 elixir), adversário vazou mais | mapa de calor seu × dele (células com 1 ou 2 batalhas) |
+| Cartas | Quais cartas do adversário mais me atrapalham? | entre as cartas enfrentadas com frequência, algumas aparecem junto de mais derrotas | barras deitadas da que mais atrapalha para a que menos, com a taxa geral como linha tracejada e a coluna de batalhas; cor e forma ▼ ■ ▲ pela distância da taxa geral (10 pontos) | cartas **do jogador** (quem usa o mesmo baralho em quase todas as batalhas tem a mesma taxa em todas as cartas: vira "qual baralho rende mais") |
+| Padrões | Minhas derrotas são apertadas? | quase todas as batalhas se decidem por uma coroa; o que muda é o lado | matriz de placares: suas coroas nas linhas (0 no topo, até 3), as do adversário nas colunas; vitórias abaixo da diagonal, derrotas acima; contorno forte nas decididas por uma coroa | barras de margem (some o placar exato) |
+| Padrões | Qual é o melhor horário para vencer? | a taxa varia ao longo do dia | 4 períodos (madrugada, manhã, tarde, noite) em barras 100 %, no fuso do aparelho | mapa de calor de 24 horas (poucas batalhas por hora) |
+
+**Quais cartas aparecem (pergunta do usuário):** só cartas enfrentadas **8 vezes ou mais**. A lista mostra as **5** primeiras e não cresce com o histórico; "Ver todas" abre o resto. A ordem usa o **limite superior da taxa** (intervalo de 95 %): uma carta sobe quando, mesmo no melhor cenário, o jogador vence pouco contra ela. Com poucas batalhas só uma taxa muito baixa sobe; com muitas, uma taxa menos extrema basta. A frase cita até 3 cartas, só as de taxa bem abaixo da média do jogador ("Menores taxas de vitória contra …").
+
+**Frases por situação** (o texto é calculado dos dados de cada jogador; cada variante tem teste em `src/dados/analises.test.ts`):
+
+| Situação | Frase |
+|---|---|
+| um dos grupos vazio | "Ainda não há batalhas com …" |
+| diferença menor que 5 pontos entre os grupos | "Sua taxa de vitórias é parecida: …" |
+| um grupo com menos de 10 batalhas | frase normal e aviso de amostra pequena |
+| menos de 2 períodos com 10 batalhas ou mais | "Há poucas batalhas por período do dia para comparar." |
+| nenhuma carta enfrentada 8 vezes ou mais | "Ainda não há cartas enfrentadas 8 vezes ou mais." |
+| nenhuma carta bem abaixo da média | "Nenhuma carta enfrentada 8 vezes ou mais tem taxa bem abaixo da sua média." |
+| sem derrotas ou sem vitórias (placares) | frase que só fala do lado que existe |
+
+**Em aberto:** os limites (10 batalhas, 5 pontos, 8 cartas, 10 pontos da média) são ponto de partida; rever com mais jogadores. O "por pouco" dos placares ficaria mais honesto cruzado com a vida das torres no fim (já está no CSV). Imagens das cartas (fan kit) entram depois.
+
 ## Aba Resumo (proposta)
 
 **Pergunta:** "Como estou indo?"

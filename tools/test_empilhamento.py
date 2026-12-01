@@ -13,7 +13,11 @@ class OrdemDoEmpilhamento(unittest.TestCase):
         self.assertTrue(graficos, "nenhum gráfico empilhado encontrado: o teste não está olhando o lugar certo")
         for arquivo in graficos:
             with self.subTest(arquivo=arquivo.name):
-                self.assertRegex(arquivo.read_text(encoding="utf-8"), r"\border: ORDEM_[A-Z_]+")
+                texto = arquivo.read_text(encoding="utf-8")
+                # Barras que não empilham (uma por item, de 0 até o valor) dizem isso num comentário.
+                if "sem empilhamento:" in texto:
+                    continue
+                self.assertRegex(texto, r"\border: ORDEM_[A-Z_]+")
 
 
 if __name__ == "__main__":
