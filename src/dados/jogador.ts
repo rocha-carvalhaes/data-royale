@@ -9,7 +9,6 @@ export interface Batalha {
   coroasAdversario: number | null;
   trofeus: number | null;
   variacao: number | null;
-  adversario: string;
 }
 
 export interface PontoTrofeus {
@@ -86,8 +85,7 @@ export async function carregarJogador(tag: string): Promise<Carga> {
              TRY_CAST(nullif(opponent_crowns, '') AS INTEGER) AS coroas_adv,
              TRY_CAST(nullif(starting_trophies, '') AS INTEGER) AS trofeus,
              TRY_CAST(nullif(trophy_change, '') AS INTEGER) AS variacao,
-             TRY_CAST(nullif(elixir_leaked, '') AS DOUBLE) AS elixir,
-             opponent_name AS adversario
+             TRY_CAST(nullif(elixir_leaked, '') AS DOUBLE) AS elixir
       FROM read_csv('jogador.csv', header = true, all_varchar = true)`);
     const iso = "strftime(t, '%Y-%m-%dT%H:%M:%SZ')";
     const resumo = (
@@ -106,7 +104,7 @@ export async function carregarJogador(tag: string): Promise<Carga> {
     );
     const fim = (await conn.query("SELECT trofeus + coalesce(variacao, 0) AS f FROM b WHERE trofeus IS NOT NULL ORDER BY t DESC LIMIT 1")).toArray()[0];
     const ultimas = (
-      await conn.query(`SELECT ${iso} AS q, resultado, coroas, coroas_adv, trofeus, variacao, adversario FROM b ORDER BY t DESC LIMIT 20`)
+      await conn.query(`SELECT ${iso} AS q, resultado, coroas, coroas_adv, trofeus, variacao FROM b ORDER BY t DESC LIMIT 20`)
     )
       .toArray()
       .map((l) => ({
@@ -116,7 +114,6 @@ export async function carregarJogador(tag: string): Promise<Carga> {
         coroasAdversario: num(l.coroas_adv),
         trofeus: num(l.trofeus),
         variacao: num(l.variacao),
-        adversario: String(l.adversario ?? ""),
       }));
     const linhas = (await conn.query("SELECT * FROM read_csv('jogador.csv', header = true, all_varchar = true) ORDER BY battle_time"))
       .toArray()
