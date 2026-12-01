@@ -11,6 +11,7 @@ import {
   agruparQuemVazou,
   amostraPequena,
   CARTA_MINIMA,
+  limitarCartas,
   compararGrupos,
   melhorEPiorPeriodo,
   resumirPlacares,
@@ -143,11 +144,18 @@ function cartaoQuemVazou(d: DadosJogador): HTMLElement | null {
 function cartaoCartas(d: DadosJogador): HTMLElement | null {
   if (d.cartas.length === 0 || d.baralhos === 0) return null;
   const geral = d.vitorias / d.batalhas;
-  const cartas = selecionarCartas(d.cartas, geral);
+  const elegiveis = selecionarCartas(d.cartas, geral);
+  const cartas = limitarCartas(elegiveis);
   const lista = new Intl.ListFormat(idiomaAtual(), { style: "long", type: "conjunction" });
   const piores = cartas.filter((c) => c.tom === "abaixo").slice(0, 3);
-  const fora = d.cartas.length - cartas.length;
-  const aviso = [fora > 0 ? plural("analise.cartas.fora", fora, { minimo: CARTA_MINIMA }) : "", t("analise.cartas.nota")].filter(Boolean).join(" ");
+  const fora = d.cartas.length - elegiveis.length;
+  const aviso = [
+    fora > 0 ? plural("analise.cartas.fora", fora, { minimo: CARTA_MINIMA }) : "",
+    elegiveis.length > cartas.length ? t("analise.cartas.limite", { n: formatarNumero(cartas.length), total: formatarNumero(elegiveis.length), minimo: CARTA_MINIMA }) : "",
+    t("analise.cartas.nota"),
+  ]
+    .filter(Boolean)
+    .join(" ");
   const resposta =
     cartas.length === 0
       ? t("analise.cartas.vazia", { minimo: CARTA_MINIMA })
@@ -156,7 +164,7 @@ function cartaoCartas(d: DadosJogador): HTMLElement | null {
         : t("analise.cartas.resposta", { cartas: lista.format(piores.map((c) => `${c.nome} (${porcento(c.taxa)})`)) });
   const cartao = criarCartao(t("analise.cartas.titulo"), plural("amostra", d.baralhos));
   cartao.append(criarResposta(resposta));
-  if (cartas.length > 0) cartao.append(criarGraficoCartas(cartas, geral));
+  if (cartas.length > 0) cartao.append(criarGraficoCartas(cartas, geral, elegiveis.length > cartas.length));
   cartao.append(nota(aviso));
   return cartao;
 }

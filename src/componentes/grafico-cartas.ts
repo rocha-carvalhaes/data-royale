@@ -1,4 +1,4 @@
-import { CARTAS_VISIVEIS, type CartaClassificada, type TomDaCarta } from "../dados/analises.ts";
+import { CARTAS_VISIVEIS, type CartaClassificada } from "../dados/analises.ts";
 import { formatarNumero, plural, t } from "../i18n/index.ts";
 import { ligarAlvos, retangulosEm, type Alvo } from "./alvos.ts";
 import { criarBotao } from "./botao.ts";
@@ -7,7 +7,8 @@ import { criarFiguraResponsiva } from "./figura.ts";
 import { porcento } from "./grafico-resultados.ts";
 import { valorToken } from "./tokens.ts";
 
-const FORMA: Record<TomDaCarta, string> = { abaixo: "▼", parecida: "■", acima: "▲" };
+/** O número ao lado da barra é sempre a taxa de vitórias; por isso o símbolo é sempre o de vitória. */
+const VITORIA = "▲";
 const LINHA = 32;
 
 type Escalas = {
@@ -19,7 +20,7 @@ function conteudoDaCarta(c: CartaClassificada, geral: number): ConteudoDica {
     titulo: c.nome,
     linhas: [
       { rotulo: t("dica.cartas.batalhas"), valor: formatarNumero(c.n) },
-      { rotulo: `▲ ${t("kpi.vitorias")}`, valor: `${formatarNumero(c.vitorias)} (${porcento(c.taxa)})` },
+      { rotulo: `${VITORIA} ${t("kpi.vitorias")}`, valor: `${formatarNumero(c.vitorias)} (${porcento(c.taxa)})` },
       { rotulo: t("dica.cartas.geral"), valor: porcento(geral) },
     ],
   };
@@ -27,9 +28,9 @@ function conteudoDaCarta(c: CartaClassificada, geral: number): ConteudoDica {
 
 /**
  * Taxa de vitórias contra cada carta do adversário, em barras deitadas, da que mais atrapalha para a que
- * menos. Mostra só as primeiras; "Ver todas" abre o resto. A linha tracejada é a taxa geral do jogador.
+ * menos. Mostra só as primeiras; "Ver todas" abre o resto (a lista já vem cortada no máximo de barras; `limitado` avisa que há mais). A linha tracejada é a taxa geral do jogador.
  */
-export function criarGraficoCartas(cartas: CartaClassificada[], geral: number): HTMLElement {
+export function criarGraficoCartas(cartas: CartaClassificada[], geral: number, limitado = false): HTMLElement {
   let todas = false;
   let redesenhar = () => {};
   const mostradas = () => (todas ? cartas : cartas.slice(0, CARTAS_VISIVEIS));
@@ -85,7 +86,7 @@ export function criarGraficoCartas(cartas: CartaClassificada[], geral: number): 
           Plot.text(linhas, {
             x: "taxa",
             y: "nome",
-            text: (c: CartaClassificada) => `${FORMA[c.tom]} ${porcento(c.taxa)}`,
+            text: (c: CartaClassificada) => `${VITORIA} ${porcento(c.taxa)}`,
             textAnchor: "start",
             dx: 6,
             fill: valorToken("--cor-texto"),
@@ -119,12 +120,13 @@ export function criarGraficoCartas(cartas: CartaClassificada[], geral: number): 
   bloco.className = "grafico__bloco";
   bloco.append(figura);
   if (cartas.length > CARTAS_VISIVEIS) {
+    const abrir = () => t(limitado ? "cartas.ate" : "cartas.todas", { n: formatarNumero(cartas.length) });
     const botao = criarBotao({
-      rotulo: t("cartas.todas", { n: formatarNumero(cartas.length) }),
+      rotulo: abrir(),
       variante: "secundario",
       aoClicar: () => {
         todas = !todas;
-        botao.textContent = todas ? t("cartas.poucas", { n: formatarNumero(CARTAS_VISIVEIS) }) : t("cartas.todas", { n: formatarNumero(cartas.length) });
+        botao.textContent = todas ? t("cartas.poucas", { n: formatarNumero(CARTAS_VISIVEIS) }) : abrir();
         botao.setAttribute("aria-expanded", String(todas));
         redesenhar();
       },

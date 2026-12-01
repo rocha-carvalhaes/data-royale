@@ -110,7 +110,7 @@ export const ptBR = {
   "analise.cartas.nota": "Mostra uma associação, não o efeito da carta: cada uma vem num baralho com outras.",
   "grafico.cartas.alt": "Barras com a taxa de vitórias contra cada carta do adversário. {itens}.",
   "grafico.cartas.item": "{carta}: {taxa} de vitórias em {batalhas}",
-  "grafico.cartas.referencia": "Linha tracejada: taxa de vitórias geral, {taxa}. ▼ abaixo dela, ■ perto, ▲ acima.",
+  "grafico.cartas.referencia": "Linha tracejada: taxa de vitórias geral, {taxa}.",
   "cartas.todas": "Ver todas as {n} cartas",
   "cartas.poucas": "Ver só as {n} primeiras",
   "dica.cartas.batalhas": "Batalhas contra ela",
@@ -140,4 +140,6 @@ export const ptBR = {
   "periodo.tarde": "Tarde",
   "periodo.noite": "Noite",
   "periodo.titulo": "{nome}, {de}h–{ate}h",
+  "cartas.ate": "Ver as {n} que mais atrapalham",
+  "analise.cartas.limite": "O gráfico mostra as {n} que mais atrapalham, entre {total} cartas enfrentadas {minimo} vezes ou mais.",
 } as const;

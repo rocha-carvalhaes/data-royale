@@ -111,7 +111,7 @@ export const es: Record<keyof typeof ptBR, string> = {
   "analise.cartas.nota": "Muestra una asociación, no el efecto de la carta: cada una viene en un mazo con otras.",
   "grafico.cartas.alt": "Barras con la tasa de victorias contra cada carta del oponente. {itens}.",
   "grafico.cartas.item": "{carta}: {taxa} de victorias en {batalhas}",
-  "grafico.cartas.referencia": "Línea discontinua: tasa de victorias general, {taxa}. ▼ por debajo, ■ cerca, ▲ por encima.",
+  "grafico.cartas.referencia": "Línea discontinua: tasa de victorias general, {taxa}.",
   "cartas.todas": "Ver las {n} cartas",
   "cartas.poucas": "Ver solo las primeras {n}",
   "dica.cartas.batalhas": "Batallas contra ella",
@@ -141,4 +141,6 @@ export const es: Record<keyof typeof ptBR, string> = {
   "periodo.tarde": "Tarde",
   "periodo.noite": "Noche",
   "periodo.titulo": "{nome}, {de}h–{ate}h",
+  "cartas.ate": "Ver las {n} que más complican",
+  "analise.cartas.limite": "El gráfico muestra las {n} que más complican, entre {total} cartas enfrentadas {minimo} veces o más.",
 };
