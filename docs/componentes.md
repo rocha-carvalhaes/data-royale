@@ -54,6 +54,8 @@ Os valores de tamanho e peso saem dos protótipos aprovados. Mudar um token é d
 
 ## Verificação automática (2026-12-01)
 
+**Texto sobre cor misturada** (células com transparência): `verificar_contraste.py` compara pares de tokens e não vê a mistura. A matriz de placares usa poucos degraus de cor (`NIVEIS_DE_COR`) e escolhe o texto pelo contraste calculado (`src/componentes/contraste.ts`); `contraste.test.ts` confere todos os degraus, resultados e os dois temas (mínimo 4,5:1, lendo `src/tokens.css`). Gráfico novo com texto sobre cor translúcida usa a mesma função e entra nesse teste.
+
 `npm run verificar` roda, em ordem: `gerar_tokens.py --check`, `verificar_contraste.py`, `verificar_estilo.py` e os testes (`tools/test_verificar_estilo.py`). A CI (`.github/workflows/verificar.yml`) roda isso e o build em todo pull request e em todo push na `main`.
 
 `verificar_estilo.py` lê `src/**/*.css`, `src/**/*.ts` e `index.html` (menos o `tokens.css` gerado) e reprova: cor escrita à mão, `font-family`, `font-size`, `font-weight` e `line-height` sem token, `padding`, `margin` e `gap` com medida fixa, `border-radius` com medida fixa, `box-shadow`, `text-shadow` e contorno de texto (política do Supercell), `var(--x)` que não existe, estilo inline e `<button>`, `<dialog>`, `<input>`, `<select>` e `<textarea>` fora de `src/componentes/`. Exceções só em `design/estilo-excecoes.json`, com motivo, e passam por revisão no PR. Os blocos `@font-face` de `src/fonts.css`, e só desse arquivo, ficam fora das regras de tipografia.
