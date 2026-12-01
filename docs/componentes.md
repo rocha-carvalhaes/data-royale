@@ -31,9 +31,22 @@ Primeira versão do catálogo que alimenta a consistência visual (issue #16). O
 - Nenhum texto fora dos arquivos de tradução; cada componente passa pelo `revisor-traducao`.
 - Escala de espaçamento (a oficializar nos tokens): 4, 8, 12, 16, 24, 32 px. Raios: 8 px (controles), 12 px (cartões), 16 px (modal), 999 px (chips).
 
+## Tokens (2026-12-01)
+
+Todo valor de estilo vem de um token. Fontes de verdade: `design/cores.json` (cores, por tema) e `design/tokens.json` (espaçamento, raio, interação, fontes e a escala de texto por papel). `python3 tools/gerar_tokens.py` gera `src/tokens.css` (variáveis `--cor-*`, `--espaco-*`, `--raio-*`, `--fonte-*`, `--texto-<papel>-*`); `--check` falha se o CSS gerado estiver desatualizado. O tema segue o aparelho e `data-tema="claro|escuro"` no `<html>` força um deles.
+
+| Grupo | Tokens |
+|---|---|
+| Espaçamento | `--espaco-1..6` = 4, 8, 12, 16, 24, 32 px |
+| Raio | `--raio-grafico` 2, `--raio-controle` 8, `--raio-cartao` 12, `--raio-modal` 16, `--raio-pilula` 999 px |
+| Interação | `--alvo-toque` 44, `--foco-espessura` 3, `--foco-deslocamento` 2, `--separacao` 2 px, `--sobreposicao-modal` 0,45 |
+| Texto | 13 papéis: marca, título de tela, de seção e de gráfico, corpo, corpo em destaque, rótulo, nota, botão, número de KPI, número, número pequeno e eixo |
+
+Os valores de tamanho e peso saem dos protótipos aprovados. Mudar um token é decisão de design e passa por issue.
+
 ## Pendente
 
-- Tokens de espaçamento, raio e tipografia em `design/` (hoje só as cores estão em `cores.json`) e variáveis CSS geradas a partir deles.
+- Ligar `src/tokens.css` à página (o esqueleto atual ainda usa `style.css` próprio) e hospedar as fontes no próprio site.
 - Verificação automática (o coração da #16): lint que reprova cor, fonte, tamanho ou espaçamento fora dos tokens e elemento estilizado fora do catálogo.
 - Contraste do botão de remoção e do aviso nos dois temas entra no `verificar_contraste.py` quando os tokens forem para o código.
 - Logotipo, ícones e imagens de cartas (itens seguintes da #6).
