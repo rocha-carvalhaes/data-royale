@@ -26,6 +26,29 @@ export function definirIdioma(idioma: Idioma): void {
   document.documentElement.lang = idioma;
 }
 
-export function t(chave: Chave): string {
-  return dicionarios[atual][chave];
+export function idiomaAtual(): Idioma {
+  return atual;
+}
+
+/** Texto traduzido; `{nome}` é trocado pelos valores de `valores`. */
+export function t(chave: Chave, valores: Record<string, string | number> = {}): string {
+  return dicionarios[atual][chave].replace(/\{(\w+)\}/g, (_, nome: string) => String(valores[nome] ?? ""));
+}
+
+/** Plural pela regra do idioma: usa `<base>.um` e `<base>.outros`. */
+export function plural(base: "jogador.batalhas", n: number): string {
+  const categoria = new Intl.PluralRules(atual).select(n) === "one" ? "um" : "outros";
+  return t(`${base}.${categoria}`, { n: formatarNumero(n) });
+}
+
+export function formatarNumero(n: number, opcoes?: Intl.NumberFormatOptions): string {
+  return new Intl.NumberFormat(atual, opcoes).format(n);
+}
+
+export function formatarData(d: Date, comHora = false): string {
+  return new Intl.DateTimeFormat(atual, {
+    dateStyle: "medium",
+    ...(comHora ? { timeStyle: "short" } : {}),
+    timeZone: "UTC",
+  }).format(d);
 }

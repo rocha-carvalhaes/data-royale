@@ -20,6 +20,7 @@
       "derrotaTexto": "#8C1D3F",
       "sobreDerrota": "#FFFFFF",
       "empate": "#6B7280",
+      "sobreEmpate": "#FFFFFF",
       "adversario": "#667085",
       "acao": "#1668E8",
       "sobreAcao": "#FFFFFF"
@@ -43,6 +44,7 @@
       "derrotaTexto": "#FF7A9C",
       "sobreDerrota": "#FFFFFF",
       "empate": "#AEB7C9",
+      "sobreEmpate": "#0E1628",
       "adversario": "#C6CEDD",
       "acao": "#4DA3FF",
       "sobreAcao": "#031230"
@@ -54,6 +56,7 @@
     {"id": "texto corrido sobre o fundo azul", "fg": "textoSobreFundo", "bg": "fundo", "min": 4.5},
     {"id": "texto da barra de navegação", "fg": "navTexto", "bg": "nav", "min": 4.5},
     {"id": "link ou texto de ação sobre a superfície", "fg": "acao", "bg": "superficie", "min": 4.5},
+    {"id": "texto do selo de empate", "fg": "sobreEmpate", "bg": "empate", "min": 4.5},
     {"id": "texto do botão de ação", "fg": "sobreAcao", "bg": "acao", "min": 4.5},
     {"id": "você (texto)", "fg": "voce", "bg": "superficie", "min": 4.5},
     {"id": "vitória (texto)", "fg": "vitoriaTexto", "bg": "superficie", "min": 4.5},

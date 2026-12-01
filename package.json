@@ -8,7 +8,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "verificar": "python3 tools/gerar_tokens.py --check && python3 tools/verificar_contraste.py && python3 tools/verificar_estilo.py && python3 -m unittest discover -s tools -p 'test_*.py' && npm test",
-    "test": "node --test src/componentes/*.test.ts"
+    "test": "node --test \"src/**/*.test.ts\""
   },
   "private": true,
   "type": "module",

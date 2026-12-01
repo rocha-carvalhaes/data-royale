@@ -1,4 +1,4 @@
-export type VarianteBotao = "primario" | "secundario" | "terciario" | "remocao";
+export type VarianteBotao = "primario" | "secundario" | "terciario" | "remocao" | "sobre-fundo";
 
 export interface OpcoesBotao {
   rotulo: string;
@@ -7,7 +7,7 @@ export interface OpcoesBotao {
   aoClicar?: () => void;
 }
 
-/** Botão do catálogo. Um primário por tela; "remocao" só para pedir remoção dos dados. */
+/** Botão do catálogo. Um primário por tela; "remocao" só para pedir remoção dos dados; "sobre-fundo" é a ação discreta direto sobre o fundo azul. */
 export function criarBotao(opcoes: OpcoesBotao): HTMLButtonElement {
   const botao = document.createElement("button");
   botao.type = opcoes.tipo ?? "button";

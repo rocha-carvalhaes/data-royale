@@ -1,0 +1,137 @@
+import { criarAbas } from "../componentes/aba.ts";
+import { criarAviso, criarEsqueleto } from "../componentes/aviso.ts";
+import { criarBotao } from "../componentes/botao.ts";
+import { criarCartao, criarIndicador } from "../componentes/cartao.ts";
+import { criarChip } from "../componentes/chip.ts";
+import { criarGraficoTrofeus } from "../componentes/grafico-trofeus.ts";
+import { criarSelo } from "../componentes/selo.ts";
+import { criarTabela } from "../componentes/tabela.ts";
+import { carregarJogador, type DadosJogador } from "../dados/jogador.ts";
+import { baixar, linhasParaJson, nomeDoArquivo } from "../dados/exportar.ts";
+import { formatarData, formatarNumero, plural, t } from "../i18n/index.ts";
+import { enderecoInicial, raizDaPagina } from "./layout.ts";
+
+const sinal = (n: number) => formatarNumero(n, { signDisplay: "exceptZero" });
+
+function cabecalho(tag: string, dados?: DadosJogador): HTMLElement {
+  const topo = document.createElement("header");
+  topo.className = "pagina__topo";
+  const h1 = document.createElement("h1");
+  h1.className = "pagina__titulo";
+  h1.textContent = t("jogador.titulo");
+  const chips = document.createElement("div");
+  chips.className = "pagina__chips";
+  chips.append(criarChip(`#${tag}`));
+  if (dados) chips.append(criarChip(`n = ${formatarNumero(dados.batalhas)}`));
+  const nova = criarBotao({ rotulo: t("jogador.nova"), variante: "sobre-fundo", aoClicar: () => location.assign(enderecoInicial()) });
+  topo.append(h1, chips, nova);
+  return topo;
+}
+
+function painelResumo(d: DadosJogador): HTMLElement {
+  const painel = document.createElement("div");
+  painel.className = "painel";
+  const n = formatarNumero(d.batalhas);
+  const taxa = d.batalhas ? d.vitorias / d.batalhas : 0;
+  const indicadores = document.createElement("div");
+  indicadores.className = "indicadores";
+  indicadores.append(
+    criarIndicador({ rotulo: t("kpi.vitorias"), valor: formatarNumero(d.vitorias), nota: `n = ${n}`, tom: "vitoria" }),
+    criarIndicador({ rotulo: t("kpi.derrotas"), valor: formatarNumero(d.derrotas), nota: `n = ${n}`, tom: "derrota" }),
+    criarIndicador({ rotulo: t("kpi.empates"), valor: formatarNumero(d.empates), nota: `n = ${n}` }),
+    criarIndicador({ rotulo: t("kpi.taxa"), valor: formatarNumero(taxa, { style: "percent", maximumFractionDigits: 1 }), nota: `n = ${n}`, tom: "voce" }),
+  );
+  if (d.trofeusFim !== null && d.trofeusInicio !== null) {
+    indicadores.append(
+      criarIndicador({ rotulo: t("kpi.trofeus"), valor: formatarNumero(d.trofeusFim), tom: "voce" }),
+      criarIndicador({ rotulo: t("kpi.variacao"), valor: sinal(d.trofeusFim - d.trofeusInicio), nota: `n = ${n}` }),
+    );
+  }
+  const periodo = t("jogador.periodo", { de: formatarData(d.primeira), ate: formatarData(d.ultima) });
+  const resumo = criarCartao(plural("jogador.batalhas", d.batalhas), periodo);
+  resumo.append(indicadores);
+  painel.append(resumo);
+
+  if (d.serie.length >= 2) {
+    const grafico = criarCartao(t("grafico.trofeus.titulo"), `n = ${formatarNumero(d.serie.length)}`);
+    grafico.append(criarGraficoTrofeus(d.serie));
+    painel.append(grafico);
+  }
+  return painel;
+}
+
+function painelBatalhas(d: DadosJogador): HTMLElement {
+  const painel = document.createElement("div");
+  painel.className = "painel";
+  const linhas = d.ultimas.map((b) => [
+    formatarData(b.quando, true),
+    b.resultado ? criarSelo(b.resultado) : "",
+    b.coroas !== null && b.coroasAdversario !== null ? `${b.coroas} × ${b.coroasAdversario}` : "",
+    b.trofeus !== null ? formatarNumero(b.trofeus) : "",
+    b.variacao !== null ? sinal(b.variacao) : "",
+  ]);
+  const cartao = criarCartao(t("tabela.titulo"), `n = ${formatarNumero(d.ultimas.length)}`);
+  cartao.append(
+    criarTabela(
+      t("tabela.titulo"),
+      [
+        { rotulo: t("coluna.data") },
+        { rotulo: t("coluna.resultado") },
+        { rotulo: t("coluna.coroas"), numerica: true },
+        { rotulo: t("coluna.trofeus"), numerica: true },
+        { rotulo: t("coluna.variacao"), numerica: true },
+      ],
+      linhas,
+    ),
+  );
+  painel.append(cartao);
+  return painel;
+}
+
+function painelExportar(tag: string, d: DadosJogador): HTMLElement {
+  const painel = document.createElement("div");
+  painel.className = "painel";
+  const cartao = criarCartao(t("exportar.titulo"), t("exportar.texto", { batalhas: plural("jogador.batalhas", d.batalhas) }));
+  const acoes = document.createElement("div");
+  acoes.className = "acoes";
+  acoes.append(
+    criarBotao({ rotulo: t("exportar.csv"), aoClicar: () => baixar(d.csv, nomeDoArquivo(tag, "csv"), "text/csv") }),
+    criarBotao({
+      rotulo: t("exportar.json"),
+      variante: "secundario",
+      aoClicar: () => baixar(linhasParaJson(d.linhas), nomeDoArquivo(tag, "json"), "application/json"),
+    }),
+  );
+  cartao.append(acoes);
+  painel.append(cartao);
+  return painel;
+}
+
+/** Página do jogador: carrega o CSV, consulta e mostra os indicadores, o gráfico e as batalhas. */
+export async function montarJogador(tag: string): Promise<void> {
+  const raiz = raizDaPagina();
+  raiz.replaceChildren(cabecalho(tag), criarEsqueleto(t("estado.carregando")));
+  const carga = await carregarJogador(tag);
+  if (carga.tipo === "ok") {
+    const abas = criarAbas(
+      [
+        { id: "resumo", rotulo: t("aba.resumo"), painel: painelResumo(carga.dados) },
+        { id: "batalhas", rotulo: t("aba.batalhas"), painel: painelBatalhas(carga.dados) },
+        { id: "exportar", rotulo: t("aba.exportar"), painel: painelExportar(tag, carga.dados) },
+      ],
+      t("aba.lista"),
+    );
+    raiz.replaceChildren(cabecalho(tag, carga.dados), abas);
+    return;
+  }
+  const aviso =
+    carga.tipo === "sem-dados"
+      ? criarAviso({ tipo: "info", titulo: t("estado.semdados.titulo"), texto: t("estado.semdados.texto") })
+      : criarAviso({
+          tipo: "erro",
+          titulo: t("estado.erro.titulo"),
+          texto: t("estado.erro.texto"),
+          acao: criarBotao({ rotulo: t("estado.tentar"), variante: "secundario", aoClicar: () => void montarJogador(tag) }),
+        });
+  raiz.replaceChildren(cabecalho(tag), aviso);
+}
