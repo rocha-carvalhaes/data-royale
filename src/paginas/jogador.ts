@@ -159,7 +159,9 @@ export async function montarJogador(tag: string, abaInicial?: string): Promise<v
   const aviso =
     carga.tipo === "sem-dados"
       ? criarAviso({ tipo: "info", titulo: t("estado.semdados.titulo"), texto: t("estado.semdados.texto") })
-      : criarAviso({
+      : carga.tipo === "formato"
+        ? criarAviso({ tipo: "erro", titulo: t("estado.formato.titulo"), texto: t("estado.formato.texto") })
+        : criarAviso({
           tipo: "erro",
           titulo: t("estado.erro.titulo"),
           texto: t("estado.erro.texto"),

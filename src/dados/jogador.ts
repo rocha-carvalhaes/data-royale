@@ -1,4 +1,5 @@
 import { DADOS_URL } from "../config.ts";
+import { avaliarCabecalho, cabecalhoDoCsv, montarSelectDasBatalhas } from "./formato.ts";
 import type { CartaEnfrentada, Horario, Placar, VazamentoPareado } from "./analises.ts";
 
 export type ResultadoBatalha = "win" | "loss" | "draw";
@@ -70,7 +71,8 @@ export interface DadosJogador {
   horarios: Horario[];
 }
 
-export type Carga = { tipo: "ok"; dados: DadosJogador } | { tipo: "sem-dados" } | { tipo: "erro" };
+/** `formato`: o CSV existe mas lhe faltam colunas que a página exige (`formato.ts`). */
+export type Carga = { tipo: "ok"; dados: DadosJogador } | { tipo: "sem-dados" } | { tipo: "erro" } | { tipo: "formato" };
 
 const num = (v: unknown): number | null => (v === null || v === undefined ? null : Number(v));
 
@@ -100,23 +102,15 @@ export async function carregarJogador(tag: string): Promise<Carga> {
     return { tipo: "erro" };
   }
 
+  const cabecalho = cabecalhoDoCsv(texto);
+  if (!avaliarCabecalho(cabecalho).ok) return { tipo: "formato" };
+
   try {
     const { abrirBanco } = await import("./banco.ts");
     const db = await abrirBanco();
     const conn = await db.connect();
     await db.registerFileText("jogador.csv", texto);
-    await conn.query(`CREATE TABLE b AS
-      SELECT CAST(battle_time AS TIMESTAMP) AS t, nullif(result, '') AS resultado,
-             TRY_CAST(nullif(crowns, '') AS INTEGER) AS coroas,
-             TRY_CAST(nullif(opponent_crowns, '') AS INTEGER) AS coroas_adv,
-             TRY_CAST(nullif(starting_trophies, '') AS INTEGER) AS trofeus,
-             -- O jogo não mostra ganho nem perda de troféus nas ranqueadas (docs/decisoes.md, 006).
-             CASE WHEN "type" = 'pathOfLegend' THEN NULL ELSE TRY_CAST(nullif(trophy_change, '') AS INTEGER) END AS variacao,
-             TRY_CAST(nullif(elixir_leaked, '') AS DOUBLE) AS elixir,
-             TRY_CAST(nullif(opponent_elixir_leaked, '') AS DOUBLE) AS elixir_adv,
-             nullif(opponent_deck_names, '') AS cartas_adv,
-             nullif(deck_names, '') AS cartas_voce
-      FROM read_csv('jogador.csv', header = true, all_varchar = true)`);
+    await conn.query(`CREATE TABLE b AS ${montarSelectDasBatalhas(cabecalho)}`);
     const iso = "strftime(t, '%Y-%m-%dT%H:%M:%SZ')";
     const resumo = (
       await conn.query(`SELECT count(*) AS n,
