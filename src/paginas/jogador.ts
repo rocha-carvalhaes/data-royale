@@ -10,7 +10,7 @@ import { carregarJogador, type DadosJogador } from "../dados/jogador.ts";
 import { baixar, linhasParaJson, nomeDoArquivo } from "../dados/exportar.ts";
 import { formatarData, formatarFuso, formatarNumero, plural, t } from "../i18n/index.ts";
 import { painelAnalises } from "./analises.ts";
-import { enderecoInicial, raizDaPagina } from "./layout.ts";
+import { raizDaPagina } from "./layout.ts";
 
 const sinal = (n: number) => formatarNumero(n, { signDisplay: "exceptZero" });
 
@@ -24,8 +24,7 @@ function cabecalho(tag: string, dados?: DadosJogador): HTMLElement {
   chips.className = "pagina__chips";
   chips.append(criarChip(`#${tag}`));
   if (dados) chips.append(criarChip(plural("amostra", dados.batalhas)));
-  const nova = criarBotao({ rotulo: t("jogador.nova"), variante: "sobre-fundo", aoClicar: () => location.assign(enderecoInicial()) });
-  topo.append(h1, chips, nova);
+  topo.append(h1, chips);
   return topo;
 }
 

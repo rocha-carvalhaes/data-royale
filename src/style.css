@@ -12,21 +12,6 @@ body {
   line-height: var(--texto-corpo-altura);
 }
 
-.nav {
-  display: flex;
-  align-items: center;
-  min-height: 60px;
-  padding: var(--espaco-1) var(--espaco-4);
-  background: var(--cor-nav);
-  color: var(--cor-nav-texto);
-}
-
-.nav__logo {
-  display: block;
-  height: 56px;
-  width: auto;
-}
-
 #app {
   flex: 1;
   box-sizing: border-box;

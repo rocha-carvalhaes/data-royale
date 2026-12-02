@@ -8,10 +8,16 @@ export interface BuscaTag {
   definirCarregando(carregando: boolean): void;
 }
 
-/** Campo de tag com um único botão "Consultar". Entrega a tag normalizada, sem '#'. */
-export function criarBuscaTag(aoConsultar: (tag: string) => void): BuscaTag {
+let proximoId = 0;
+
+/**
+ * Campo de tag com um único botão "Consultar". Entrega a tag normalizada, sem '#'.
+ * Na variante `barra` (barra de navegação) o rótulo fica só para o leitor de tela e o erro aparece abaixo do campo.
+ */
+export function criarBuscaTag(aoConsultar: (tag: string) => void, opcoes: { barra?: boolean } = {}): BuscaTag {
+  const id = `campo-tag-${proximoId++}`;
   const form = document.createElement("form");
-  form.className = "busca-tag";
+  form.className = opcoes.barra ? "busca-tag busca-tag--barra" : "busca-tag";
   form.noValidate = true;
 
   const campo = document.createElement("div");
@@ -19,11 +25,11 @@ export function criarBuscaTag(aoConsultar: (tag: string) => void): BuscaTag {
 
   const rotulo = document.createElement("label");
   rotulo.className = "busca-tag__rotulo";
-  rotulo.htmlFor = "campo-tag";
+  rotulo.htmlFor = id;
   rotulo.textContent = t("busca.rotulo");
 
   const entrada = document.createElement("input");
-  entrada.id = "campo-tag";
+  entrada.id = id;
   entrada.className = "busca-tag__entrada";
   entrada.type = "text";
   entrada.autocomplete = "off";
@@ -33,7 +39,7 @@ export function criarBuscaTag(aoConsultar: (tag: string) => void): BuscaTag {
 
   const erro = document.createElement("p");
   erro.className = "busca-tag__erro";
-  erro.id = "erro-tag";
+  erro.id = `erro-${id}`;
   erro.setAttribute("role", "alert");
   erro.hidden = true;
 

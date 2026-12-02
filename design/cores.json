@@ -4,6 +4,8 @@
     "claro": {
       "nav": "#0A0A0B",
       "navTexto": "#FFFFFF",
+      "navPilula": "#1A1A1D",
+      "navPilulaRealce": "#2A2A2F",
       "fundo": "#1668E8",
       "textoSobreFundo": "#FFFFFF",
       "superficie": "#FFFFFF",
@@ -28,6 +30,8 @@
     "escuro": {
       "nav": "#000000",
       "navTexto": "#FFFFFF",
+      "navPilula": "#111114",
+      "navPilulaRealce": "#222227",
       "fundo": "#08153A",
       "textoSobreFundo": "#EEF4FF",
       "superficie": "#10204A",
@@ -51,43 +55,206 @@
     }
   },
   "pares": [
-    {"id": "texto sobre a superfície", "fg": "texto", "bg": "superficie", "min": 4.5},
-    {"id": "texto secundário sobre a superfície", "fg": "textoSecundario", "bg": "superficie", "min": 4.5},
-    {"id": "texto corrido sobre o fundo azul", "fg": "textoSobreFundo", "bg": "fundo", "min": 4.5},
-    {"id": "texto da barra de navegação", "fg": "navTexto", "bg": "nav", "min": 4.5},
-    {"id": "link ou texto de ação sobre a superfície", "fg": "acao", "bg": "superficie", "min": 4.5},
-    {"id": "texto do selo de empate", "fg": "sobreEmpate", "bg": "empate", "min": 4.5},
-    {"id": "texto do botão de ação", "fg": "sobreAcao", "bg": "acao", "min": 4.5},
-    {"id": "você (texto)", "fg": "voce", "bg": "superficie", "min": 4.5},
-    {"id": "vitória (texto)", "fg": "vitoriaTexto", "bg": "superficie", "min": 4.5},
-    {"id": "derrota (texto)", "fg": "derrotaTexto", "bg": "superficie", "min": 4.5},
-    {"id": "empate (texto)", "fg": "empate", "bg": "superficie", "min": 4.5},
-    {"id": "adversário (texto)", "fg": "adversario", "bg": "superficie", "min": 4.5},
-    {"id": "texto do selo de vitória", "fg": "sobreVitoria", "bg": "vitoria", "min": 4.5},
-    {"id": "texto do selo de derrota", "fg": "sobreDerrota", "bg": "derrota", "min": 4.5},
-    {"id": "gráfico: você sobre a superfície", "fg": "voce", "bg": "superficie", "min": 3.0},
-    {"id": "gráfico: vitória sobre a superfície", "fg": "vitoriaGrafico", "bg": "superficie", "min": 3.0},
-    {"id": "gráfico: derrota sobre a superfície", "fg": "derrotaGrafico", "bg": "superficie", "min": 3.0},
-    {"id": "gráfico: empate sobre a superfície", "fg": "empate", "bg": "superficie", "min": 3.0},
-    {"id": "gráfico: adversário sobre a superfície", "fg": "adversario", "bg": "superficie", "min": 3.0}
+    {
+      "id": "texto sobre a superfície",
+      "fg": "texto",
+      "bg": "superficie",
+      "min": 4.5
+    },
+    {
+      "id": "texto secundário sobre a superfície",
+      "fg": "textoSecundario",
+      "bg": "superficie",
+      "min": 4.5
+    },
+    {
+      "id": "texto corrido sobre o fundo azul",
+      "fg": "textoSobreFundo",
+      "bg": "fundo",
+      "min": 4.5
+    },
+    {
+      "id": "texto da barra de navegação",
+      "fg": "navTexto",
+      "bg": "nav",
+      "min": 4.5
+    },
+    {
+      "id": "link ou texto de ação sobre a superfície",
+      "fg": "acao",
+      "bg": "superficie",
+      "min": 4.5
+    },
+    {
+      "id": "texto do selo de empate",
+      "fg": "sobreEmpate",
+      "bg": "empate",
+      "min": 4.5
+    },
+    {
+      "id": "texto do botão de ação",
+      "fg": "sobreAcao",
+      "bg": "acao",
+      "min": 4.5
+    },
+    {
+      "id": "você (texto)",
+      "fg": "voce",
+      "bg": "superficie",
+      "min": 4.5
+    },
+    {
+      "id": "vitória (texto)",
+      "fg": "vitoriaTexto",
+      "bg": "superficie",
+      "min": 4.5
+    },
+    {
+      "id": "derrota (texto)",
+      "fg": "derrotaTexto",
+      "bg": "superficie",
+      "min": 4.5
+    },
+    {
+      "id": "empate (texto)",
+      "fg": "empate",
+      "bg": "superficie",
+      "min": 4.5
+    },
+    {
+      "id": "adversário (texto)",
+      "fg": "adversario",
+      "bg": "superficie",
+      "min": 4.5
+    },
+    {
+      "id": "texto do selo de vitória",
+      "fg": "sobreVitoria",
+      "bg": "vitoria",
+      "min": 4.5
+    },
+    {
+      "id": "texto do selo de derrota",
+      "fg": "sobreDerrota",
+      "bg": "derrota",
+      "min": 4.5
+    },
+    {
+      "id": "gráfico: você sobre a superfície",
+      "fg": "voce",
+      "bg": "superficie",
+      "min": 3.0
+    },
+    {
+      "id": "gráfico: vitória sobre a superfície",
+      "fg": "vitoriaGrafico",
+      "bg": "superficie",
+      "min": 3.0
+    },
+    {
+      "id": "gráfico: derrota sobre a superfície",
+      "fg": "derrotaGrafico",
+      "bg": "superficie",
+      "min": 3.0
+    },
+    {
+      "id": "gráfico: empate sobre a superfície",
+      "fg": "empate",
+      "bg": "superficie",
+      "min": 3.0
+    },
+    {
+      "id": "gráfico: adversário sobre a superfície",
+      "fg": "adversario",
+      "bg": "superficie",
+      "min": 3.0
+    },
+    {
+      "id": "ícone do seletor de idioma sobre a pílula da barra",
+      "fg": "navTexto",
+      "bg": "navPilula",
+      "min": 4.5
+    },
+    {
+      "id": "ícone do seletor de idioma sobre a pílula em realce",
+      "fg": "navTexto",
+      "bg": "navPilulaRealce",
+      "min": 4.5
+    }
   ],
   "separacao": [
-    {"id": "vitória e derrota", "a": "vitoriaGrafico", "b": "derrotaGrafico"},
-    {"id": "você e derrota", "a": "voce", "b": "derrotaGrafico"},
-    {"id": "você e vitória", "a": "voce", "b": "vitoriaGrafico"},
-    {"id": "você e adversário", "a": "voce", "b": "adversario"}
+    {
+      "id": "vitória e derrota",
+      "a": "vitoriaGrafico",
+      "b": "derrotaGrafico"
+    },
+    {
+      "id": "você e derrota",
+      "a": "voce",
+      "b": "derrotaGrafico"
+    },
+    {
+      "id": "você e vitória",
+      "a": "voce",
+      "b": "vitoriaGrafico"
+    },
+    {
+      "id": "você e adversário",
+      "a": "voce",
+      "b": "adversario"
+    }
   ],
   "chip": {
-    "claro": {"fg": "textoSobreFundo", "base": "fundo", "mistura": "#000000", "proporcao": 0.2, "min": 4.5},
-    "escuro": {"fg": "textoSobreFundo", "base": "fundo", "mistura": "#FFFFFF", "proporcao": 0.16, "min": 4.5}
+    "claro": {
+      "fg": "textoSobreFundo",
+      "base": "fundo",
+      "mistura": "#000000",
+      "proporcao": 0.2,
+      "min": 4.5
+    },
+    "escuro": {
+      "fg": "textoSobreFundo",
+      "base": "fundo",
+      "mistura": "#FFFFFF",
+      "proporcao": 0.16,
+      "min": 4.5
+    }
   },
   "daltonismo": [
-    {"id": "vitória e derrota (gráfico)", "a": "vitoriaGrafico", "b": "derrotaGrafico"},
-    {"id": "vitória e derrota (selos)", "a": "vitoria", "b": "derrota"},
-    {"id": "vitória e você", "a": "vitoriaGrafico", "b": "voce"},
-    {"id": "derrota e você", "a": "derrotaGrafico", "b": "voce"},
-    {"id": "vitória e empate", "a": "vitoriaGrafico", "b": "empate"},
-    {"id": "derrota e adversário", "a": "derrotaGrafico", "b": "adversario"},
-    {"id": "você e adversário", "a": "voce", "b": "adversario"}
+    {
+      "id": "vitória e derrota (gráfico)",
+      "a": "vitoriaGrafico",
+      "b": "derrotaGrafico"
+    },
+    {
+      "id": "vitória e derrota (selos)",
+      "a": "vitoria",
+      "b": "derrota"
+    },
+    {
+      "id": "vitória e você",
+      "a": "vitoriaGrafico",
+      "b": "voce"
+    },
+    {
+      "id": "derrota e você",
+      "a": "derrotaGrafico",
+      "b": "voce"
+    },
+    {
+      "id": "vitória e empate",
+      "a": "vitoriaGrafico",
+      "b": "empate"
+    },
+    {
+      "id": "derrota e adversário",
+      "a": "derrotaGrafico",
+      "b": "adversario"
+    },
+    {
+      "id": "você e adversário",
+      "a": "voce",
+      "b": "adversario"
+    }
   ]
 }

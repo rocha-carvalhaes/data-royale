@@ -594,6 +594,208 @@
   line-height: var(--texto-nota-altura);
 }
 
+/* Barra de navegação: logo, busca de tag e seletor de idioma */
+.nav {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-2);
+  box-sizing: border-box;
+  min-height: 56px;
+  padding: var(--espaco-1) var(--espaco-3) var(--espaco-1) var(--espaco-4);
+  background: var(--cor-nav);
+  color: var(--cor-nav-texto);
+}
+
+.nav__inicio {
+  display: block;
+  margin-right: auto;
+}
+
+.nav__inicio:focus-visible {
+  outline: var(--foco-espessura) solid var(--cor-nav-texto);
+  outline-offset: var(--foco-deslocamento);
+}
+
+.nav__logo {
+  display: block;
+  height: 44px;
+  width: auto;
+}
+
+.nav__busca {
+  flex: 0 1 24rem;
+  min-width: 0;
+}
+
+/* Com `.nav` na frente para vencer o display do .botao-icone, que vem depois no arquivo. */
+.nav .nav__lupa,
+.nav .nav__fechar {
+  display: none;
+}
+
+/* Celular: a lupa abre o campo no lugar da logo e do idioma */
+@media (max-width: 767px) {
+  .nav .nav__lupa {
+    display: inline-grid;
+  }
+
+  .nav__busca {
+    display: none;
+  }
+
+  .nav--buscando .nav__busca {
+    display: flex;
+    flex: 1;
+  }
+
+  .nav--buscando .nav__fechar {
+    display: inline-grid;
+  }
+
+  .nav--buscando .nav__inicio,
+  .nav--buscando .nav__lupa,
+  .nav.nav--buscando .seletor-idioma {
+    display: none;
+  }
+}
+
+.busca-tag--barra .busca-tag__rotulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.busca-tag--barra .busca-tag__erro {
+  color: var(--cor-nav-texto);
+}
+
+.botao-icone {
+  display: inline-grid;
+  place-items: center;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  padding: 0;
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  color: var(--cor-nav-texto);
+  cursor: pointer;
+}
+
+.botao-icone:hover {
+  background: var(--cor-nav-pilula);
+}
+
+.botao-icone:focus-visible {
+  outline: var(--foco-espessura) solid var(--cor-nav-texto);
+  outline-offset: calc(var(--foco-deslocamento) * -1);
+}
+
+.botao-icone svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Seletor de idioma: pílula escura, quase da cor da barra, só com a bandeira */
+.seletor-idioma {
+  position: relative;
+}
+
+.seletor-idioma__botao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  min-height: var(--alvo-toque);
+  padding: 0 var(--espaco-3);
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-nav-pilula);
+  color: var(--cor-nav-texto);
+  cursor: pointer;
+}
+
+.seletor-idioma__botao:hover {
+  background: var(--cor-nav-pilula-realce);
+}
+
+.seletor-idioma__botao:focus-visible {
+  outline: var(--foco-espessura) solid var(--cor-nav-texto);
+  outline-offset: var(--foco-deslocamento);
+}
+
+.seletor-idioma__bandeira {
+  display: block;
+  width: 24px;
+  height: 16px;
+  border-radius: var(--raio-grafico);
+}
+
+.seletor-idioma__seta {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.seletor-idioma__lista {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + var(--espaco-1));
+  right: 0;
+  min-width: 11rem;
+  margin: 0;
+  padding: var(--espaco-1);
+  list-style: none;
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+}
+
+.seletor-idioma__opcao {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  width: 100%;
+  min-height: var(--alvo-toque);
+  padding: 0 var(--espaco-3);
+  border: 0;
+  border-radius: var(--raio-controle);
+  background: transparent;
+  color: inherit;
+  font-family: var(--texto-corpo-fonte);
+  font-size: var(--texto-corpo-tamanho);
+  text-align: left;
+  cursor: pointer;
+}
+
+.seletor-idioma__opcao:hover,
+.seletor-idioma__opcao:focus-visible {
+  outline: none;
+  background: var(--cor-linha);
+}
+
+.seletor-idioma__opcao[aria-selected="true"] {
+  font-weight: var(--texto-corpo-destaque-peso);
+}
+
+.seletor-idioma__marca {
+  margin-left: auto;
+  color: var(--cor-voce);
+}
+
 /* Estrutura das páginas */
 .pagina__topo {
   display: flex;
