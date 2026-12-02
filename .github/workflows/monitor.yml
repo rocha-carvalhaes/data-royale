@@ -1,0 +1,58 @@
+name: Monitor sintético
+
+# Abre a página publicada para um jogador de teste a cada 6 h e confere o conjunto inteiro (issue #54).
+# Duas falhas seguidas abrem uma issue; o primeiro sucesso depois fecha. Falha isolada de rede não faz ruído.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  monitorar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE: https://rocha-carvalhaes.github.io/data-royale/
+      DADOS: ${{ vars.VITE_DADOS_URL || 'https://storage.googleapis.com/data-royale-public' }}
+      # Tag do próprio dono do projeto, que concordou com o uso (o monitor só lê arquivos públicos e não guarda dados).
+      TAG: 2Q0YUJ09R
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - id: monitor
+        run: |
+          set +e
+          node tools/monitorar.cjs --site "$SITE" --dados "$DADOS" --tag "$TAG" | tee saida.txt
+          echo "codigo=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: Falha duas vezes seguidas abre issue; sucesso fecha
+        run: |
+          set -e
+          aberta=$(gh issue list --label monitor --state open --json number --jq '.[0].number // empty')
+          if [ "${{ steps.monitor.outputs.codigo }}" = "0" ]; then
+            [ -n "$aberta" ] && gh issue close "$aberta" --comment "Voltou ao normal na execução ${{ github.run_id }}."
+            exit 0
+          fi
+          anterior=$(gh run list --workflow monitor.yml --status completed --limit 1 --json conclusion --jq '.[0].conclusion // empty')
+          echo "execução anterior: ${anterior:-nenhuma}"
+          # O passo de monitorar não derruba o job; a conclusão da execução anterior vem do passo final abaixo.
+          if [ "$anterior" = "failure" ] && [ -z "$aberta" ]; then
+            gh label create monitor --color B60205 --description "Alerta do monitor sintético" 2>/dev/null || true
+            gh issue create --label monitor --title "Monitor sintético: página ou dados com problema" \
+              --body "Duas execuções seguidas falharam. Execução: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"$'\n\n'"$(cat saida.txt)"
+          fi
+      - name: Marca a execução como falha se o monitor falhou
+        if: steps.monitor.outputs.codigo != '0'
+        run: exit 1
