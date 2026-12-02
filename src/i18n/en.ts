@@ -162,4 +162,5 @@ export const en: Record<keyof typeof ptBR, string> = {
   "tabela.detalhe": "Hover or tap a battle to see the cards and the elixir leaked.",
   "estado.formato.titulo": "The data format changed",
   "estado.formato.texto": "This player's data is in a format this page does not understand yet. Try again later.",
+  "jogador.atualizado": "Updated {quando}",
 };

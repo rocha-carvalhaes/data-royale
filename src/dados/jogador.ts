@@ -41,6 +41,8 @@ export interface DadosElixir {
 export interface DadosJogador {
   /** Nome do jogador (arquivo `jogador/<TAG>.json`); nulo se o arquivo não existir. */
   nome: string | null;
+  /** Quando a coleta que gerou o arquivo terminou (`collected_at` do JSON); nulo em arquivo antigo. */
+  coletadoEm: Date | null;
   batalhas: number;
   vitorias: number;
   derrotas: number;
@@ -76,22 +78,23 @@ export type Carga = { tipo: "ok"; dados: DadosJogador } | { tipo: "sem-dados" } 
 
 const num = (v: unknown): number | null => (v === null || v === undefined ? null : Number(v));
 
-/** Nome do jogador, do arquivo publicado ao lado do CSV. Sem o arquivo (ou com erro), nulo: a página mostra só a tag. */
-async function buscarNome(tag: string): Promise<string | null> {
+/** Nome e momento da coleta, do arquivo publicado ao lado do CSV. Sem o arquivo (ou com erro ou campo faltando), nulos. */
+async function buscarMeta(tag: string): Promise<{ nome: string | null; coletadoEm: Date | null }> {
   try {
     const resposta = await fetch(`${DADOS_URL}/jogador/${encodeURIComponent(tag)}.json`);
-    if (!resposta.ok) return null;
-    const json: unknown = await resposta.json();
-    const nome = (json as { name?: unknown } | null)?.name;
-    return typeof nome === "string" && nome.trim() ? nome.trim() : null;
+    if (!resposta.ok) return { nome: null, coletadoEm: null };
+    const json = (await resposta.json()) as { name?: unknown; collected_at?: unknown } | null;
+    const nome = typeof json?.name === "string" && json.name.trim() ? json.name.trim() : null;
+    const quando = typeof json?.collected_at === "string" ? new Date(json.collected_at) : null;
+    return { nome, coletadoEm: quando && !Number.isNaN(quando.getTime()) ? quando : null };
   } catch {
-    return null;
+    return { nome: null, coletadoEm: null };
   }
 }
 
 /** Baixa o CSV do jogador e consulta com o DuckDB-WASM, que só é carregado aqui. */
 export async function carregarJogador(tag: string): Promise<Carga> {
-  const nomePromessa = buscarNome(tag);
+  const metaPromessa = buscarMeta(tag);
   let texto: string;
   try {
     const resposta = await fetch(`${DADOS_URL}/jogador/${encodeURIComponent(tag)}.csv`);
@@ -184,7 +187,7 @@ export async function carregarJogador(tag: string): Promise<Carga> {
     return {
       tipo: "ok",
       dados: {
-        nome: await nomePromessa,
+        ...(await metaPromessa),
         batalhas: n,
         vitorias: Number(resumo.v),
         derrotas: Number(resumo.d),

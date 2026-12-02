@@ -1001,8 +1001,16 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--espaco-2);
-  margin-bottom: var(--espaco-3);
+  gap: var(--espaco-1);
+  margin-bottom: var(--espaco-2);
+}
+
+.pagina__atualizado {
+  margin: 0;
+  color: var(--cor-texto-sobre-fundo);
+  font-family: var(--texto-nota-fonte);
+  font-size: var(--texto-nota-tamanho);
+  line-height: var(--texto-nota-altura);
 }
 
 .pagina__titulo-linha {

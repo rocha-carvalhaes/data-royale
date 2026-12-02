@@ -81,3 +81,9 @@ O que cada tela conta, para quem e por quê. Mantido pela skill `storyteller`. *
 ## Aba Exportar (sem mudança)
 
 **Pergunta:** "Como levo meus dados?" Um texto e dois botões; sem redundância.
+
+## "Atualizado há X" na página do jogador (issue #52, decidido em 2026-12-03)
+- **Pergunta:** "esses dados estão recentes?" **Ideia central:** uma linha curta diz há quanto tempo a coleta terminou.
+- **Visual:** linha de texto acima dos chips de nome e tag ("Atualizado há 12 minutos"), que se atualiza a cada minuto; some em arquivo antigo, sem `collected_at`. Descartado: chip (o usuário preferiu a linha).
+- **Sem alertas:** nada de aviso de coleta atrasada ou de lacuna; a página não é material oficial e o aviso só pesaria na tela.
+- **Espaço:** menos espaço entre o título "Histórico de batalhas", a linha e os chips.

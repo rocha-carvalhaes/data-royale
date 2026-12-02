@@ -161,4 +161,5 @@ export const ptBR = {
   "tabela.detalhe": "Ao repousar o mouse ou tocar numa batalha, aparecem as cartas e o elixir vazado.",
   "estado.formato.titulo": "O formato dos dados mudou",
   "estado.formato.texto": "Os dados deste jogador estão num formato que esta página ainda não entende. Tente de novo mais tarde.",
+  "jogador.atualizado": "Atualizado {quando}",
 } as const;
