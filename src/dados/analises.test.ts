@@ -10,6 +10,7 @@ import {
   limitarCartas,
   limiteSuperior,
   melhorEPiorPeriodo,
+  ordenarPorTaxa,
   quemVazouMais,
   resumirPlacares,
   selecionarCartas,
@@ -98,4 +99,22 @@ test("cartas: o gráfico mostra no máximo 20 barras, as que mais atrapalham", (
   const mostradas = limitarCartas(lista);
   assert.equal(mostradas.length, 20);
   assert.deepEqual(mostradas, lista.slice(0, 20));
+});
+
+test("cartas: o limite superior escolhe quais entram, mas as barras vão da menor taxa para a maior", () => {
+  // Dart Goblin (40 % em 10) fica atrás de Knight (42 % em 12) pelo limite superior, mas tem taxa menor.
+  const lista = selecionarCartas(
+    [
+      { nome: "Arrows", n: 16, vitorias: 6 },
+      { nome: "Mega Knight", n: 15, vitorias: 6 },
+      { nome: "Knight", n: 12, vitorias: 5 },
+      { nome: "Dart Goblin", n: 10, vitorias: 4 },
+      { nome: "Skeleton Army", n: 10, vitorias: 5 },
+    ],
+    0.55,
+  );
+  assert.deepEqual(lista.map((c) => c.nome), ["Arrows", "Mega Knight", "Knight", "Dart Goblin", "Skeleton Army"]);
+  const barras = ordenarPorTaxa(lista);
+  assert.deepEqual(barras.map((c) => c.nome), ["Arrows", "Mega Knight", "Dart Goblin", "Knight", "Skeleton Army"]);
+  assert.ok(barras.every((c, i) => i === 0 || barras[i - 1].taxa <= c.taxa));
 });

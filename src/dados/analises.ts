@@ -95,13 +95,20 @@ export function tomDaCarta(taxaCarta: number, taxaGeral: number): TomDaCarta {
   return dif < -FOLGA_DA_CARTA ? "abaixo" : dif > FOLGA_DA_CARTA ? "acima" : "parecida";
 }
 
-/** Cartas enfrentadas ao menos `minimo` vezes, das que mais atrapalham para as que menos. */
+/** Cartas enfrentadas ao menos `minimo` vezes, das que mais atrapalham para as que menos (pelo limite superior da taxa: serve para escolher quais entram, não para a ordem das barras). */
 export function selecionarCartas(cartas: CartaEnfrentada[], taxaGeral: number, minimo = CARTA_MINIMA): CartaClassificada[] {
   return cartas
     .filter((c) => c.n >= minimo)
     .map((c) => ({ ...c, taxa: c.vitorias / c.n, tom: tomDaCarta(c.vitorias / c.n, taxaGeral) }))
     .sort((a, b) => limiteSuperior(a.vitorias, a.n) - limiteSuperior(b.vitorias, b.n) || b.n - a.n || a.nome.localeCompare(b.nome));
 }
+
+/**
+ * Ordem do gráfico: da menor taxa de vitórias para a maior (empate: mais batalhas primeiro). O limite superior
+ * (`selecionarCartas`) só decide **quais** cartas entram; quem lê espera ver as barras em ordem de tamanho.
+ */
+export const ordenarPorTaxa = (cartas: CartaClassificada[]): CartaClassificada[] =>
+  [...cartas].sort((a, b) => a.taxa - b.taxa || b.n - a.n || a.nome.localeCompare(b.nome));
 
 /** Corta a lista ordenada no máximo de barras do gráfico. */
 export const limitarCartas = (cartas: CartaClassificada[], maximo = CARTAS_MAXIMAS): CartaClassificada[] => cartas.slice(0, maximo);
