@@ -1,4 +1,5 @@
 import { DADOS_URL } from "../config.ts";
+import { avaliarCabecalho, cabecalhoDoCsv, montarSelectDasBatalhas } from "./formato.ts";
 import type { CartaEnfrentada, Horario, Placar, VazamentoPareado } from "./analises.ts";
 
 export type ResultadoBatalha = "win" | "loss" | "draw";
@@ -40,6 +41,8 @@ export interface DadosElixir {
 export interface DadosJogador {
   /** Nome do jogador (arquivo `jogador/<TAG>.json`); nulo se o arquivo não existir. */
   nome: string | null;
+  /** Quando a coleta que gerou o arquivo terminou (`collected_at` do JSON); nulo em arquivo antigo. */
+  coletadoEm: Date | null;
   batalhas: number;
   vitorias: number;
   derrotas: number;
@@ -70,26 +73,28 @@ export interface DadosJogador {
   horarios: Horario[];
 }
 
-export type Carga = { tipo: "ok"; dados: DadosJogador } | { tipo: "sem-dados" } | { tipo: "erro" };
+/** `formato`: o CSV existe mas lhe faltam colunas que a página exige (`formato.ts`). */
+export type Carga = { tipo: "ok"; dados: DadosJogador } | { tipo: "sem-dados" } | { tipo: "erro" } | { tipo: "formato" };
 
 const num = (v: unknown): number | null => (v === null || v === undefined ? null : Number(v));
 
-/** Nome do jogador, do arquivo publicado ao lado do CSV. Sem o arquivo (ou com erro), nulo: a página mostra só a tag. */
-async function buscarNome(tag: string): Promise<string | null> {
+/** Nome e momento da coleta, do arquivo publicado ao lado do CSV. Sem o arquivo (ou com erro ou campo faltando), nulos. */
+async function buscarMeta(tag: string): Promise<{ nome: string | null; coletadoEm: Date | null }> {
   try {
     const resposta = await fetch(`${DADOS_URL}/jogador/${encodeURIComponent(tag)}.json`);
-    if (!resposta.ok) return null;
-    const json: unknown = await resposta.json();
-    const nome = (json as { name?: unknown } | null)?.name;
-    return typeof nome === "string" && nome.trim() ? nome.trim() : null;
+    if (!resposta.ok) return { nome: null, coletadoEm: null };
+    const json = (await resposta.json()) as { name?: unknown; collected_at?: unknown } | null;
+    const nome = typeof json?.name === "string" && json.name.trim() ? json.name.trim() : null;
+    const quando = typeof json?.collected_at === "string" ? new Date(json.collected_at) : null;
+    return { nome, coletadoEm: quando && !Number.isNaN(quando.getTime()) ? quando : null };
   } catch {
-    return null;
+    return { nome: null, coletadoEm: null };
   }
 }
 
 /** Baixa o CSV do jogador e consulta com o DuckDB-WASM, que só é carregado aqui. */
 export async function carregarJogador(tag: string): Promise<Carga> {
-  const nomePromessa = buscarNome(tag);
+  const metaPromessa = buscarMeta(tag);
   let texto: string;
   try {
     const resposta = await fetch(`${DADOS_URL}/jogador/${encodeURIComponent(tag)}.csv`);
@@ -100,23 +105,15 @@ export async function carregarJogador(tag: string): Promise<Carga> {
     return { tipo: "erro" };
   }
 
+  const cabecalho = cabecalhoDoCsv(texto);
+  if (!avaliarCabecalho(cabecalho).ok) return { tipo: "formato" };
+
   try {
     const { abrirBanco } = await import("./banco.ts");
     const db = await abrirBanco();
     const conn = await db.connect();
     await db.registerFileText("jogador.csv", texto);
-    await conn.query(`CREATE TABLE b AS
-      SELECT CAST(battle_time AS TIMESTAMP) AS t, nullif(result, '') AS resultado,
-             TRY_CAST(nullif(crowns, '') AS INTEGER) AS coroas,
-             TRY_CAST(nullif(opponent_crowns, '') AS INTEGER) AS coroas_adv,
-             TRY_CAST(nullif(starting_trophies, '') AS INTEGER) AS trofeus,
-             -- O jogo não mostra ganho nem perda de troféus nas ranqueadas (docs/decisoes.md, 006).
-             CASE WHEN "type" = 'pathOfLegend' THEN NULL ELSE TRY_CAST(nullif(trophy_change, '') AS INTEGER) END AS variacao,
-             TRY_CAST(nullif(elixir_leaked, '') AS DOUBLE) AS elixir,
-             TRY_CAST(nullif(opponent_elixir_leaked, '') AS DOUBLE) AS elixir_adv,
-             nullif(opponent_deck_names, '') AS cartas_adv,
-             nullif(deck_names, '') AS cartas_voce
-      FROM read_csv('jogador.csv', header = true, all_varchar = true)`);
+    await conn.query(`CREATE TABLE b AS ${montarSelectDasBatalhas(cabecalho)}`);
     const iso = "strftime(t, '%Y-%m-%dT%H:%M:%SZ')";
     const resumo = (
       await conn.query(`SELECT count(*) AS n,
@@ -190,7 +187,7 @@ export async function carregarJogador(tag: string): Promise<Carga> {
     return {
       tipo: "ok",
       dados: {
-        nome: await nomePromessa,
+        ...(await metaPromessa),
         batalhas: n,
         vitorias: Number(resumo.v),
         derrotas: Number(resumo.d),

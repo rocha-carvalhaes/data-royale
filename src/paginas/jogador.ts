@@ -18,6 +18,28 @@ import { alternarTag, registrarTag } from "./tags.ts";
 
 const sinal = (n: number) => formatarNumero(n, { signDisplay: "exceptZero" });
 
+/** "há 12 minutos", "há 3 horas" ou "agora", no idioma da página. */
+export function haQuanto(quando: Date, agora: Date = new Date()): string {
+  const min = Math.max(0, Math.floor((agora.getTime() - quando.getTime()) / 60000));
+  const rtf = new Intl.RelativeTimeFormat(document.documentElement.lang || undefined, { numeric: "auto" });
+  if (min < 60) return rtf.format(-min, "minute");
+  if (min < 48 * 60) return rtf.format(-Math.floor(min / 60), "hour");
+  return rtf.format(-Math.floor(min / 1440), "day");
+}
+
+/** Linha "Atualizado há 12 minutos" (nenhuma se o arquivo for antigo), que se atualiza sozinha a cada minuto. */
+function linhaAtualizado(quando: Date): HTMLElement {
+  const p = document.createElement("p");
+  p.className = "pagina__atualizado";
+  const pintar = () => {
+    p.textContent = t("jogador.atualizado", { quando: haQuanto(quando) });
+    if (!p.isConnected && timer !== undefined) clearInterval(timer);
+  };
+  const timer: ReturnType<typeof setInterval> | undefined = setInterval(pintar, 60000);
+  pintar();
+  return p;
+}
+
 /** Título da página, a estrela para fixar o jogador e os chips com o nome (se houver) e a tag. */
 function cabecalho(tag: string, dados?: DadosJogador): HTMLElement {
   const topo = document.createElement("header");
@@ -41,7 +63,7 @@ function cabecalho(tag: string, dados?: DadosJogador): HTMLElement {
   chips.className = "pagina__chips";
   if (dados?.nome) chips.append(criarChip(dados.nome));
   chips.append(criarChip(`#${tag}`));
-  topo.append(linha, chips);
+  topo.append(...(dados?.coletadoEm ? [linhaAtualizado(dados.coletadoEm)] : []), linha, chips);
   return topo;
 }
 
@@ -159,7 +181,9 @@ export async function montarJogador(tag: string, abaInicial?: string): Promise<v
   const aviso =
     carga.tipo === "sem-dados"
       ? criarAviso({ tipo: "info", titulo: t("estado.semdados.titulo"), texto: t("estado.semdados.texto") })
-      : criarAviso({
+      : carga.tipo === "formato"
+        ? criarAviso({ tipo: "erro", titulo: t("estado.formato.titulo"), texto: t("estado.formato.texto") })
+        : criarAviso({
           tipo: "erro",
           titulo: t("estado.erro.titulo"),
           texto: t("estado.erro.texto"),

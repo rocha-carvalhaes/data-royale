@@ -160,4 +160,7 @@ export const es: Record<keyof typeof ptBR, string> = {
   "jogador.fixar": "Fijar a este jugador",
   "confronto.elixir": "Elixir desperdiciado",
   "tabela.detalhe": "Al pasar el mouse o tocar una batalla, aparecen las cartas y el elixir desperdiciado.",
+  "estado.formato.titulo": "El formato de los datos cambió",
+  "estado.formato.texto": "Los datos de este jugador están en un formato que esta página aún no entiende. Inténtalo de nuevo más tarde.",
+  "jogador.atualizado": "Actualizado {quando}",
 };
