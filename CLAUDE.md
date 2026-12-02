@@ -62,7 +62,7 @@ Página funcionando com a identidade visual aplicada: início (campo de tag e "C
 
 ## Regras de marca e de política (Fan Content Policy do Supercell, `clash-royale-ingestion#15`)
 
-- **Aviso obrigatório e legível no rodapé:** "This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy: www.supercell.com/fan-content-policy."
+- **Aviso obrigatório e legível no rodapé, só no texto original em inglês, em todos os idiomas** (decisão do usuário, 2026-12-02; sem tradução ao lado): "This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy: www.supercell.com/fan-content-policy."
 - Não usar "Clash Royale" nem "Supercell" em domínios, contas sociais ou nomes públicos. O nome "Data Royale" contém "Royale"; o risco está registrado em `clash-royale-ingestion#22`.
 - Não criar a impressão de patrocínio. Não modificar ativos do jogo; se usar imagens, só as oficiais do fan kit, sem alterações.
 - Sem cobrança de qualquer tipo, salvo anúncios ou doações puras. Plano pago exige aprovação escrita do Supercell.

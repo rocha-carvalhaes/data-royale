@@ -111,7 +111,7 @@ Regras de uso, tiradas da Fan Content Policy (`clash-royale-ingestion#15`):
 Não é parecer jurídico nem confirmação do Supercell. Checklist contra a Fan Content Policy (`clash-royale-ingestion#15`):
 - Sem contorno, relevo ou sombra em letras e botões: reprovado automaticamente por `verificar_estilo.py` (`box-shadow`, `text-shadow`, contorno de texto).
 - Sem dourado, coroa, escudo ou arte do jogo; cores próprias (preto, azul, verde, bordô, cinza). Fontes abertas, não a fonte do jogo, e sem as fontes cartunizadas típicas de jogos.
-- Aviso de "não oficial" no rodapé, em inglês e traduzido, legível sobre o fundo azul.
+- Aviso de "não oficial" no rodapé, **só em inglês** (texto original, sem tradução, em todos os idiomas; `lang="en"` no rodapé), legível sobre o fundo azul.
 - Sem "Clash Royale" nem "Supercell" no nome, no logotipo ou no ícone.
 - Imagens do jogo: nenhuma por enquanto; só as do fan kit, sem modificar, quando entrarem.
 - **Risco residual, para a decisão do usuário:** o logotipo empilha duas palavras gordas e inclinadas, composição que lembra o jogo, e "Royale" faz parte do nome do jogo (`clash-royale-ingestion#22`). Mitigado pela ausência de contorno, de dourado e pelas cores diferentes, mas não eliminado. A permissão do Supercell é revogável, e a decisão final cabe ao usuário, idealmente com consulta ao Supercell.

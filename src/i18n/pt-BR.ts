@@ -7,7 +7,6 @@ export const ptBR = {
   "busca.erro.vazia": "Digite a tag do jogador.",
   "busca.erro.invalida": "Tag inválida. Confira os caracteres.",
   "inicio.descricao": "Digite uma tag para ver o histórico de batalhas.",
-  "aviso.traducao": "Este material não é oficial e não é endossado pelo Supercell. Para mais informações, veja a Política de Conteúdo de Fãs do Supercell:",
   "jogador.titulo": "Histórico de batalhas",
   "jogador.batalhas.um": "{n} batalha",
   "jogador.batalhas.outros": "{n} batalhas",

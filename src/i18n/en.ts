@@ -8,7 +8,6 @@ export const en: Record<keyof typeof ptBR, string> = {
   "busca.erro.vazia": "Enter the player tag.",
   "busca.erro.invalida": "Invalid tag. Check the characters.",
   "inicio.descricao": "Enter a tag to see the battle history.",
-  "aviso.traducao": "This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy:",
   "jogador.titulo": "Battle history",
   "jogador.batalhas.um": "{n} battle",
   "jogador.batalhas.outros": "{n} battles",

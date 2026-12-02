@@ -8,7 +8,6 @@ export const es: Record<keyof typeof ptBR, string> = {
   "busca.erro.vazia": "Escribe la etiqueta del jugador.",
   "busca.erro.invalida": "Etiqueta no válida. Revisa los caracteres.",
   "inicio.descricao": "Escribe una etiqueta para ver el historial de batallas.",
-  "aviso.traducao": "Este material no es oficial y no cuenta con el respaldo de Supercell. Para más información, consulta la Política de Contenido de Fans de Supercell:",
   "jogador.titulo": "Historial de batallas",
   "jogador.batalhas.um": "{n} batalla",
   "jogador.batalhas.outros": "{n} batallas",
