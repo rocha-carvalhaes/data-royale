@@ -5,6 +5,7 @@ import "./componentes/componentes.css";
 import { validarTag } from "./componentes/tag.ts";
 import { montarBarra } from "./componentes/barra.ts";
 import { enderecoDoJogador, enderecoInicial, iniciarPagina, trocarIdioma } from "./paginas/layout.ts";
+import { criarListaViva } from "./paginas/tags.ts";
 
 iniciarPagina();
 const parametros = new URLSearchParams(location.search);
@@ -13,6 +14,7 @@ montarBarra(document.getElementById("nav") as HTMLElement, {
   inicio: enderecoInicial(),
   comBusca: pedida.ok && !parametros.has("smoke") && !parametros.has("catalogo"),
   aoConsultar: (tag) => location.assign(enderecoDoJogador(tag)),
+  sugestoes: () => criarListaViva({ compacta: true }),
   aoTrocarIdioma: trocarIdioma,
 });
 

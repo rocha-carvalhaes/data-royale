@@ -1,30 +1,47 @@
 import { criarAbas } from "../componentes/aba.ts";
 import { criarAviso, criarEsqueleto } from "../componentes/aviso.ts";
 import { criarBotao } from "../componentes/botao.ts";
+import { criarBotaoEstrela } from "../componentes/botao-estrela.ts";
 import { criarCartao, criarIndicador } from "../componentes/cartao.ts";
 import { criarChip } from "../componentes/chip.ts";
+import { conteudoDaBatalha } from "../componentes/detalhe-batalha.ts";
 import { criarGraficoTrofeus } from "../componentes/grafico-trofeus.ts";
 import { criarSelo } from "../componentes/selo.ts";
 import { criarTabela } from "../componentes/tabela.ts";
 import { carregarJogador, type DadosJogador } from "../dados/jogador.ts";
+import { carregarTags } from "../dados/recentes.ts";
 import { baixar, linhasParaJson, nomeDoArquivo } from "../dados/exportar.ts";
-import { formatarData, formatarFuso, formatarNumero, plural, t } from "../i18n/index.ts";
+import { formatarData, formatarDataHoraCurta, formatarFuso, formatarNumero, plural, t } from "../i18n/index.ts";
 import { painelAnalises } from "./analises.ts";
 import { raizDaPagina } from "./layout.ts";
+import { alternarTag, registrarTag } from "./tags.ts";
 
 const sinal = (n: number) => formatarNumero(n, { signDisplay: "exceptZero" });
 
+/** Título da página, a estrela para fixar o jogador e os chips com o nome (se houver) e a tag. */
 function cabecalho(tag: string, dados?: DadosJogador): HTMLElement {
   const topo = document.createElement("header");
   topo.className = "pagina__topo";
+  const linha = document.createElement("div");
+  linha.className = "pagina__titulo-linha";
   const h1 = document.createElement("h1");
   h1.className = "pagina__titulo";
   h1.textContent = t("jogador.titulo");
+  linha.append(h1);
+  if (dados) {
+    linha.append(
+      criarBotaoEstrela({
+        marcada: carregarTags().some((x) => x.tag === tag && x.fixada),
+        rotulo: t("jogador.fixar"),
+        aoAlternar: () => alternarTag(tag, dados.nome),
+      }),
+    );
+  }
   const chips = document.createElement("div");
   chips.className = "pagina__chips";
+  if (dados?.nome) chips.append(criarChip(dados.nome));
   chips.append(criarChip(`#${tag}`));
-  if (dados) chips.append(criarChip(plural("amostra", dados.batalhas)));
-  topo.append(h1, chips);
+  topo.append(linha, chips);
   return topo;
 }
 
@@ -63,29 +80,30 @@ function painelBatalhas(d: DadosJogador): HTMLElement {
   const painel = document.createElement("div");
   painel.className = "painel";
   const linhas = d.ultimas.map((b) => [
+    formatarDataHoraCurta(b.quando),
     b.resultado ? criarSelo(b.resultado) : "",
     b.coroas !== null && b.coroasAdversario !== null ? `${b.coroas} × ${b.coroasAdversario}` : "",
     b.trofeus !== null ? formatarNumero(b.trofeus) : "",
     b.variacao !== null ? sinal(b.variacao) : "",
-    formatarData(b.quando, true),
   ]);
   const cartao = criarCartao(t("tabela.titulo"), plural("mostradas", d.ultimas.length));
   cartao.append(
     criarTabela(
       t("tabela.titulo"),
       [
+        { rotulo: t("coluna.data") },
         { rotulo: t("coluna.resultado") },
         { rotulo: t("coluna.coroas"), numerica: true },
         { rotulo: t("coluna.trofeus"), numerica: true },
         { rotulo: t("coluna.variacao"), numerica: true },
-        { rotulo: t("coluna.data") },
       ],
       linhas,
+      d.ultimas.map(conteudoDaBatalha),
     ),
   );
   const nota = document.createElement("p");
   nota.className = "cartao__subtitulo";
-  nota.textContent = t("tabela.fuso", { fuso: formatarFuso(d.ultimas.map((b) => b.quando)) });
+  nota.textContent = `${t("tabela.fuso", { fuso: formatarFuso(d.ultimas.map((b) => b.quando)) })} ${t("tabela.detalhe")}`;
   cartao.append(nota);
   painel.append(cartao);
   return painel;
@@ -123,6 +141,8 @@ export async function montarJogador(tag: string, abaInicial?: string): Promise<v
   raiz.replaceChildren(cabecalho(tag), criarEsqueleto(t("estado.carregando")));
   const carga = await carregarJogador(tag);
   if (carga.tipo === "ok") {
+    registrarTag(tag, carga.dados.nome);
+    if (carga.dados.nome) document.title = `${carga.dados.nome} · ${document.title}`;
     const abas = criarAbas(
       [
         { id: "resumo", rotulo: t("aba.resumo"), painel: painelResumo(carga.dados) },

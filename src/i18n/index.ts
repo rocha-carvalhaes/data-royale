@@ -78,6 +78,12 @@ export function formatarData(d: Date, comHora = false): string {
   }).format(d);
 }
 
+/** Dia, mês abreviado e hora, curtos ("1 dez, 13:45"), para a tabela de batalhas: no fuso do aparelho. */
+export function formatarDataHoraCurta(d: Date): string {
+  const texto = new Intl.DateTimeFormat(atual, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(d);
+  return texto.replace(" de ", " ").replace(/\.(?=,|\s|$)/, "");
+}
+
 /** Data curta (dia e mês) no idioma atual, para os eixos dos gráficos. */
 export function formatarDataCurta(d: Date): string {
   return new Intl.DateTimeFormat(atual, { day: "numeric", month: "short" }).format(d);

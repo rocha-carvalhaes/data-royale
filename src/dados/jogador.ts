@@ -10,6 +10,12 @@ export interface Batalha {
   coroasAdversario: number | null;
   trofeus: number | null;
   variacao: number | null;
+  /** Cartas do jogador e do adversário na batalha (vazias se o CSV não as trouxer). */
+  baralho: string[];
+  baralhoAdversario: string[];
+  /** Elixir vazado de cada lado, quando a API informou. */
+  elixir: number | null;
+  elixirAdversario: number | null;
 }
 
 export interface PontoTrofeus {
@@ -32,6 +38,8 @@ export interface DadosElixir {
 }
 
 export interface DadosJogador {
+  /** Nome do jogador (arquivo `jogador/<TAG>.json`); nulo se o arquivo não existir. */
+  nome: string | null;
   batalhas: number;
   vitorias: number;
   derrotas: number;
@@ -66,8 +74,22 @@ export type Carga = { tipo: "ok"; dados: DadosJogador } | { tipo: "sem-dados" } 
 
 const num = (v: unknown): number | null => (v === null || v === undefined ? null : Number(v));
 
+/** Nome do jogador, do arquivo publicado ao lado do CSV. Sem o arquivo (ou com erro), nulo: a página mostra só a tag. */
+async function buscarNome(tag: string): Promise<string | null> {
+  try {
+    const resposta = await fetch(`${DADOS_URL}/jogador/${encodeURIComponent(tag)}.json`);
+    if (!resposta.ok) return null;
+    const json: unknown = await resposta.json();
+    const nome = (json as { name?: unknown } | null)?.name;
+    return typeof nome === "string" && nome.trim() ? nome.trim() : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Baixa o CSV do jogador e consulta com o DuckDB-WASM, que só é carregado aqui. */
 export async function carregarJogador(tag: string): Promise<Carga> {
+  const nomePromessa = buscarNome(tag);
   let texto: string;
   try {
     const resposta = await fetch(`${DADOS_URL}/jogador/${encodeURIComponent(tag)}.csv`);
@@ -92,7 +114,8 @@ export async function carregarJogador(tag: string): Promise<Carga> {
              CASE WHEN "type" = 'pathOfLegend' THEN NULL ELSE TRY_CAST(nullif(trophy_change, '') AS INTEGER) END AS variacao,
              TRY_CAST(nullif(elixir_leaked, '') AS DOUBLE) AS elixir,
              TRY_CAST(nullif(opponent_elixir_leaked, '') AS DOUBLE) AS elixir_adv,
-             nullif(opponent_deck_names, '') AS cartas_adv
+             nullif(opponent_deck_names, '') AS cartas_adv,
+             nullif(deck_names, '') AS cartas_voce
       FROM read_csv('jogador.csv', header = true, all_varchar = true)`);
     const iso = "strftime(t, '%Y-%m-%dT%H:%M:%SZ')";
     const resumo = (
@@ -116,7 +139,8 @@ export async function carregarJogador(tag: string): Promise<Carga> {
     );
     const fim = (await conn.query("SELECT trofeus + coalesce(variacao, 0) AS f FROM b WHERE trofeus IS NOT NULL ORDER BY t DESC LIMIT 1")).toArray()[0];
     const ultimas = (
-      await conn.query(`SELECT ${iso} AS q, resultado, coroas, coroas_adv, trofeus, variacao FROM b ORDER BY t DESC LIMIT 20`)
+      await conn.query(`SELECT ${iso} AS q, resultado, coroas, coroas_adv, trofeus, variacao, cartas_voce, cartas_adv, elixir, elixir_adv
+        FROM b ORDER BY t DESC LIMIT 20`)
     )
       .toArray()
       .map((l) => ({
@@ -126,6 +150,10 @@ export async function carregarJogador(tag: string): Promise<Carga> {
         coroasAdversario: num(l.coroas_adv),
         trofeus: num(l.trofeus),
         variacao: num(l.variacao),
+        baralho: l.cartas_voce ? String(l.cartas_voce).split(";") : [],
+        baralhoAdversario: l.cartas_adv ? String(l.cartas_adv).split(";") : [],
+        elixir: num(l.elixir),
+        elixirAdversario: num(l.elixir_adv),
       }));
     const linhas = (await conn.query("SELECT * FROM read_csv('jogador.csv', header = true, all_varchar = true) ORDER BY battle_time"))
       .toArray()
@@ -162,6 +190,7 @@ export async function carregarJogador(tag: string): Promise<Carga> {
     return {
       tipo: "ok",
       dados: {
+        nome: await nomePromessa,
         batalhas: n,
         vitorias: Number(resumo.v),
         derrotas: Number(resumo.d),

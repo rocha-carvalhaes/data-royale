@@ -10,6 +10,8 @@ export interface OpcoesBarra {
   comBusca: boolean;
   /** Leva à página do jogador com essa tag. */
   aoConsultar: (tag: string) => void;
+  /** Lista de tags recentes e fixadas, que abre sob o campo de busca (ver `criarListaViva`). */
+  sugestoes: () => HTMLElement;
   /** Troca o idioma da página. */
   aoTrocarIdioma: (idioma: ReturnType<typeof idiomaAtual>) => void;
 }
@@ -33,7 +35,12 @@ export function montarBarra(barra: HTMLElement, opcoes: OpcoesBarra): void {
       },
       { barra: true },
     );
-    busca.elemento.classList.add("nav__busca");
+    // O campo e a lista de tags recentes ficam juntos: a lista aparece enquanto o foco está dentro do conjunto.
+    const caixa = document.createElement("div");
+    caixa.className = "nav__busca";
+    const sugestoes = opcoes.sugestoes();
+    sugestoes.classList.add("nav__sugestoes");
+    caixa.append(busca.elemento, sugestoes);
     const lupa = criarBotaoIcone({ icone: "busca", rotulo: t("barra.buscar"), aoClicar: () => abrir() });
     lupa.classList.add("nav__lupa");
     const fechar = criarBotaoIcone({ icone: "fechar", rotulo: t("barra.fecharbusca"), aoClicar: () => fecharBusca() });
@@ -47,10 +54,10 @@ export function montarBarra(barra: HTMLElement, opcoes: OpcoesBarra): void {
       barra.classList.remove("nav--buscando");
       lupa.focus();
     };
-    busca.elemento.addEventListener("keydown", (e) => {
+    caixa.addEventListener("keydown", (e) => {
       if (e.key === "Escape") fecharBusca();
     });
-    barra.append(lupa, busca.elemento, fechar);
+    barra.append(lupa, caixa, fechar);
   }
   barra.append(
     criarSeletorIdioma({
