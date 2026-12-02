@@ -2,6 +2,10 @@
 export interface ConteudoDica {
   titulo: string;
   linhas: { rotulo: string; valor: string }[];
+  /** Bloco próprio (por exemplo, o confronto de uma batalha), depois das linhas. */
+  extra?: Node;
+  /** O mesmo bloco em texto corrido, para o leitor de tela. */
+  textoExtra?: string;
 }
 
 /** Posição em px dentro do elemento posicionado que contém a dica. */
@@ -26,7 +30,8 @@ export function pontoDoEvento(e: MouseEvent, referencia: Element): Ponto {
 }
 
 /** Texto corrido da dica, para o leitor de tela. */
-export const textoDaDica = (c: ConteudoDica): string => [c.titulo, ...c.linhas.map((l) => `${l.rotulo}: ${l.valor}`)].join(". ");
+export const textoDaDica = (c: ConteudoDica): string =>
+  [c.titulo, ...c.linhas.map((l) => `${l.rotulo}: ${l.valor}`), ...(c.textoExtra ? [c.textoExtra] : [])].join(". ");
 
 function paragrafo(classe: string, texto: string): HTMLElement {
   const p = document.createElement("span");
@@ -35,9 +40,14 @@ function paragrafo(classe: string, texto: string): HTMLElement {
   return p;
 }
 
-export function criarDica(): Dica {
+/**
+ * `fixa`: a dica fica presa à janela (`position: fixed`) e o ponto é em coordenadas da janela. Serve a quadros
+ * altos, como a tabela de batalhas, em que a janela acaba antes do quadro. Fecha ao rolar a página.
+ */
+export function criarDica(opcoes: { fixa?: boolean } = {}): Dica {
+  const fixa = opcoes.fixa ?? false;
   const elemento = document.createElement("div");
-  elemento.className = "dica";
+  elemento.className = fixa ? "dica dica--fixa" : "dica";
   elemento.setAttribute("role", "status");
   elemento.hidden = true;
   return {
@@ -50,15 +60,18 @@ export function criarDica(): Dica {
         el.append(paragrafo("dica__rotulo", linha.rotulo), paragrafo("dica__valor", linha.valor));
         elemento.append(el);
       }
+      if (conteudo.extra) elemento.append(conteudo.extra);
       elemento.hidden = false;
       const { offsetWidth: largura, offsetHeight: altura } = elemento;
-      const pai = elemento.offsetParent as HTMLElement | null;
-      const larguraDoPai = pai?.clientWidth ?? largura;
-      const alturaDoPai = pai?.clientHeight ?? altura;
+      const pai = fixa ? null : (elemento.offsetParent as HTMLElement | null);
+      const larguraDoPai = fixa ? window.innerWidth : (pai?.clientWidth ?? largura);
+      const alturaDoPai = fixa ? window.innerHeight : (pai?.clientHeight ?? altura);
       // À direita do cursor; sem espaço, à esquerda; nunca para fora dos lados.
       let x = ponto.x + FOLGA;
       if (x + largura > larguraDoPai) x = ponto.x - FOLGA - largura;
-      x = Math.max(0, Math.min(x, larguraDoPai - largura));
+      // Presa à janela, a dica não encosta na borda da tela.
+      const margem = fixa ? FOLGA / 2 : 0;
+      x = Math.max(margem, Math.min(x, larguraDoPai - largura - margem));
       const cabeAcima = ponto.y - FOLGA - altura >= 0;
       const passaEmbaixo = ponto.y + FOLGA + altura > alturaDoPai;
       const y = cabeAcima && (acima || passaEmbaixo) ? ponto.y - FOLGA - altura : ponto.y + FOLGA;

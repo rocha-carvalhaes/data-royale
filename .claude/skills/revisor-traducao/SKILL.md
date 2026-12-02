@@ -31,7 +31,7 @@ Quem revisa é o modelo, e não um falante nativo. O modelo pode errar a gíria 
 7. **Tamanho.** Português e espanhol costumam ocupar de 20% a 30% mais que o inglês. Confira botões, abas e títulos de gráfico a 360 px de largura. Se não couber, encurte o texto (e não a fonte).
 8. **Formatos e plural.** Números, datas e porcentagens saem do `Intl` conforme o idioma, nunca escritos à mão. Plural com regra própria (por exemplo, "1 batalha", "2 batalhas"), e não com "(s)".
 9. **Acessibilidade.** Texto alternativo e rótulos de leitor de tela também são traduzidos e dizem o que importa, não o que o elemento é.
-10. **Política do Supercell.** O aviso de "não oficial" mantém o texto original em inglês exigido pela política, com a tradução ao lado. Não usar "Clash Royale" nem "Supercell" em nomes públicos; não sugerir patrocínio nem aprovação.
+10. **Política do Supercell.** O aviso de "não oficial" fica **só no texto original em inglês** exigido pela política, sem tradução, em todos os idiomas (decisão do usuário, 2026-12-02). Não usar "Clash Royale" nem "Supercell" em nomes públicos; não sugerir patrocínio nem aprovação.
 
 ## Resultado esperado
 

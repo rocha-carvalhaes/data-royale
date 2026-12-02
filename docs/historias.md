@@ -69,10 +69,14 @@ O que cada tela conta, para quem e por quê. Mantido pela skill `storyteller`. *
 | Gráfico de troféus no tempo | Manter; o título pode dizer a mudança no período |
 | Legenda com início, fim, mínimo e máximo | Manter como alternativa em texto; encurtar |
 
-## Aba Batalhas (proposta)
+## Aba Batalhas (decidido em 2026-12-02, no código)
 
 **Pergunta:** "O que aconteceu nas últimas partidas?"
-Manter a tabela. Coroas e resultado dizem quase o mesmo, mas o placar acrescenta a folga; manter. Considerar agrupar por dia e, no futuro, detalhe sob demanda com os decks da batalha (componente ainda não existe).
+
+- **Data à esquerda, em formato curto** ("1 dez, 13:45"; decisão do usuário, #46): a data estendida era o problema. Colunas: Data, Resultado, Coroas, Troféus, Variação. A tabela segue rolando na horizontal dentro do quadro (a variação fica para rolar no celular).
+- **Detalhe da batalha** (#45), sob demanda: dica ao repousar o mouse, ao tocar e pelo teclado. **O jogador à esquerda e o adversário à direita**, com os nomes das cartas empilhados (sempre 8 linhas, alinhados à esquerda e à direita) e, logo abaixo, o elixir vazado de cada um. Só nomes em texto (imagens do fan kit entram depois). Linha sem cartas e sem elixir não abre dica.
+- **Cabeçalho da página** (#43): o título continua "Histórico de batalhas" e o **nome do jogador é um chip** ao lado da tag; **a quantidade de batalhas saiu do cabeçalho** (já aparece em cada visual). Sem o arquivo do nome, só a tag. A **estrela** à direita do título fixa o jogador (#44).
+- **Tags recentes e fixadas** (#44): lista na tela inicial e sob o campo da barra; 10 recentes, fixadas sem limite, só neste aparelho.
 
 ## Aba Exportar (sem mudança)
 

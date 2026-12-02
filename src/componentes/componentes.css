@@ -646,7 +646,7 @@
   }
 
   .nav--buscando .nav__busca {
-    display: flex;
+    display: block;
     flex: 1;
   }
 
@@ -796,6 +796,206 @@
   color: var(--cor-voce);
 }
 
+/* Estrela de fixar e lista de tags recentes (docs/componentes.md) */
+.botao-estrela {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  padding: 0;
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  color: var(--cor-texto-sobre-fundo);
+  cursor: pointer;
+}
+
+.botao-estrela:focus-visible {
+  outline: var(--foco-espessura) solid currentColor;
+  outline-offset: calc(var(--foco-deslocamento) * -1);
+}
+
+.botao-estrela svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.botao-estrela[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+.lista-tags {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  color: var(--cor-texto);
+}
+
+.lista-tags__titulo {
+  margin: var(--espaco-1) 0 0;
+  font-family: var(--texto-rotulo-fonte);
+  font-size: var(--texto-rotulo-tamanho);
+  font-weight: var(--texto-rotulo-peso);
+  line-height: var(--texto-rotulo-altura);
+  color: var(--cor-texto-secundario);
+}
+
+.lista-tags__itens {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-tags__item {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-1);
+  border-top: 1px solid var(--cor-linha);
+}
+
+.lista-tags__item:first-child {
+  border-top: 0;
+}
+
+.lista-tags__abrir {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--alvo-toque);
+  padding: var(--espaco-1) 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--texto-corpo-fonte);
+  font-size: var(--texto-corpo-tamanho);
+  line-height: var(--texto-corpo-altura);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lista-tags__abrir:focus-visible {
+  outline: var(--foco-espessura) solid var(--cor-acao);
+  outline-offset: var(--foco-deslocamento);
+}
+
+.lista-tags__abrir strong {
+  max-width: 100%;
+  overflow: hidden;
+  font-weight: var(--texto-corpo-destaque-peso);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lista-tags__abrir span {
+  font-family: var(--texto-numero-pequeno-fonte);
+  font-size: var(--texto-numero-pequeno-tamanho);
+  color: var(--cor-texto-secundario);
+}
+
+.lista-tags .botao {
+  align-self: flex-start;
+}
+
+.lista-tags .botao-icone,
+.lista-tags .botao-estrela {
+  color: var(--cor-texto-secundario);
+}
+
+.lista-tags .botao-icone:hover {
+  background: var(--cor-linha);
+}
+
+.lista-tags .botao-estrela[aria-pressed="true"] {
+  color: var(--cor-acao);
+}
+
+/* Sob o campo da barra: aparece enquanto o foco está no campo ou na lista */
+.nav__busca {
+  position: relative;
+}
+
+.nav__sugestoes {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + var(--espaco-1));
+  right: 0;
+  left: 0;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: var(--espaco-2) var(--espaco-3);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-superficie);
+}
+
+.nav__busca:focus-within .nav__sugestoes:not([hidden]) {
+  display: block;
+}
+
+/* Detalhe de uma batalha: o jogador à esquerda e o adversário à direita */
+.confronto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--espaco-4);
+  width: 17rem;
+  max-width: 100%;
+}
+
+.confronto__lado,
+.confronto__titulo {
+  font-family: var(--texto-rotulo-fonte);
+  font-size: var(--texto-rotulo-tamanho);
+  font-weight: var(--texto-rotulo-peso);
+  line-height: var(--texto-rotulo-altura);
+  color: var(--cor-texto-secundario);
+}
+
+.confronto__titulo {
+  grid-column: 1 / -1;
+  margin-top: var(--espaco-2);
+}
+
+.confronto__carta {
+  font-family: var(--texto-nota-fonte);
+  font-size: var(--texto-nota-tamanho);
+  line-height: var(--texto-nota-altura);
+}
+
+.confronto__valor {
+  font-family: var(--texto-numero-pequeno-fonte);
+  font-size: var(--texto-numero-pequeno-tamanho);
+  font-weight: var(--texto-numero-pequeno-peso);
+}
+
+.confronto__direita {
+  text-align: right;
+}
+
+/* Dica presa à janela (tabela de batalhas) */
+.dica--fixa {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.tabela__linha--detalhe:hover {
+  background: var(--cor-linha);
+}
+
+.tabela__linha--detalhe:focus-visible {
+  outline: var(--foco-espessura) solid var(--cor-acao);
+  outline-offset: calc(var(--foco-espessura) * -1);
+}
+
 /* Estrutura das páginas */
 .pagina__topo {
   display: flex;
@@ -803,6 +1003,12 @@
   align-items: flex-start;
   gap: var(--espaco-2);
   margin-bottom: var(--espaco-3);
+}
+
+.pagina__titulo-linha {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
 }
 
 .pagina__titulo {

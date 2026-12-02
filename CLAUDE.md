@@ -11,7 +11,7 @@ Faz parte de um projeto com três repositórios:
 
 ## Estado atual
 
-Página funcionando com a identidade visual aplicada: início (campo de tag e "Consultar") e página do jogador com abas Resumo, Batalhas, Análises (seções Elixir, Cartas e Padrões: vazamento de elixir seu e do adversário, quem vazou mais, cartas do adversário, placares e horários) e Exportar (CSV e JSON), com barra de navegação (logo maior, busca de tag e seletor de idioma por bandeira) e lendo o CSV do bucket público `data-royale-public` (variável de Actions `VITE_DADOS_URL`), atualizado por um job na VM depois de cada coleta (desde 2026-12-01). Faltam o cadastro de tag (#12, depende de `clash-royale-ingestion#18`), as pendências do bucket (orçamento, ciclo de vida e custo, `clash-royale-ingestion#29`), mais análises (combinações de cartas e confrontos) e a prova de que a skill `designer` (#7) dispara sozinha. A identidade (#6) está em `docs/identidade.md`, os componentes em `docs/componentes.md` e as decisões técnicas em `docs/decisoes.md`. O plano geral está em `rocha-carvalhaes/data-royale#3`.
+Página funcionando com a identidade visual aplicada: início (campo de tag e "Consultar") e página do jogador com abas Resumo, Batalhas, Análises (seções Elixir, Cartas e Padrões: vazamento de elixir seu e do adversário, quem vazou mais, cartas do adversário, placares e horários) e Exportar (CSV e JSON), com barra de navegação (logo maior, busca de tag e seletor de idioma por bandeira), nome do jogador, tags recentes e fixadas (só no aparelho) e detalhe de cada batalha ao repousar o mouse e lendo o CSV do bucket público `data-royale-public` (variável de Actions `VITE_DADOS_URL`), atualizado por um job na VM depois de cada coleta (desde 2026-12-01). Faltam o cadastro de tag (#12, depende de `clash-royale-ingestion#18`), as pendências do bucket (orçamento, ciclo de vida e custo, `clash-royale-ingestion#29`), mais análises (combinações de cartas e confrontos) e a prova de que a skill `designer` (#7) dispara sozinha. A identidade (#6) está em `docs/identidade.md`, os componentes em `docs/componentes.md` e as decisões técnicas em `docs/decisoes.md`. O plano geral está em `rocha-carvalhaes/data-royale#3`.
 
 ## Stack e comandos
 
@@ -62,7 +62,7 @@ Página funcionando com a identidade visual aplicada: início (campo de tag e "C
 
 ## Regras de marca e de política (Fan Content Policy do Supercell, `clash-royale-ingestion#15`)
 
-- **Aviso obrigatório e legível no rodapé:** "This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy: www.supercell.com/fan-content-policy."
+- **Aviso obrigatório e legível no rodapé, só no texto original em inglês, em todos os idiomas** (decisão do usuário, 2026-12-02; sem tradução ao lado): "This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy: www.supercell.com/fan-content-policy."
 - Não usar "Clash Royale" nem "Supercell" em domínios, contas sociais ou nomes públicos. O nome "Data Royale" contém "Royale"; o risco está registrado em `clash-royale-ingestion#22`.
 - Não criar a impressão de patrocínio. Não modificar ativos do jogo; se usar imagens, só as oficiais do fan kit, sem alterações.
 - Sem cobrança de qualquer tipo, salvo anúncios ou doações puras. Plano pago exige aprovação escrita do Supercell.
