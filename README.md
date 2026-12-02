@@ -1,21 +1,143 @@
 # Data Royale
 
-**Seu histórico de batalhas do Clash Royale, em gráficos que respondem perguntas.**
-*Your Clash Royale battle history, in charts that answer questions.*
+**Your Clash Royale battle history, in charts that answer questions.**
+*Seu histórico de batalhas do Clash Royale, em gráficos que respondem perguntas.*
 
-[Português](#português) · [English](#english)
+[English](#english) · [Português](#português)
 
 [![Verificar](https://github.com/rocha-carvalhaes/data-royale/actions/workflows/verificar.yml/badge.svg)](https://github.com/rocha-carvalhaes/data-royale/actions/workflows/verificar.yml)
 [![Publicar](https://github.com/rocha-carvalhaes/data-royale/actions/workflows/pages.yml/badge.svg)](https://github.com/rocha-carvalhaes/data-royale/actions/workflows/pages.yml)
 
-![Página do jogador: resumo, troféus no tempo e abas](docs/img/resumo-desktop.png)
+![Player page: summary, trophies over time and tabs](docs/img/resumo-desktop-en.png)
 
-> Os dados das imagens são **sintéticos** (`tools/gerar_csv_exemplo.py`). Nenhum jogador real aparece neste README.
-> *The data in the images is **synthetic**. No real player appears in this README.*
+> The data in the images is **synthetic** (`tools/gerar_csv_exemplo.py`). No real player appears in this README.
+> *Os dados das imagens são **sintéticos**. Nenhum jogador real aparece neste README.*
+
+---
+
+## English
+
+### What it is
+- A **public, static** page (GitHub Pages) that shows a player's battle history.
+- **Battles only.** No clans, tournaments, badges or seasons.
+- The game API returns only the last ~30 battles. Data Royale **keeps the rest** and shows the full history.
+- Mobile first, light and dark themes, in **Portuguese, English and Spanish**.
+
+### What you see
+
+| Tab | Answers |
+|---|---|
+| **Summary** | How am I doing? Wins, losses, win rate and trophies over time. |
+| **Battles** | What happened in the latest matches? Hover (or tap) a row to see both decks and the elixir leaked. |
+| **Analysis** | Six questions, one chart each (table below). |
+| **Export** | How do I take my data? CSV and JSON. |
+
+![Three phone screens: summary (light), analysis (dark) and battles (light)](docs/img/celular-montagem-en.png)
+
+**The analyses**
+
+| Question | Visual |
+|---|---|
+| Does leaking elixir hurt me? | 100% bars per 1-elixir range, with a `%` / `123` pill |
+| Does the opponent's elixir leak help me? | Same chart, opponent's side |
+| Who leaked more elixir: me or the opponent? | Three bars: me, similar, opponent |
+| Which opponent cards trouble me most? | Horizontal bars, from lowest win rate to highest |
+| Are my losses close? | Score matrix (0 to 3 crowns) |
+| What is the best time of day for me to win? | Four periods of the day, in the device's time zone |
+
+Every answer sentence is **computed from the player's data**, with the sample size in view, a small-sample warning and a reminder that association is not causation.
+
+Also: player name, a **star to pin** players, a recent-tags list (kept only on your device) and a search for another tag in the top bar.
+
+![Battles tab with a match's detail: cards from each side and elixir leaked](docs/img/batalhas-desktop-en.png)
+
+### How it works
+
+```mermaid
+flowchart LR
+  A[Game API] -->|VM collects| B[(bronze in GCS)]
+  B -->|publishes| C[(public bucket<br/>CSV and JSON per player)]
+  C -->|page reads| D[Page on GitHub Pages]
+  D --> E[DuckDB-WASM queries the CSV in the browser]
+  E --> F[Observable Plot draws]
+```
+
+- **The page never calls the game API.** The key is tied to one IP and cannot ship to a browser.
+- Data comes from public files: `jogador/<TAG>.csv` (battles) and `jogador/<TAG>.json` (name). Collecting and publishing them is the job of [`clash-royale-ingestion`](https://github.com/rocha-carvalhaes/clash-royale-ingestion).
+- **Opponents are pseudonymized**: no opponent name or tag appears in the files.
+- DuckDB-WASM weighs ~40 MB and loads only on the player page; the page entry stays under 20 KB of JavaScript.
+
+### Running
+```bash
+npm ci
+npm run dev           # local server
+npm run build         # types + build into dist/
+npm run verificar     # tokens, contrast, style and tests (same as CI)
+```
+
+**With sample data, touching nobody's data:**
+```bash
+python3 tools/gerar_csv_exemplo.py /tmp/example        # synthetic CSV, tag P0Y8L2C
+# serve /tmp/example with the header Access-Control-Allow-Origin: * (for example, python3 -m http.server), then:
+VITE_DADOS_URL=http://127.0.0.1:8001 npm run build && npx vite preview --port 4173
+# open http://127.0.0.1:4173/data-royale/?jogador=P0Y8L2C
+```
+More details (real data, screenshots, browser checks) in [`docs/retomada.md`](docs/retomada.md) (in Portuguese).
+
+> `?lang=pt-BR|en|es` forces the language and `?aba=analises` opens a tab.
+
+### What keeps it consistent
+Several AI agents build this page and none remembers what the previous one did. So consistency comes from **automated checks**, not from instructions:
+
+| Check | What it rejects |
+|---|---|
+| Tokens | CSS generated outside `design/*.json` |
+| Contrast | A color pair under 4.5:1 (text) or 3:1 (charts), and color-blindness confusion |
+| Style | Color, font, size, spacing or shadow outside the tokens; `<button>` outside `src/componentes/` |
+| Tests | Analysis logic, tags, recent tags, cell contrast |
+| Weight | Entry above 20 KB of JS or 15 KB of CSS |
+| Capture | Sideways scroll, console errors, small touch targets and **chart colors when the theme changes** |
+
+Work follows an order: **`storyteller`** (what the screen says) → **`designer`** (how it looks) → **`revisor-traducao`** (the three languages). Skills live in [`.claude/skills/`](.claude/skills).
+
+### Layout
+```
+src/
+  componentes/   button, card, table, tooltip, charts, bar, language selector…
+  dados/         DuckDB queries and analysis rules (with tests)
+  paginas/       home and player page
+  i18n/          texts in pt-BR, en and es
+design/          cores.json and tokens.json (single source of the look)
+docs/            stories, identity, components, decisions, glossary
+tools/           checks and generators
+```
+
+### Where we are
+
+- [x] Player page with summary, battles, six analyses and export
+- [x] Portuguese, English and Spanish; light and dark themes
+- [x] Name, pin star and recent tags
+- [ ] **Always-fresh data:** adaptive collection, "updated at" and gap warnings ([#51](https://github.com/rocha-carvalhaes/data-royale/issues/51))
+- [ ] **Request a new tag from the page** ([#12](https://github.com/rocha-carvalhaes/data-royale/issues/12))
+- [ ] Card combos ([#37](https://github.com/rocha-carvalhaes/data-royale/issues/37))
+- [ ] Card images (Supercell fan kit)
+
+Work lives in the [issues](https://github.com/rocha-carvalhaes/data-royale/issues). Decisions and project history are in `docs/` and `CLAUDE.md` (Portuguese).
+
+### Project repositories
+
+| Repository | Role |
+|---|---|
+| **`data-royale`** (this one) | The page |
+| [`clash-royale-ingestion`](https://github.com/rocha-carvalhaes/clash-royale-ingestion) | Collection, file publishing, costs and monitoring |
+| `data-royale-warehouse` | dbt warehouse (not created yet) |
+
 
 ---
 
 ## Português
+
+![Página do jogador: resumo, troféus no tempo e abas](docs/img/resumo-desktop-pt.png)
 
 ### O que é
 - Uma página **pública e estática** (GitHub Pages) que mostra o histórico de batalhas de um jogador.
@@ -32,7 +154,7 @@
 | **Análises** | Seis perguntas, uma por gráfico (tabela abaixo). |
 | **Exportar** | Como levo meus dados? CSV e JSON. |
 
-![Três telas no celular: resumo (claro), análises (escuro) e batalhas (claro)](docs/img/celular-montagem.png)
+![Três telas no celular: resumo (claro), análises (escuro) e batalhas (claro)](docs/img/celular-montagem-pt.png)
 
 **As análises**
 
@@ -49,7 +171,7 @@ Toda frase de resposta é **calculada dos dados do jogador**, com o tamanho da a
 
 Também tem: nome do jogador, **estrela para fixar** jogadores, lista de tags recentes (guardada só no seu aparelho) e busca de outra tag na barra de cima.
 
-![Aba Batalhas com o detalhe de uma partida: cartas de cada lado e elixir vazado](docs/img/batalhas-desktop.png)
+![Aba Batalhas com o detalhe de uma partida: cartas de cada lado e elixir vazado](docs/img/batalhas-desktop-pt.png)
 
 ### Como funciona
 
@@ -132,120 +254,6 @@ O trabalho vive nas [issues](https://github.com/rocha-carvalhaes/data-royale/iss
 | [`clash-royale-ingestion`](https://github.com/rocha-carvalhaes/clash-royale-ingestion) | Coleta, publicação dos arquivos, custos e monitoramento |
 | `data-royale-warehouse` | Warehouse com dbt (ainda não criado) |
 
----
-
-## English
-
-### What it is
-- A **public, static** page (GitHub Pages) that shows a player's battle history.
-- **Battles only.** No clans, tournaments, badges or seasons.
-- The game API returns only the last ~30 battles. Data Royale **keeps the rest** and shows the full history.
-- Mobile first, light and dark themes, in **Portuguese, English and Spanish**.
-
-### What you see
-
-| Tab | Answers |
-|---|---|
-| **Summary** | How am I doing? Wins, losses, win rate and trophies over time. |
-| **Battles** | What happened in the latest matches? Hover (or tap) a row to see both decks and the elixir leaked. |
-| **Analysis** | Six questions, one chart each (table below). |
-| **Export** | How do I take my data? CSV and JSON. |
-
-**The analyses**
-
-| Question | Visual |
-|---|---|
-| Does leaking elixir hurt me? | 100% bars per 1-elixir range, with a `%` / `123` pill |
-| Does the opponent's elixir leak help me? | Same chart, opponent's side |
-| Who leaked more elixir: me or the opponent? | Three bars: me, similar, opponent |
-| Which opponent cards trouble me most? | Horizontal bars, from lowest win rate to highest |
-| Are my losses close? | Score matrix (0 to 3 crowns) |
-| What is the best time of day for me to win? | Four periods of the day, in the device's time zone |
-
-Every answer sentence is **computed from the player's data**, with the sample size in view, a small-sample warning and a reminder that association is not causation.
-
-Also: player name, a **star to pin** players, a recent-tags list (kept only on your device) and a search for another tag in the top bar.
-
-### How it works
-
-```mermaid
-flowchart LR
-  A[Game API] -->|VM collects| B[(bronze in GCS)]
-  B -->|publishes| C[(public bucket<br/>CSV and JSON per player)]
-  C -->|page reads| D[Page on GitHub Pages]
-  D --> E[DuckDB-WASM queries the CSV in the browser]
-  E --> F[Observable Plot draws]
-```
-
-- **The page never calls the game API.** The key is tied to one IP and cannot ship to a browser.
-- Data comes from public files: `jogador/<TAG>.csv` (battles) and `jogador/<TAG>.json` (name). Collecting and publishing them is the job of [`clash-royale-ingestion`](https://github.com/rocha-carvalhaes/clash-royale-ingestion).
-- **Opponents are pseudonymized**: no opponent name or tag appears in the files.
-- DuckDB-WASM weighs ~40 MB and loads only on the player page; the page entry stays under 20 KB of JavaScript.
-
-### Running
-```bash
-npm ci
-npm run dev           # local server
-npm run build         # types + build into dist/
-npm run verificar     # tokens, contrast, style and tests (same as CI)
-```
-
-**With sample data, touching nobody's data:**
-```bash
-python3 tools/gerar_csv_exemplo.py /tmp/example        # synthetic CSV, tag P0Y8L2C
-# serve /tmp/example with the header Access-Control-Allow-Origin: * (for example, python3 -m http.server), then:
-VITE_DADOS_URL=http://127.0.0.1:8001 npm run build && npx vite preview --port 4173
-# open http://127.0.0.1:4173/data-royale/?jogador=P0Y8L2C
-```
-More details (real data, screenshots, browser checks) in [`docs/retomada.md`](docs/retomada.md) (in Portuguese).
-
-> `?lang=pt-BR|en|es` forces the language and `?aba=analises` opens a tab.
-
-### What keeps it consistent
-Several AI agents build this page and none remembers what the previous one did. So consistency comes from **automated checks**, not from instructions:
-
-| Check | What it rejects |
-|---|---|
-| Tokens | CSS generated outside `design/*.json` |
-| Contrast | A color pair under 4.5:1 (text) or 3:1 (charts), and color-blindness confusion |
-| Style | Color, font, size, spacing or shadow outside the tokens; `<button>` outside `src/componentes/` |
-| Tests | Analysis logic, tags, recent tags, cell contrast |
-| Weight | Entry above 20 KB of JS or 15 KB of CSS |
-| Capture | Sideways scroll, console errors, small touch targets and **chart colors when the theme changes** |
-
-Work follows an order: **`storyteller`** (what the screen says) → **`designer`** (how it looks) → **`revisor-traducao`** (the three languages). Skills live in [`.claude/skills/`](.claude/skills).
-
-### Layout
-```
-src/
-  componentes/   button, card, table, tooltip, charts, bar, language selector…
-  dados/         DuckDB queries and analysis rules (with tests)
-  paginas/       home and player page
-  i18n/          texts in pt-BR, en and es
-design/          cores.json and tokens.json (single source of the look)
-docs/            stories, identity, components, decisions, glossary
-tools/           checks and generators
-```
-
-### Where we are
-
-- [x] Player page with summary, battles, six analyses and export
-- [x] Portuguese, English and Spanish; light and dark themes
-- [x] Name, pin star and recent tags
-- [ ] **Always-fresh data:** adaptive collection, "updated at" and gap warnings ([#51](https://github.com/rocha-carvalhaes/data-royale/issues/51))
-- [ ] **Request a new tag from the page** ([#12](https://github.com/rocha-carvalhaes/data-royale/issues/12))
-- [ ] Card combos ([#37](https://github.com/rocha-carvalhaes/data-royale/issues/37))
-- [ ] Card images (Supercell fan kit)
-
-Work lives in the [issues](https://github.com/rocha-carvalhaes/data-royale/issues). Decisions and project history are in `docs/` and `CLAUDE.md` (Portuguese).
-
-### Project repositories
-
-| Repository | Role |
-|---|---|
-| **`data-royale`** (this one) | The page |
-| [`clash-royale-ingestion`](https://github.com/rocha-carvalhaes/clash-royale-ingestion) | Collection, file publishing, costs and monitoring |
-| `data-royale-warehouse` | dbt warehouse (not created yet) |
 
 ---
 
