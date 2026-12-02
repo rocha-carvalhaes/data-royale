@@ -22,6 +22,9 @@ Primeira versão do catálogo que alimenta a consistência visual (issue #16). O
 | Mensagem | Aviso (informação, sucesso, erro) | Cor, forma e texto; sucesso e erro não dependem só da cor. |
 | Ajuda e quantidades de um item | Dica (`dica.ts`) | Acompanha o cursor; no toque fica acima do dedo; no teclado, junto do item. Esc e toque fora fecham. |
 | Alternar entre duas formas de ver | Pílula (`alternador.ts`) | **Única forma de toggle.** Pequena à vista (área de toque de 44 px), um botão só, rótulos curtos, dica com a ação. |
+| Barra de navegação | `barra.ts` (HTML em `index.html`) | Barra preta com a logo (leva ao início), a busca de tag (só na página do jogador) e o seletor de idioma. No celular a lupa abre o campo no lugar da logo e do idioma (Esc ou ✕ fecham, o foco volta à lupa); no computador o campo fica aberto. Erro de tag aparece abaixo do campo. |
+| Botão só com ícone | `botao-icone.ts` | Lupa e fechar da barra; 44 px; o nome por extenso é obrigatório (`aria-label`). |
+| Escolher o idioma | Seletor de idioma (`seletor-idioma.ts`) | Pílula **só com a bandeira** (fundo `--cor-nav-pilula`, quase da cor da barra) que abre uma lista com as três línguas, na própria língua. Teclado: Enter abre, setas percorrem, Esc fecha. Troca por `?lang=`, lembra a escolha no aparelho (`localStorage`) e recarrega a página. Bandeiras em `public/bandeiras/` (EUA para o inglês, Espanha para o espanhol). |
 | Seções de uma aba longa | Seções (`secao.ts`) | Título de cada seção **preso no topo** (token de seção, fundo azul) enquanto as análises dela passam e, logo abaixo, o título do cartão na tela. Seção sem dados não aparece. |
 | Dica, realce e foco de um gráfico | `alvos.ts` | Uma área de toque por item (mouse, toque, teclado); o item apontado **só muda de tamanho** (barra alarga, barra deitada engrossa, célula cresce). Todo gráfico novo usa `ligarAlvos`. |
 | Resultado das batalhas por grupo | `grafico-resultados.ts` | Barras 100 % empilhadas (vitória, empate, derrota), pílula `%` / `123`, linha tracejada da taxa geral. Serve a faixas de elixir, quem vazou mais e períodos do dia. |
@@ -53,6 +56,8 @@ Todo valor de estilo vem de um token. Fontes de verdade: `design/cores.json` (co
 Os valores de tamanho e peso saem dos protótipos aprovados. Mudar um token é decisão de design e passa por issue.
 
 ## Verificação automática (2026-12-01)
+
+**Texto sobre cor misturada** (células com transparência): `verificar_contraste.py` compara pares de tokens e não vê a mistura. A matriz de placares usa poucos degraus de cor (`NIVEIS_DE_COR`) e escolhe o texto pelo contraste calculado (`src/componentes/contraste.ts`); `contraste.test.ts` confere todos os degraus, resultados e os dois temas (mínimo 4,5:1, lendo `src/tokens.css`). Gráfico novo com texto sobre cor translúcida usa a mesma função e entra nesse teste.
 
 `npm run verificar` roda, em ordem: `gerar_tokens.py --check`, `verificar_contraste.py`, `verificar_estilo.py` e os testes (`tools/test_verificar_estilo.py`). A CI (`.github/workflows/verificar.yml`) roda isso e o build em todo pull request e em todo push na `main`.
 

@@ -3,10 +3,18 @@ import "./tokens.css";
 import "./style.css";
 import "./componentes/componentes.css";
 import { validarTag } from "./componentes/tag.ts";
-import { iniciarPagina } from "./paginas/layout.ts";
+import { montarBarra } from "./componentes/barra.ts";
+import { enderecoDoJogador, enderecoInicial, iniciarPagina, trocarIdioma } from "./paginas/layout.ts";
 
 iniciarPagina();
 const parametros = new URLSearchParams(location.search);
+const pedida = validarTag(parametros.get("jogador") ?? "");
+montarBarra(document.getElementById("nav") as HTMLElement, {
+  inicio: enderecoInicial(),
+  comBusca: pedida.ok && !parametros.has("smoke") && !parametros.has("catalogo"),
+  aoConsultar: (tag) => location.assign(enderecoDoJogador(tag)),
+  aoTrocarIdioma: trocarIdioma,
+});
 
 if (parametros.has("smoke")) {
   // Verificação da stack: carrega o DuckDB-WASM e o Plot e marca o resultado no <html>.
@@ -15,7 +23,6 @@ if (parametros.has("smoke")) {
   // Catálogo de componentes, só para conferência visual.
   import("./catalogo.ts").then((m) => m.montarCatalogo(document.getElementById("app") as HTMLElement));
 } else {
-  const pedida = validarTag(parametros.get("jogador") ?? "");
   if (pedida.ok) {
     import("./paginas/jogador.ts").then((m) => m.montarJogador(pedida.tag, parametros.get("aba") ?? undefined));
   } else {

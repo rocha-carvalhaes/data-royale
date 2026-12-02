@@ -79,6 +79,8 @@
   --texto-eixo-altura: 1.2;
   --cor-nav: #0A0A0B;
   --cor-nav-texto: #FFFFFF;
+  --cor-nav-pilula: #1A1A1D;
+  --cor-nav-pilula-realce: #2A2A2F;
   --cor-fundo: #1668E8;
   --cor-texto-sobre-fundo: #FFFFFF;
   --cor-superficie: #FFFFFF;
@@ -105,6 +107,8 @@
   :root:not([data-tema="claro"]) {
     --cor-nav: #000000;
     --cor-nav-texto: #FFFFFF;
+    --cor-nav-pilula: #111114;
+    --cor-nav-pilula-realce: #222227;
     --cor-fundo: #08153A;
     --cor-texto-sobre-fundo: #EEF4FF;
     --cor-superficie: #10204A;
@@ -132,6 +136,8 @@
   color-scheme: light;
   --cor-nav: #0A0A0B;
   --cor-nav-texto: #FFFFFF;
+  --cor-nav-pilula: #1A1A1D;
+  --cor-nav-pilula-realce: #2A2A2F;
   --cor-fundo: #1668E8;
   --cor-texto-sobre-fundo: #FFFFFF;
   --cor-superficie: #FFFFFF;
@@ -158,6 +164,8 @@
   color-scheme: dark;
   --cor-nav: #000000;
   --cor-nav-texto: #FFFFFF;
+  --cor-nav-pilula: #111114;
+  --cor-nav-pilula-realce: #222227;
   --cor-fundo: #08153A;
   --cor-texto-sobre-fundo: #EEF4FF;
   --cor-superficie: #10204A;

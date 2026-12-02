@@ -4,6 +4,7 @@ import { criarAlternador } from "./alternador.ts";
 import { ligarAlvos, retangulosEm, type Alvo } from "./alvos.ts";
 import type { ConteudoDica } from "./dica.ts";
 import { criarFiguraResponsiva } from "./figura.ts";
+import { hexParaRgb, melhorTexto, misturar, nivelDeCor } from "./contraste.ts";
 import { porcento } from "./grafico-resultados.ts";
 import { valorToken } from "./tokens.ts";
 
@@ -15,6 +16,7 @@ const VALORES = Array.from({ length: MAX_COROAS + 1 }, (_, i) => i);
 const FORMA = { win: "▲", draw: "■", loss: "▼" } as const;
 const NOME = { win: "resultado.vitoria", draw: "resultado.empate", loss: "resultado.derrota" } as const;
 const SOBRE = { win: "--cor-sobre-vitoria", draw: "--cor-sobre-empate", loss: "--cor-sobre-derrota" } as const;
+const COR = { win: "--cor-vitoria-grafico", draw: "--cor-empate", loss: "--cor-derrota-grafico" } as const;
 const CELULA_MAXIMA = 84;
 /** Espaço à esquerda para os números e o título do eixo das suas coroas. */
 const MARGEM_ESQUERDA = 56;
@@ -106,7 +108,7 @@ export function criarGraficoPlacares(matriz: number[][]): HTMLElement {
               x: "adversario",
               y: "voce",
               fill: (c: Celula) => c.desfecho,
-              fillOpacity: (c: Celula) => 0.25 + 0.75 * (c.n / maximo),
+              fillOpacity: (c: Celula) => nivelDeCor(c.n / maximo),
               stroke: (c: Celula) => (c.porUma ? valorToken("--cor-texto") : valorToken("--cor-linha")),
               strokeWidth: (c: Celula) => (c.porUma ? 2 : 1),
               rx: 4,
@@ -119,8 +121,13 @@ export function criarGraficoPlacares(matriz: number[][]): HTMLElement {
               x: "adversario",
               y: "voce",
               text: (c: Celula) => (emTaxa ? porcento(c.n / total) : formatarNumero(c.n)),
-              // Sobre cor forte o texto é branco; sobre cor clara, o texto normal.
-              fill: (c: Celula) => (c.n / maximo > 0.6 ? valorToken(SOBRE[c.desfecho]) : valorToken("--cor-texto")),
+              // O texto é o de maior contraste sobre a cor da célula já misturada com a superfície.
+              fill: (c: Celula) =>
+                melhorTexto(misturar(hexParaRgb(valorToken(COR[c.desfecho])), hexParaRgb(valorToken("--cor-superficie")), nivelDeCor(c.n / maximo)), [
+                  valorToken("--cor-texto"),
+                  valorToken(SOBRE[c.desfecho]),
+                  valorToken("--cor-superficie"),
+                ]),
               fontSize: valorToken("--texto-numero-tamanho"),
             },
           ),

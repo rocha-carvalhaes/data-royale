@@ -11,7 +11,9 @@ import {
   agruparQuemVazou,
   amostraPequena,
   CARTA_MINIMA,
+  CARTAS_VISIVEIS,
   limitarCartas,
+  ordenarPorTaxa,
   compararGrupos,
   melhorEPiorPeriodo,
   resumirPlacares,
@@ -147,7 +149,8 @@ function cartaoCartas(d: DadosJogador): HTMLElement | null {
   const elegiveis = selecionarCartas(d.cartas, geral);
   const cartas = limitarCartas(elegiveis);
   const lista = new Intl.ListFormat(idiomaAtual(), { style: "long", type: "conjunction" });
-  const piores = cartas.filter((c) => c.tom === "abaixo").slice(0, 3);
+  // As citadas são as de menor taxa entre as que a lista mostra (as mesmas, na mesma ordem, do alto do gráfico).
+  const piores = ordenarPorTaxa(cartas.slice(0, CARTAS_VISIVEIS)).filter((c) => c.tom === "abaixo").slice(0, 3);
   const fora = d.cartas.length - elegiveis.length;
   const aviso = [
     fora > 0 ? plural("analise.cartas.fora", fora, { minimo: CARTA_MINIMA }) : "",

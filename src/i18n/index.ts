@@ -4,6 +4,8 @@ import { ptBR } from "./pt-BR.ts";
 
 export type Chave = keyof typeof ptBR;
 export type Idioma = "pt-BR" | "en" | "es";
+/** Os idiomas da página, na ordem em que o seletor os mostra. */
+export const IDIOMAS: Idioma[] = ["pt-BR", "en", "es"];
 
 const dicionarios: Record<Idioma, Record<Chave, string>> = { "pt-BR": ptBR, en, es };
 
@@ -20,6 +22,25 @@ export function detectarIdioma(busca: string, preferidos: readonly string[]): Id
 }
 
 let atual: Idioma = "pt-BR";
+
+const CHAVE_IDIOMA = "data-royale-idioma";
+
+/** Idioma que o jogador escolheu no seletor, guardado só como conveniência (a página funciona sem isso). */
+export function idiomaLembrado(): string {
+  try {
+    return localStorage.getItem(CHAVE_IDIOMA) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function lembrarIdioma(idioma: Idioma): void {
+  try {
+    localStorage.setItem(CHAVE_IDIOMA, idioma);
+  } catch {
+    /* sem armazenamento: a escolha vale só pela URL */
+  }
+}
 
 export function definirIdioma(idioma: Idioma): void {
   atual = idioma;

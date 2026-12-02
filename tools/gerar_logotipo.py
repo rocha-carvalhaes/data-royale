@@ -34,7 +34,7 @@ def svg(k,cd,cr,bg,gap):
         for a in grupo:
             if gap:o.append(tx(*a[:4],size,bg,bg,5))
             o.append(tx(*a[:4],size,cor))
-    return f'<svg viewBox="0 0 312 205" width="270" role="img" aria-label="Data Royale">{"".join(o)}</svg>'
+    return f'<svg viewBox="14 74 284 126" width="270" role="img" aria-label="Data Royale">{"".join(o)}</svg>'
 
 FUNDOS = (
     # nome, fundo, "Data", "Royale"

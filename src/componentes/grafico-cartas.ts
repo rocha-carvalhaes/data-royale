@@ -1,4 +1,4 @@
-import { CARTAS_VISIVEIS, type CartaClassificada } from "../dados/analises.ts";
+import { CARTAS_VISIVEIS, ordenarPorTaxa, type CartaClassificada } from "../dados/analises.ts";
 import { formatarNumero, plural, t } from "../i18n/index.ts";
 import { ligarAlvos, retangulosEm, type Alvo } from "./alvos.ts";
 import { criarBotao } from "./botao.ts";
@@ -33,7 +33,8 @@ function conteudoDaCarta(c: CartaClassificada, geral: number): ConteudoDica {
 export function criarGraficoCartas(cartas: CartaClassificada[], geral: number, limitado = false): HTMLElement {
   let todas = false;
   let redesenhar = () => {};
-  const mostradas = () => (todas ? cartas : cartas.slice(0, CARTAS_VISIVEIS));
+  // `cartas` vem da que mais atrapalha para a que menos (decide quais entram); as barras vão da menor taxa para a maior.
+  const mostradas = () => ordenarPorTaxa(todas ? cartas : cartas.slice(0, CARTAS_VISIVEIS));
   const itens = cartas
     .map((c) => t("grafico.cartas.item", { carta: c.nome, taxa: porcento(c.taxa), batalhas: plural("jogador.batalhas", c.n) }))
     .join("; ");
