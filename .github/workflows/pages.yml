@@ -28,6 +28,11 @@ jobs:
         env:
           # Endereço do bucket público com os CSV por jogador (Settings > Secrets and variables > Actions > Variables).
           VITE_DADOS_URL: ${{ vars.VITE_DADOS_URL }}
+          # Cadastro de tag (endpoint no Cloud Run e chave pública do Turnstile) e contato do rodapé. Sem elas, a página não
+          # oferece o cadastro nem mostra o contato.
+          VITE_CADASTRO_URL: ${{ vars.VITE_CADASTRO_URL }}
+          VITE_TURNSTILE_CHAVE: ${{ vars.VITE_TURNSTILE_CHAVE }}
+          VITE_CONTATO_URL: ${{ vars.VITE_CONTATO_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
