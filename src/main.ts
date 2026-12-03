@@ -4,7 +4,8 @@ import "./style.css";
 import "./componentes/componentes.css";
 import { validarTag } from "./componentes/tag.ts";
 import { montarBarra } from "./componentes/barra.ts";
-import { enderecoDoJogador, enderecoInicial, iniciarPagina, trocarIdioma } from "./paginas/layout.ts";
+import { montarLinksDoRodape } from "./componentes/rodape.ts";
+import { enderecoDaFaq, enderecoDoJogador, enderecoInicial, iniciarPagina, trocarIdioma } from "./paginas/layout.ts";
 import { criarListaViva } from "./paginas/tags.ts";
 
 iniciarPagina();
@@ -18,9 +19,14 @@ montarBarra(document.getElementById("nav") as HTMLElement, {
   aoTrocarIdioma: trocarIdioma,
 });
 
+const rodape = document.getElementById("aviso");
+if (rodape) montarLinksDoRodape(rodape, enderecoDaFaq());
+
 if (parametros.has("smoke")) {
   // Verificação da stack: carrega o DuckDB-WASM e o Plot e marca o resultado no <html>.
   import("./smoke").then((m) => m.rodarSmoke());
+} else if (parametros.has("faq")) {
+  import("./paginas/faq.ts").then((m) => m.montarFaq());
 } else if (parametros.has("catalogo")) {
   // Catálogo de componentes, só para conferência visual.
   import("./catalogo.ts").then((m) => m.montarCatalogo(document.getElementById("app") as HTMLElement));

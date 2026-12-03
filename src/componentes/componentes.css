@@ -198,6 +198,13 @@
   color: var(--cor-texto-secundario);
 }
 
+.cartao__texto {
+  margin: 0;
+  font-family: var(--texto-corpo-fonte);
+  font-size: var(--texto-corpo-tamanho);
+  line-height: var(--texto-corpo-altura);
+}
+
 .cartao__resposta {
   margin: 0;
   font-family: var(--texto-corpo-destaque-fonte);
@@ -1023,6 +1030,23 @@
 .tabela__linha--detalhe:focus-visible {
   outline: var(--foco-espessura) solid var(--cor-acao);
   outline-offset: calc(var(--foco-espessura) * -1);
+}
+
+/* Links discretos do rodapé (FAQ e contato) */
+.rodape__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-1) var(--espaco-4);
+  margin-top: var(--espaco-2);
+  font-family: var(--texto-nota-fonte);
+  font-size: var(--texto-nota-tamanho);
+  line-height: var(--texto-nota-altura);
+}
+
+.rodape__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-toque);
 }
 
 /* Estrutura das páginas */

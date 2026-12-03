@@ -95,3 +95,8 @@ O que cada tela conta, para quem e por quê. Mantido pela skill `storyteller`. *
 - **Botão carregando:** mesmo rótulo e uma rodinha em arco com pontas redondas sobre um trilho suave (SVG, cor do texto do botão); o botão não muda de largura.
 - **Só aparece com `VITE_CADASTRO_URL` e `VITE_TURNSTILE_CHAVE`;** sem elas, a página continua com o aviso de "sem dados". O captcha só carrega depois do toque no botão.
 - **Pendente:** e-mail de remoção no rodapé (o usuário ainda não passou o endereço).
+
+## FAQ e contato no rodapé (decidido em 2026-12-03)
+- **Pergunta:** "como funciona, e como saio?" **Ideia central:** respostas curtas, achadas só por um link discreto no rodapé (sem menu, sem destaque).
+- **Visual:** links pequenos abaixo do aviso do rodapé ("FAQ" e "Get in touch"); página `?faq=1` com um cartão por pergunta (oito) e, na de remoção, o botão de contato. O contato só aparece com `VITE_CONTATO_URL` (um `mailto:` ou endereço).
+- **Remoção:** pelo contato, com a tag; paramos de coletar e removemos da página. **Texto de política: o usuário precisa confirmar o que a remoção apaga e o prazo, se houver.**

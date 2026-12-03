@@ -16,6 +16,12 @@ export function enderecoDoJogador(tag: string): string {
   return `?${p.toString()}`;
 }
 
+export function enderecoDaFaq(): string {
+  const p = parametrosFixos();
+  p.set("faq", "1");
+  return `?${p.toString()}`;
+}
+
 export function enderecoInicial(): string {
   const p = parametrosFixos().toString();
   return p ? `?${p}` : location.pathname;
