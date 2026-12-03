@@ -52,19 +52,37 @@
   border-color: var(--cor-texto);
 }
 
-.botao:disabled,
-.botao--carregando {
+.botao:disabled {
   opacity: 0.45;
   cursor: default;
 }
 
+.botao--carregando {
+  opacity: 0.85;
+  cursor: progress;
+}
+
 .botao__rodinha {
-  width: 16px;
-  height: 16px;
-  border: 2.5px solid currentcolor;
-  border-right-color: transparent;
-  border-radius: var(--raio-pilula);
-  animation: botao-gira 0.8s linear infinite;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  animation: botao-gira 1.1s linear infinite;
+}
+
+.botao__rodinha circle {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 3;
+}
+
+.botao__rodinha-trilho {
+  opacity: 0.25;
+}
+
+.botao__rodinha-arco {
+  stroke-linecap: round;
+  stroke-dasharray: 14 43;
+  animation: botao-arco 1.6s ease-in-out infinite;
 }
 
 @keyframes botao-gira {
@@ -73,9 +91,20 @@
   }
 }
 
+/* O arco alonga e encurta enquanto gira: dá ritmo sem ficar agitado. */
+@keyframes botao-arco {
+  50% {
+    stroke-dasharray: 38 19;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .botao__rodinha {
-    animation-duration: 2.4s;
+    animation-duration: 3.2s;
+  }
+
+  .botao__rodinha-arco {
+    animation: none;
   }
 }
 

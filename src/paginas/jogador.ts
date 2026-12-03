@@ -12,7 +12,9 @@ import { carregarJogador, type DadosJogador } from "../dados/jogador.ts";
 import { carregarTags } from "../dados/recentes.ts";
 import { baixar, linhasParaJson, nomeDoArquivo } from "../dados/exportar.ts";
 import { formatarData, formatarDataHoraCurta, formatarFuso, formatarNumero, plural, t } from "../i18n/index.ts";
+import { cadastroDisponivel } from "../dados/cadastro.ts";
 import { painelAnalises } from "./analises.ts";
+import { criarCadastro } from "./cadastro.ts";
 import { raizDaPagina } from "./layout.ts";
 import { alternarTag, registrarTag } from "./tags.ts";
 
@@ -180,7 +182,9 @@ export async function montarJogador(tag: string, abaInicial?: string): Promise<v
   }
   const aviso =
     carga.tipo === "sem-dados"
-      ? criarAviso({ tipo: "info", titulo: t("estado.semdados.titulo"), texto: t("estado.semdados.texto") })
+      ? cadastroDisponivel()
+        ? criarCadastro(tag, () => void montarJogador(tag, abaInicial))
+        : criarAviso({ tipo: "info", titulo: t("estado.semdados.titulo"), texto: t("estado.semdados.texto") })
       : carga.tipo === "formato"
         ? criarAviso({ tipo: "erro", titulo: t("estado.formato.titulo"), texto: t("estado.formato.texto") })
         : criarAviso({
