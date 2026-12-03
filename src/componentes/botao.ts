@@ -25,9 +25,25 @@ export function definirCarregando(botao: HTMLButtonElement, carregando: boolean,
   botao.dataset.carregando = String(carregando);
   botao.textContent = rotulo;
   if (carregando) {
-    const rodinha = document.createElement("span");
-    rodinha.className = "botao__rodinha";
-    rodinha.setAttribute("aria-hidden", "true");
-    botao.prepend(rodinha);
+    botao.prepend(criarRodinha());
   }
+}
+
+const SVG = "http://www.w3.org/2000/svg";
+
+/** Ícone de carregamento: um arco de pontas redondas gira sobre um trilho suave; usa a cor do texto do botão. */
+function criarRodinha(): SVGSVGElement {
+  const svg = document.createElementNS(SVG, "svg");
+  svg.setAttribute("class", "botao__rodinha");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  for (const classe of ["botao__rodinha-trilho", "botao__rodinha-arco"]) {
+    const c = document.createElementNS(SVG, "circle");
+    c.setAttribute("class", classe);
+    c.setAttribute("cx", "12");
+    c.setAttribute("cy", "12");
+    c.setAttribute("r", "9");
+    svg.append(c);
+  }
+  return svg;
 }

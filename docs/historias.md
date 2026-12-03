@@ -87,3 +87,11 @@ O que cada tela conta, para quem e por quê. Mantido pela skill `storyteller`. *
 - **Visual:** linha de texto acima dos chips de nome e tag ("Atualizado há 12 minutos"), que se atualiza a cada minuto; some em arquivo antigo, sem `collected_at`. Descartado: chip (o usuário preferiu a linha).
 - **Sem alertas:** nada de aviso de coleta atrasada ou de lacuna; a página não é material oficial e o aviso só pesaria na tela.
 - **Espaço:** menos espaço entre o título "Histórico de batalhas", a linha e os chips.
+
+## Cadastro de tag (issue #12, aprovado em 2026-12-03)
+- **Pergunta:** "minha tag não aparece; como faço para guardar meu histórico?" **Ideia central:** a tag sem dados vira um convite curto; a pessoa pede, e a página mostra o andamento.
+- **Onde:** no lugar do "sem dados". Estados (aviso do catálogo, com ■ ou ▼ e texto): convite, na fila, "não achamos essa tag", indisponível, limite de pedidos e capacidade cheia.
+- **Texto do pedido recebido (do usuário):** "Boa! A partir de agora seu histórico será preservado. Volte dentro de 1 hora para consultar seus dados."
+- **Botão carregando:** mesmo rótulo e uma rodinha em arco com pontas redondas sobre um trilho suave (SVG, cor do texto do botão); o botão não muda de largura.
+- **Só aparece com `VITE_CADASTRO_URL` e `VITE_TURNSTILE_CHAVE`;** sem elas, a página continua com o aviso de "sem dados". O captcha só carrega depois do toque no botão.
+- **Pendente:** e-mail de remoção no rodapé (o usuário ainda não passou o endereço).
