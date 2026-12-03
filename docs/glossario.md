@@ -37,6 +37,14 @@ Termos do jogo e da análise nos três idiomas da página. Mantido pela skill `r
 | Tamanho da amostra | tamanho da amostra (n) | sample size (n) | tamaño de la muestra (n) | proposta |
 | Intervalo de confiança | intervalo de confiança | confidence interval | intervalo de confianza | proposta |
 | Coletando | coletando | collecting | recopilando | proposta; estado de um pedido de cadastro ainda sem dados |
+| Guardar o histórico (convite de cadastro) | Guardar meu histórico | Keep my history | Guardar mi historial | proposta; texto do botão do convite |
+| Pedido recebido | Boa! A partir de agora seu histórico será preservado. Volte dentro de 1 hora… | Nice! From now on your history will be kept. Come back within 1 hour… | ¡Genial! A partir de ahora tu historial se conservará. Vuelve dentro de 1 hora… | texto de pt-BR **escrito pelo usuário**; en e es são proposta; o prazo real pode passar de 1 h em alguns minutos |
+| Pedido na fila | Seu pedido está na fila | Your request is in line | Tu pedido está en la fila | proposta |
+| Limite de pedidos | Opa, muitos pedidos por aqui | Whoa, that's a lot of requests from here | Uy, hay muchos pedidos desde aquí | proposta |
+| Capacidade cheia | Estamos com muita gente | We're pretty busy right now | Hay mucha gente ahora | proposta |
+| Atualizado há X | Atualizado há 12 minutos | Updated 12 minutes ago | Actualizado hace 12 minutos | vem do `Intl.RelativeTimeFormat`; "atualizado" evita "coleta", que o leitor leigo não usa |
+| Perguntas frequentes (rodapé) | Perguntas frequentes | FAQ | Preguntas frecuentes | proposta |
+| Contato (rodapé) | Fale conosco | Get in touch | Contáctanos | proposta; o usuário disse "get in contact" |
 | Em construção | em construção | under construction | en construcción | proposta |
 | Política de conteúdo de fãs (do Supercell) | Política de Conteúdo de Fãs | Fan Content Policy | Política de Contenido de Fans | verificar; "Fan Content Policy" é o nome original, os nomes em pt-BR e es são tradução do agente e não foram confirmados na página do Supercell |
 | Aviso de não oficial | texto original em inglês exigido pela política do Supercell, **sem tradução**, em todos os idiomas | — | — | decidido em 2026-12-02; ver `CLAUDE.md` |

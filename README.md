@@ -8,6 +8,9 @@
 [![Verificar](https://github.com/rocha-carvalhaes/data-royale/actions/workflows/verificar.yml/badge.svg)](https://github.com/rocha-carvalhaes/data-royale/actions/workflows/verificar.yml)
 [![Publicar](https://github.com/rocha-carvalhaes/data-royale/actions/workflows/pages.yml/badge.svg)](https://github.com/rocha-carvalhaes/data-royale/actions/workflows/pages.yml)
 
+> **Live and working.** [The page](https://rocha-carvalhaes.github.io/data-royale/) is public. Data is refreshed **within 1 hour** for active players, and **anyone can ask for their tag to be kept**: look it up, tap "Keep my history", and the history shows up in about an hour.
+> *No ar e funcionando. A página é pública, os dados se atualizam em até 1 hora e qualquer pessoa pode pedir para guardarmos a sua tag.*
+
 ![Player page: summary, trophies over time and tabs](docs/img/resumo-desktop-en.png)
 
 > The data in the images is **synthetic** (`tools/gerar_csv_exemplo.py`). No real player appears in this README.
@@ -22,6 +25,8 @@
 - **Battles only.** No clans, tournaments, badges or seasons.
 - The game API returns only the last ~30 battles. Data Royale **keeps the rest** and shows the full history.
 - Mobile first, light and dark themes, in **Portuguese, English and Spanish**.
+- **Fresh data:** a line under the title says when it was last updated ("Updated 12 minutes ago").
+- **Join by yourself:** a tag with no data gets an invitation to start keeping it (captcha, then a queue; no account). A discreet **FAQ** in the footer explains how it works and how to ask for removal.
 
 ### What you see
 
@@ -144,6 +149,8 @@ Work lives in the [issues](https://github.com/rocha-carvalhaes/data-royale/issue
 - **Só batalhas.** Sem clãs, torneios, badges ou temporadas.
 - A API do jogo só devolve as últimas ~30 batalhas. O Data Royale **guarda o resto** e mostra o histórico inteiro.
 - Celular primeiro, tema claro e escuro, em **português, inglês e espanhol**.
+- **Dado atual:** uma linha sob o título diz quando foi a última atualização ("Atualizado há 12 minutos").
+- **Entre sozinho:** uma tag sem dados recebe o convite para começarmos a guardá-la (captcha e uma fila; sem conta). Uma **FAQ** discreta no rodapé explica como funciona e como pedir a remoção.
 
 ### O que você vê
 
