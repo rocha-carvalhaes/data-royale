@@ -43,6 +43,12 @@ test("sem a coluna type, a variação de troféus não depende dela", () => {
   assert.match(montarSelectDasBatalhas(todas), /pathOfLegend/);
 });
 
+test("duelo competitivo não entra nos troféus nem na variação", () => {
+  const sql = montarSelectDasBatalhas(todas);
+  assert.match(sql, /CASE WHEN "type" IN \('competitiveDuel'\) THEN NULL ELSE TRY_CAST\(nullif\(starting_trophies/);
+  assert.match(sql, /IN \('pathOfLegend', 'competitiveDuel'\) THEN NULL/);
+});
+
 test("arquivo vazio ou sem cabeçalho reprova", () => {
   assert.equal(avaliarCabecalho(cabecalhoDoCsv("")).ok, false);
 });

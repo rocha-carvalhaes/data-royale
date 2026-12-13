@@ -46,16 +46,19 @@ export function avaliarCabecalho(cabecalho: string[]): AvaliacaoFormato {
 export function montarSelectDasBatalhas(cabecalho: string[]): string {
   const tem = new Set(cabecalho);
   const ou = (coluna: string, expressao: string) => (tem.has(coluna) ? expressao : "NULL");
+  // Nas batalhas de duelo competitivo o CSV traz `starting_trophies` = 1 (ou vazio): não são troféus (docs/decisoes.md, 007).
+  const semTrofeus = tem.has("type") ? `"type" IN ('competitiveDuel')` : null;
+  const soTrofeus = (expressao: string) => (semTrofeus ? `CASE WHEN ${semTrofeus} THEN NULL ELSE ${expressao} END` : expressao);
   const variacao = tem.has("trophy_change")
     ? tem.has("type")
       ? // O jogo não mostra ganho nem perda de troféus nas ranqueadas (docs/decisoes.md, 006).
-        `CASE WHEN "type" = 'pathOfLegend' THEN NULL ELSE TRY_CAST(nullif(trophy_change, '') AS INTEGER) END`
+        `CASE WHEN "type" IN ('pathOfLegend', 'competitiveDuel') THEN NULL ELSE TRY_CAST(nullif(trophy_change, '') AS INTEGER) END`
       : `TRY_CAST(nullif(trophy_change, '') AS INTEGER)`
     : "NULL";
   return `SELECT CAST(battle_time AS TIMESTAMP) AS t, nullif(result, '') AS resultado,
        ${ou("crowns", "TRY_CAST(nullif(crowns, '') AS INTEGER)")} AS coroas,
        ${ou("opponent_crowns", "TRY_CAST(nullif(opponent_crowns, '') AS INTEGER)")} AS coroas_adv,
-       ${ou("starting_trophies", "TRY_CAST(nullif(starting_trophies, '') AS INTEGER)")} AS trofeus,
+       ${ou("starting_trophies", soTrofeus("TRY_CAST(nullif(starting_trophies, '') AS INTEGER)"))} AS trofeus,
        ${variacao} AS variacao,
        ${ou("elixir_leaked", "TRY_CAST(nullif(elixir_leaked, '') AS DOUBLE)")} AS elixir,
        ${ou("opponent_elixir_leaked", "TRY_CAST(nullif(opponent_elixir_leaked, '') AS DOUBLE)")} AS elixir_adv,
