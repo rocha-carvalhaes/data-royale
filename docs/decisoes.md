@@ -65,3 +65,7 @@ O CSV guarda os horários em UTC e as exportações continuam em UTC. **Na tela*
 ## 006. Sem variação de troféus nas batalhas ranqueadas (2026-12-01, usuário, issue #29)
 
 Nas batalhas ranqueadas (`type = pathOfLegend`) o jogo mostra só vitória ou derrota, mas o `battlelog` pode trazer `trophyChange` preenchido, sem `startingTrophies` (visto numa única batalha; provavelmente um erro do jogo ou da API, **não confirmado**). A tela deixa a variação em branco. O CSV e as exportações mantêm o dado como veio.
+
+## 007. Duelo competitivo fora do gráfico de troféus (2026-12-13, usuário)
+
+Nas batalhas `type = competitiveDuel` o CSV traz `starting_trophies` igual a 1 (ou vazio), que não é contagem de troféus. O gráfico plotava esse 1 e a linha despencava a zero nas batalhas mais recentes, e o indicador de troféus podia mostrar o mesmo valor. A tela agora trata troféus e variação dessas batalhas como ausentes; elas continuam nas demais análises e nas exportações, que mantêm o dado como veio.
